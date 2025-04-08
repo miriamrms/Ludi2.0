@@ -9,10 +9,11 @@ import UIKit
 
 class ViewController: UIViewController {
 
-    override func viewDidLoad() {
-        super.viewDidLoad()
-        // Do any additional setup after loading the view.
-    }
+    lazy var onboardingPages: UILabel = {
+        let label = UILabel()
+        label.translatesAutoresizingMaskIntoConstraints = false //configuraçoes implicitas não são relevantes para o meu projeto
+        return label
+    }()
 
 
 }
