@@ -8,29 +8,35 @@
 import Foundation
 
 class UsernameViewModel {
-    var model = UsernameModel(name: "", preferences: [], discoverySources: [])
+    private(set) var model = UserModel()
+    
+    // I can only liberate the explore button if all the criteria is met. As such, the tags must be selected and the name written
+    var canExplore: Bool {
+        return !model.name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty &&
+               !model.preferences.isEmpty &&
+               !model.discoverySources.isEmpty
+    }
 
+    // Updating the name for the user's name
     func updateName(_ name: String) {
         model.name = name
     }
 
+    // Alternating the preference tag color set up when its selected
     func togglePreference(_ preference: String) {
-        if let index = model.preferences.firstIndex(of: preference) {
-            model.preferences.remove(at: index)
+        if model.preferences.contains(preference) {
+            model.preferences.removeAll { $0 == preference }
         } else {
             model.preferences.append(preference)
         }
     }
 
+    // Alternating the discovery tag color set up when its selected
     func toggleDiscoverySource(_ source: String) {
-        if let index = model.discoverySources.firstIndex(of: source) {
-            model.discoverySources.remove(at: index)
+        if model.discoverySources.contains(source) {
+            model.discoverySources.removeAll { $0 == source }
         } else {
             model.discoverySources.append(source)
         }
-    }
-
-    var canExplore: Bool {
-        return !model.name.isEmpty
     }
 }

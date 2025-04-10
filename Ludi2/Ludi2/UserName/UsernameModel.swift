@@ -7,8 +7,8 @@
 
 import Foundation
 
-struct UsernameModel {
-    var name: String
-    var preferences: [String]
-    var discoverySources: [String]
+struct UserModel {
+    var name: String = ""
+    var preferences: [String] = []
+    var discoverySources: [String] = []
 }

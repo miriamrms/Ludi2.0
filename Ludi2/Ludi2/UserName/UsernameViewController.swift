@@ -1,18 +1,18 @@
-//
-//  UsernameViewController.swift
-//  Ludi2
-//
-//  Created by Raquel Ribeiro Hatem de Farias on 08/04/25.
-//
+////
+////  UsernameViewController.swift
+////  Ludi2
+////
+////  Created by Raquel Ribeiro Hatem de Farias on 08/04/25.
+////
 
 import UIKit
 
 class UsernameViewController: UIViewController {
 
-    // create my UsernameViewModel instance and assigning it to viewmodel
+    // creates my UsernameViewModel instance and assigning it to viewModel
     let viewModel = UsernameViewModel()
     
-    // Title above the username textfield
+    // creates up the title for the user name textfield
     let nameLabel: UILabel = {
         let label = UILabel()
         label.text = "Nome do responsável"
@@ -22,8 +22,7 @@ class UsernameViewController: UIViewController {
         return label
     }()
 
-
-    // Textfield to add the users name, with slightly rounded border
+    // creates up the user name textfield itself
     let nameTextField: UITextField = {
         let textField = UITextField()
         textField.placeholder = "Coloque seu nome"
@@ -32,7 +31,40 @@ class UsernameViewController: UIViewController {
         return textField
     }()
     
-    // Title to the preference tags
+    // creates the written of the warning if the textfield is not filled
+    let nameErrorLabel: UILabel = {
+        let label = UILabel()
+        label.text = "*Preencha para continuar"
+        label.textColor = .systemRed
+        label.font = .systemFont(ofSize: 13)
+        label.isHidden = true
+        label.translatesAutoresizingMaskIntoConstraints = false
+        return label
+    }()
+
+    // creates the written of the warning if none of the preferece tags are selected
+    let preferencesErrorLabel: UILabel = {
+        let label = UILabel()
+        label.text = "*Selecione ao menos uma preferência"
+        label.textColor = .systemRed
+        label.font = .systemFont(ofSize: 13)
+        label.isHidden = true
+        label.translatesAutoresizingMaskIntoConstraints = false
+        return label
+    }()
+
+    // creates the written of the warning if none of the discovery tags are selected
+    let discoveryErrorLabel: UILabel = {
+        let label = UILabel()
+        label.text = "*Selecione a opção que mais se encaixa"
+        label.textColor = .systemRed
+        label.font = .systemFont(ofSize: 13)
+        label.isHidden = true
+        label.translatesAutoresizingMaskIntoConstraints = false
+        return label
+    }()
+    
+    // creates up the title for the Prefence tags
     let yourChildPreferences: UILabel = {
         let label = UILabel()
         label.text = "Preferências da sua criança"
@@ -42,7 +74,7 @@ class UsernameViewController: UIViewController {
         return label
     }()
     
-    // Subtitle to the preference tags
+    // creates up the descrption for the Prefence tags
     let yourChildPreferencesDescription: UILabel = {
         let label = UILabel()
         label.text = "Selecione o que faria a visita sua e da criança no parque melhor."
@@ -54,6 +86,7 @@ class UsernameViewController: UIViewController {
         return label
     }()
     
+    // creates up the title for the discovery tags
     let discoveryTitle: UILabel = {
         let label = UILabel()
         label.text = "Como você conheceu o Ludi?"
@@ -63,159 +96,168 @@ class UsernameViewController: UIViewController {
         return label
     }()
 
-
-    //Setting up the explpore button that will navigate to the next view
+    // creates up the explore button
     let exploreButton: UIButton = {
         var config = UIButton.Configuration.filled()
         config.title = "Comece a Explorar"
         config.baseBackgroundColor = .lightGray
         config.baseForegroundColor = .white
         config.cornerStyle = .medium
-        
-        // Giving an internal margin for my button
         config.contentInsets = NSDirectionalEdgeInsets(top: 12, leading: 24, bottom: 12, trailing: 24)
 
         let button = UIButton(configuration: config, primaryAction: nil)
-        button.isEnabled = false
+        button.isEnabled = true // Makes my button always tappable
         button.translatesAutoresizingMaskIntoConstraints = false
-        
-        // Making sure the button follow the accessibility guide for its height
         button.heightAnchor.constraint(greaterThanOrEqualToConstant: 44).isActive = true
-        
         return button
     }()
 
-
-    // Naming my preference and how the user found the app tags
+    // Sets up the contents of the preference and discovery tags
     let preferences = ["Aprendizagem", "Alimentação", "Físico", "Relaxamento", "Atividades Sensoriais", "Criatividade", "Autonomia", "Natureza", "Interação Social", "Segurança"]
     let discoverySources = ["Rede Social", "Recomendação de amigo", "Indicação de proficionais", "Publicidade"]
-    
-    // will later set the layout of the preferences and discovery tags, respectively, through this methods
+
+    // Creates my flowview for the preference  and discovery tags, which is an instance of FlowLayoutView
     let preferencesFlowView = FlowLayoutView()
     let discoveryFlowView = FlowLayoutView()
-    
-    // Prefered activities for the user
+
+    // declares two arrays that will store the preference and dsicovery buttons
     var preferenceButtons: [UIButton] = []
-    
-    // How the user found the app
     var discoveryButtons: [UIButton] = []
 
+    //  method that gets called once when the view controllers view is first loaded into memory
     override func viewDidLoad() {
         super.viewDidLoad()
         view.backgroundColor = .systemGroupedBackground
 
         setupUI()
-        
-        // Configurate how the button will behave when its conditions are met
-        exploreButton.configurationUpdateHandler = { button in
-            var config = button.configuration
-            config?.baseBackgroundColor = button.isEnabled ? .systemBlue : .lightGray
 
-            // Always use white text, even when the button disabled
-            let title = "Comece a Explorar"
-            let attributedTitle = AttributedString(title, attributes: AttributeContainer([
-                .foregroundColor: UIColor.white,
-                .font: UIFont.systemFont(ofSize: 17, weight: .semibold)
-            ]))
-            config?.attributedTitle = attributedTitle
-
-            button.configuration = config
-        }
-
-
+        exploreButton.addTarget(self, action: #selector(handleExploreTapped), for: .touchUpInside)
     }
 
-    // setupUI function will set up my assets on the view
-    func setupUI() {
+
+    // This func is defining the bahaviour of my explore button when its clicked
+    @objc func handleExploreTapped() {
+        let isNameValid = !(viewModel.model.name.isEmpty)
+        let hasPreference = !viewModel.model.preferences.isEmpty
+        let hasDiscovery = !viewModel.model.discoverySources.isEmpty
+
+        nameErrorLabel.isHidden = isNameValid
+        preferencesErrorLabel.isHidden = hasPreference
+        discoveryErrorLabel.isHidden = hasDiscovery
         
-        // the order I insert them is important for its placement in the screen
+        if !isNameValid {
+                UIAccessibility.post(notification: .announcement, argument: "Por favor, preencha o nome para continuar.")
+            }
+
+            if !hasPreference {
+                UIAccessibility.post(notification: .announcement, argument: "Selecione ao menos uma preferência.")
+            }
+
+            if !hasDiscovery {
+                UIAccessibility.post(notification: .announcement, argument: "Selecione ao menos uma forma de como conheceu o Ludi.")
+            }
+
+
+        if isNameValid && hasPreference && hasDiscovery {
+            print("All good! Proceed to next screen.")
+            UIAccessibility.post(notification: .announcement, argument: "Tudo certo. Indo para a próxima etapa.")
+        }
+    }
+
+    // Sets up all my user interface elements
+    func setupUI() {
         view.addSubview(nameLabel)
+        view.addSubview(nameErrorLabel)
         view.addSubview(nameTextField)
         view.addSubview(yourChildPreferences)
+        view.addSubview(preferencesErrorLabel)
         view.addSubview(yourChildPreferencesDescription)
-        
-        // the flow views bellow will define how my tags behave regarding their placement, while the discoveryTitle is the title of how the user discovered the app
+        view.addSubview(discoveryErrorLabel)
         view.addSubview(preferencesFlowView)
         view.addSubview(discoveryTitle)
         view.addSubview(discoveryFlowView)
-        
         view.addSubview(exploreButton)
 
-        // Defining the placement of my nameLabel regarding the top (20px), the left (20px) and the right (-20px)
+        // Defines where the textfield title will be placed on my srceen
         nameLabel.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 20).isActive = true
         nameLabel.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 20).isActive = true
         nameLabel.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -20).isActive = true
         
-        // Same logic of the nameLabel was repeated here, but I also add a targed so that when the textfield is placed it calls nameChange
+        // Defines where the textfield will be placed on my srceen
         nameTextField.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 60).isActive = true
         nameTextField.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 20).isActive = true
         nameTextField.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -20).isActive = true
         nameTextField.addTarget(self, action: #selector(nameChanged(_:)), for: .editingChanged)
 
-        var _: UIButton? = nil
-        
-        // yourChildPreferences and yourChildPreferencesDescription follows the logic from nameLabel
+        // Defines where the red warning will show up for the unfilled textfield
+        nameErrorLabel.topAnchor.constraint(equalTo: nameTextField.bottomAnchor, constant: 4).isActive = true
+        nameErrorLabel.leadingAnchor.constraint(equalTo: nameTextField.leadingAnchor).isActive = true
+
+        // Defines where the preference title will be placed on my srceen
         yourChildPreferences.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 130).isActive = true
         yourChildPreferences.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 20).isActive = true
         yourChildPreferences.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -20).isActive = true
-        
-        
+
+        // Defines where the preference descriprion will be placed on my srceen
         yourChildPreferencesDescription.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 160).isActive = true
         yourChildPreferencesDescription.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 20).isActive = true
         yourChildPreferencesDescription.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -20).isActive = true
 
+        // Makes it so I can define myself the layout of my tags, without the system automatically placing it
         preferencesFlowView.translatesAutoresizingMaskIntoConstraints = false
         discoveryFlowView.translatesAutoresizingMaskIntoConstraints = false
-        
 
-        // Define how the preferences and discovery tags should be spaced in relation to each other (side by side instead of bellow)
-        preferencesFlowView.topAnchor.constraint(equalTo: nameTextField.bottomAnchor, constant: 120).isActive = true
+        // Defines where the tags preference will be placed on my srceen
+        preferencesFlowView.topAnchor.constraint(equalTo: nameTextField.bottomAnchor, constant: 140).isActive = true
         preferencesFlowView.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 20).isActive = true
         preferencesFlowView.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -20).isActive = true
         
+        // Defines where the red warning will show up for the unchosen perefences tag
+        preferencesErrorLabel.topAnchor.constraint(equalTo: preferencesFlowView.bottomAnchor, constant: -225).isActive = true
+        preferencesErrorLabel.leadingAnchor.constraint(equalTo: preferencesFlowView.leadingAnchor).isActive = true
+
+        // Setting up the placement of my discovery tags title
         discoveryTitle.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 480).isActive = true
         discoveryTitle.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 20).isActive = true
         discoveryTitle.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -20).isActive = true
 
-        discoveryFlowView.topAnchor.constraint(equalTo: preferencesFlowView.bottomAnchor, constant: 125).isActive = true
+        // Setting up the placement of my discovery tags
+        discoveryFlowView.topAnchor.constraint(equalTo: preferencesFlowView.bottomAnchor, constant: 105).isActive = true
         discoveryFlowView.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 20).isActive = true
         discoveryFlowView.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -20).isActive = true
-        
-       
-        
 
-        // Makes sure the preferenceTapped and discoveryTapped functions are called when a tag clicked
+        // Defines where the red warning will show up for unchosen the discovery tag
+        discoveryErrorLabel.topAnchor.constraint(equalTo: discoveryFlowView.bottomAnchor, constant: -120).isActive = true
+        discoveryErrorLabel.leadingAnchor.constraint(equalTo: discoveryFlowView.leadingAnchor).isActive = true
+
+        // Inserting the preference buttons for my tags
         for pref in preferences {
             let button = createSelectableButton(title: pref, action: #selector(preferenceTapped(_:)))
             preferenceButtons.append(button)
             preferencesFlowView.addSubview(button)
         }
 
+        // Inserting the preference buttons for my tags
         for disc in discoverySources {
             let button = createSelectableButton(title: disc, action: #selector(discoveryTapped(_:)))
             discoveryButtons.append(button)
             discoveryFlowView.addSubview(button)
         }
 
-        // Defines my explore button placement
+        // Setting up the placement of my button that will lead me to the next page
         exploreButton.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor, constant: -20).isActive = true
         exploreButton.centerXAnchor.constraint(equalTo: view.centerXAnchor).isActive = true
-
-        
     }
-
-    // nameChanged the func that will define what happens when the user writes their name. When it happens the explore button will be clickable and change colors
+    
+    // Func that defines if the name was written
     @objc func nameChanged(_ textField: UITextField) {
         viewModel.updateName(textField.text ?? "")
-        exploreButton.isEnabled = viewModel.canExplore
-
-        var config = exploreButton.configuration
-        config?.baseBackgroundColor = viewModel.canExplore ? .systemBlue : .lightGray
-        exploreButton.configuration = config
-
+        nameErrorLabel.isHidden = !viewModel.model.name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+        updateExploreButtonColor()
     }
 
-    // preferenceTapped and discoveryTapped will define the behaviour of the tags (color change) when they are clicked
+
+    // Func that defines what happens when I select a preference tag
     @objc func preferenceTapped(_ sender: UIButton) {
         guard let title = sender.titleLabel?.text else { return }
         viewModel.togglePreference(title)
@@ -223,8 +265,15 @@ class UsernameViewController: UIViewController {
         var config = sender.configuration
         config?.baseBackgroundColor = viewModel.model.preferences.contains(title) ? .systemOrange : .systemGray4
         sender.configuration = config
+
+        preferencesErrorLabel.isHidden = !viewModel.model.preferences.isEmpty
+        updateExploreButtonColor()
+        
+        let announcement = viewModel.model.preferences.contains(title) ? "\(title) selecionado" : "\(title) desmarcado"
+                UIAccessibility.post(notification: .announcement, argument: announcement)
     }
 
+    // Func that defines what happens when I select a discovery tag
     @objc func discoveryTapped(_ sender: UIButton) {
         guard let title = sender.titleLabel?.text else { return }
         viewModel.toggleDiscoverySource(title)
@@ -232,10 +281,25 @@ class UsernameViewController: UIViewController {
         var config = sender.configuration
         config?.baseBackgroundColor = viewModel.model.discoverySources.contains(title) ? .systemOrange : .systemGray4
         sender.configuration = config
+
+        discoveryErrorLabel.isHidden = !viewModel.model.discoverySources.isEmpty
+        updateExploreButtonColor()
+        
+        let announcement = viewModel.model.discoverySources.contains(title) ? "\(title) selecionado" : "\(title) desmarcado"
+               UIAccessibility.post(notification: .announcement, argument: announcement)
     }
 
 
-    // createSelectableButton creates the overall appearance of the tags (spacing, color, font size)
+    // Makes sure my explore button will only change color if all the criteria is met 
+    func updateExploreButtonColor() {
+        let isReady = viewModel.canExplore
+        var config = exploreButton.configuration
+        config?.baseBackgroundColor = isReady ? .systemBlue : .lightGray
+        exploreButton.configuration = config
+    }
+
+
+    // Func that will create the overall appearence of my tags
     private func createSelectableButton(title: String, action: Selector) -> UIButton {
         var config = UIButton.Configuration.filled()
         config.title = title
@@ -248,15 +312,10 @@ class UsernameViewController: UIViewController {
         button.titleLabel?.font = UIFont.systemFont(ofSize: 14)
         button.translatesAutoresizingMaskIntoConstraints = false
         button.addTarget(self, action: action, for: .touchUpInside)
-
-        
-        // minimum height and width constraint for the tags
         button.heightAnchor.constraint(greaterThanOrEqualToConstant: 44).isActive = true
         button.widthAnchor.constraint(greaterThanOrEqualToConstant: 44).isActive = true
-
         return button
     }
-
 }
 
 #Preview {

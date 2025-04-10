@@ -5,6 +5,8 @@
 ////  Created by Raquel Ribeiro Hatem de Farias on 08/04/25.
 ////
 //
+
+// This view will define the tags setup regarding one another (side by side until it hits the margins, then continues in the line bellow) as well as its internal setup (padding, frame and etcetetar)
 import UIKit
 
 class FlowLayoutView: UIView {
