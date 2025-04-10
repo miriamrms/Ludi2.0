@@ -11,6 +11,8 @@ class UsernameViewController: UIViewController {
 
     // creates my UsernameViewModel instance and assigning it to viewModel
     let viewModel = UsernameViewModel()
+   
+
     
     // creates up the title for the user name textfield
     let nameLabel: UILabel = {
@@ -133,9 +135,7 @@ class UsernameViewController: UIViewController {
 
         exploreButton.addTarget(self, action: #selector(handleExploreTapped), for: .touchUpInside)
     }
-
-
-    // This func is defining the bahaviour of my explore button when its clicked
+    
     @objc func handleExploreTapped() {
         let isNameValid = !(viewModel.model.name.isEmpty)
         let hasPreference = !viewModel.model.preferences.isEmpty
@@ -144,25 +144,34 @@ class UsernameViewController: UIViewController {
         nameErrorLabel.isHidden = isNameValid
         preferencesErrorLabel.isHidden = hasPreference
         discoveryErrorLabel.isHidden = hasDiscovery
-        
+
         if !isNameValid {
-                UIAccessibility.post(notification: .announcement, argument: "Por favor, preencha o nome para continuar.")
-            }
+            UIAccessibility.post(notification: .announcement, argument: "Por favor, preencha o nome para continuar.")
+        }
 
-            if !hasPreference {
-                UIAccessibility.post(notification: .announcement, argument: "Selecione ao menos uma preferência.")
-            }
+        if !hasPreference {
+            UIAccessibility.post(notification: .announcement, argument: "Selecione ao menos uma preferência.")
+        }
 
-            if !hasDiscovery {
-                UIAccessibility.post(notification: .announcement, argument: "Selecione ao menos uma forma de como conheceu o Ludi.")
-            }
-
+        if !hasDiscovery {
+            UIAccessibility.post(notification: .announcement, argument: "Selecione ao menos uma forma de como conheceu o Ludi.")
+        }
 
         if isNameValid && hasPreference && hasDiscovery {
-            print("All good! Proceed to next screen.")
-            UIAccessibility.post(notification: .announcement, argument: "Tudo certo. Indo para a próxima etapa.")
+            
+            let exploreVC = ExploreViewController()
+            if let navController = self.navigationController {
+                navController.pushViewController(exploreVC, animated: false)
+            } else {
+                let navController = UINavigationController(rootViewController: exploreVC)
+                navController.modalPresentationStyle = .fullScreen
+                self.present(navController, animated: false, completion: nil)
+            }
+
         }
+
     }
+
 
     // Sets up all my user interface elements
     func setupUI() {
