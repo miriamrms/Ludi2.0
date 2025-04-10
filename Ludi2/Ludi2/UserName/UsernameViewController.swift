@@ -45,12 +45,24 @@ class UsernameViewController: UIViewController {
     // Subtitle to the preference tags
     let yourChildPreferencesDescription: UILabel = {
         let label = UILabel()
-        label.text = "Selecione o que faria a visita sua e da criança no parque melhor"
+        label.text = "Selecione o que faria a visita sua e da criança no parque melhor."
         label.font = UIFont.systemFont(ofSize: 15, weight: .medium)
+        label.textColor = .label
+        label.numberOfLines = 0
+        label.lineBreakMode = .byWordWrapping
+        label.translatesAutoresizingMaskIntoConstraints = false
+        return label
+    }()
+    
+    let discoveryTitle: UILabel = {
+        let label = UILabel()
+        label.text = "Como você conheceu o Ludi?"
+        label.font = UIFont.systemFont(ofSize: 22, weight: .medium)
         label.textColor = .label
         label.translatesAutoresizingMaskIntoConstraints = false
         return label
     }()
+
 
     //Setting up the explpore button that will navigate to the next view
     let exploreButton: UIButton = {
@@ -122,8 +134,9 @@ class UsernameViewController: UIViewController {
         view.addSubview(yourChildPreferences)
         view.addSubview(yourChildPreferencesDescription)
         
-        // the flow views bellow will define how my tags behave regarding their placement
+        // the flow views bellow will define how my tags behave regarding their placement, while the discoveryTitle is the title of how the user discovered the app
         view.addSubview(preferencesFlowView)
+        view.addSubview(discoveryTitle)
         view.addSubview(discoveryFlowView)
         
         view.addSubview(exploreButton)
@@ -159,11 +172,16 @@ class UsernameViewController: UIViewController {
         preferencesFlowView.topAnchor.constraint(equalTo: nameTextField.bottomAnchor, constant: 120).isActive = true
         preferencesFlowView.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 20).isActive = true
         preferencesFlowView.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -20).isActive = true
+        
+        discoveryTitle.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 480).isActive = true
+        discoveryTitle.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 20).isActive = true
+        discoveryTitle.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -20).isActive = true
 
-        discoveryFlowView.topAnchor.constraint(equalTo: preferencesFlowView.bottomAnchor, constant: 120).isActive = true
+        discoveryFlowView.topAnchor.constraint(equalTo: preferencesFlowView.bottomAnchor, constant: 125).isActive = true
         discoveryFlowView.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 20).isActive = true
         discoveryFlowView.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -20).isActive = true
         
+       
         
 
         // Makes sure the preferenceTapped and discoveryTapped functions are called when a tag clicked
