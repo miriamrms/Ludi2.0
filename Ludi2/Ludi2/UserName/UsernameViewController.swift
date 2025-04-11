@@ -12,6 +12,7 @@ class UsernameViewController: UIViewController {
     // creates my UsernameViewModel instance and assigning it to viewModel
     let viewModel = UsernameViewModel()
    
+    var onFinish: (() -> Void)?
 
     
     // creates up the title for the user name textfield
@@ -159,14 +160,18 @@ class UsernameViewController: UIViewController {
 
         if isNameValid && hasPreference && hasDiscovery {
             
-            let exploreVC = ExploreViewController()
-            if let navController = self.navigationController {
-                navController.pushViewController(exploreVC, animated: false)
-            } else {
-                let navController = UINavigationController(rootViewController: exploreVC)
-                navController.modalPresentationStyle = .fullScreen
-                self.present(navController, animated: false, completion: nil)
+
+            let tabBarController = MainTabBarController()
+            tabBarController.modalPresentationStyle = .fullScreen
+            if let windowScene = UIApplication.shared.connectedScenes.first as? UIWindowScene,
+               let window = windowScene.windows.first {
+                let tabBarController = MainTabBarController()
+                window.rootViewController = tabBarController
+                window.makeKeyAndVisible()
+                onFinish?()
             }
+            
+
 
         }
 
