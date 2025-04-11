@@ -16,8 +16,21 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         OnboardingPage(title: "Personalize a sua Visita", imageName: "PersonaliseOnboarding", message: "Crie uma visita personalizada para cada dia. É possível verificar a previsão do tempo, obter dicas de alimentação e higiene e montar um checklist personalizado.", nextPageIdentifier: "preferencias"),
         OnboardingPage(title: "Comece a Explorar!", imageName: "KidsOnboarding", message: "Podemos começar a aventura? Siga em frente para organizar seus passeios.", nextPageIdentifier: "fim")
     ]
-
+    
     func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) {
+
+        guard let windowScene = (scene as? UIWindowScene) else { return }
+
+        let window = UIWindow(windowScene: windowScene) // ✅ Local variable `window`
+        
+        let rootViewController = UsernameViewController()
+        let navigationController = UINavigationController(rootViewController: rootViewController)
+        
+    
+
+
+
+    
         
         guard let windowScene = (scene as? UIWindowScene) else { return }
         
@@ -50,6 +63,9 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         window = UIWindow(windowScene: windowScene)
         window?.rootViewController = navigationController
         window?.makeKeyAndVisible()
+
+    }
+  
     }
 }
 
