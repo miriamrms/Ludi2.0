@@ -8,18 +8,17 @@
 import UIKit
 
 class SceneDelegate: UIResponder, UIWindowSceneDelegate {
-
+    
     var window: UIWindow?
-
-
-//    func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) {
-//        // Use this method to optionally configure and attach the UIWindow `window` to the provided UIWindowScene `scene`.
-//        // If using a storyboard, the `window` property will automatically be initialized and attached to the scene.
-//        // This delegate does not imply the connecting scene or session are new (see `application:configurationForConnectingSceneSession` instead).
-//        guard let _ = (scene as? UIWindowScene) else { return }
-//    }
+    var onboardingPages: [OnboardingPage] = [
+        OnboardingPage(title: "Ludi: Seu Guia no\nParque", imageName: "FamilyOnboarding", message: "O Ludi foi criado para tornar as visitas ao Parque da Jaqueira mais divertidas e tranquilas para crianças autistas.", nextPageIdentifier: "map"),
+        OnboardingPage(title: "Explore o Parque da Jaqueira com o Ludi", imageName: "ParkOnboarding", message: "Descubra os melhores locais para explorar, brincar e descansar através do nosso mapa interativo.", nextPageIdentifier: "visit"),
+        OnboardingPage(title: "Personalize a sua Visita", imageName: "PersonaliseOnboarding", message: "Crie uma visita personalizada para cada dia. É possível verificar a previsão do tempo, obter dicas de alimentação e higiene e montar um checklist personalizado.", nextPageIdentifier: "preferencias"),
+        OnboardingPage(title: "Comece a Explorar!", imageName: "KidsOnboarding", message: "Podemos começar a aventura? Siga em frente para organizar seus passeios.", nextPageIdentifier: "fim")
+    ]
     
     func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) {
+
         guard let windowScene = (scene as? UIWindowScene) else { return }
 
         let window = UIWindow(windowScene: windowScene) // ✅ Local variable `window`
@@ -27,42 +26,46 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         let rootViewController = UsernameViewController()
         let navigationController = UINavigationController(rootViewController: rootViewController)
         
-        window.rootViewController = navigationController
-        window.makeKeyAndVisible()
+    
+
+
+
+    
         
-        self.window = window // ✅ Assign to the property after local `window` is set up
+        guard let windowScene = (scene as? UIWindowScene) else { return }
+        
+        let firstViewModel = OnboardingViewModel(
+            page: onboardingPages[0],
+            currentPage: 0,
+            totalPages: onboardingPages.count
+        )
+        
+        let firstVC = OnboardingViewController(viewModel: firstViewModel)
+        
+        let navigationController = UINavigationController(rootViewController: firstVC)
+        
+        firstVC.onNext = { [weak self] identifier in
+            guard let self = self else { return }
+            guard let currentIndex = onboardingPages.firstIndex(where: { $0.nextPageIdentifier == identifier }) else { return }
+            
+            let nextIndex = currentIndex + 1
+            if nextIndex < self.onboardingPages.count {
+                let nextPage = self.onboardingPages[nextIndex]
+                let nextVM = OnboardingViewModel(page: nextPage, currentPage: nextIndex, totalPages: self.onboardingPages.count)
+                let nextVC = OnboardingViewController(viewModel: nextVM)
+                nextVC.onNext = firstVC.onNext
+                navigationController.pushViewController(nextVC, animated: true)
+            } else {
+                print("✅ Fim do onboarding. Vá para Home, Login, etc.")
+            }
+        }
+
+        window = UIWindow(windowScene: windowScene)
+        window?.rootViewController = navigationController
+        window?.makeKeyAndVisible()
+
     }
-
-
-
-    func sceneDidDisconnect(_ scene: UIScene) {
-        // Called as the scene is being released by the system.
-        // This occurs shortly after the scene enters the background, or when its session is discarded.
-        // Release any resources associated with this scene that can be re-created the next time the scene connects.
-        // The scene may re-connect later, as its session was not necessarily discarded (see `application:didDiscardSceneSessions` instead).
+  
     }
-
-    func sceneDidBecomeActive(_ scene: UIScene) {
-        // Called when the scene has moved from an inactive state to an active state.
-        // Use this method to restart any tasks that were paused (or not yet started) when the scene was inactive.
-    }
-
-    func sceneWillResignActive(_ scene: UIScene) {
-        // Called when the scene will move from an active state to an inactive state.
-        // This may occur due to temporary interruptions (ex. an incoming phone call).
-    }
-
-    func sceneWillEnterForeground(_ scene: UIScene) {
-        // Called as the scene transitions from the background to the foreground.
-        // Use this method to undo the changes made on entering the background.
-    }
-
-    func sceneDidEnterBackground(_ scene: UIScene) {
-        // Called as the scene transitions from the foreground to the background.
-        // Use this method to save data, release shared resources, and store enough scene-specific state information
-        // to restore the scene back to its current state.
-    }
-
-
 }
 
