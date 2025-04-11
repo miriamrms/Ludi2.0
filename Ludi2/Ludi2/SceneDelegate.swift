@@ -18,36 +18,26 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     ]
     
     func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) {
-
         guard let windowScene = (scene as? UIWindowScene) else { return }
 
-        let window = UIWindow(windowScene: windowScene) // ✅ Local variable `window`
-        
-        let rootViewController = UsernameViewController()
-        let navigationController = UINavigationController(rootViewController: rootViewController)
-        
-    
+        // Crie a janela usando a propriedade da SceneDelegate
+        window = UIWindow(windowScene: windowScene)
 
-
-
-    
-        
-        guard let windowScene = (scene as? UIWindowScene) else { return }
-        
+        // Configure a primeira página do onboarding
         let firstViewModel = OnboardingViewModel(
             page: onboardingPages[0],
             currentPage: 0,
             totalPages: onboardingPages.count
         )
-        
         let firstVC = OnboardingViewController(viewModel: firstViewModel)
-        
+
         let navigationController = UINavigationController(rootViewController: firstVC)
-        
+
+        // Define a lógica de navegação entre as páginas
         firstVC.onNext = { [weak self] identifier in
             guard let self = self else { return }
-            guard let currentIndex = onboardingPages.firstIndex(where: { $0.nextPageIdentifier == identifier }) else { return }
-            
+            guard let currentIndex = self.onboardingPages.firstIndex(where: { $0.nextPageIdentifier == identifier }) else { return }
+
             let nextIndex = currentIndex + 1
             if nextIndex < self.onboardingPages.count {
                 let nextPage = self.onboardingPages[nextIndex]
@@ -57,15 +47,16 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
                 navigationController.pushViewController(nextVC, animated: true)
             } else {
                 print("✅ Fim do onboarding. Vá para Home, Login, etc.")
+                // Exemplo: vá para UsernameViewController
+                let usernameVC = UsernameViewController()
+                navigationController.setViewControllers([usernameVC], animated: true)
             }
         }
 
-        window = UIWindow(windowScene: windowScene)
+        // Configure a janela e torne-a visível
         window?.rootViewController = navigationController
         window?.makeKeyAndVisible()
+    }
 
-    }
-  
-    }
 }
 

@@ -34,7 +34,6 @@
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				Info.plist,
-				Onboarding/LaunchScreen.storyboard,
 			);
 			target = 4FA577B32D957E0B00456E12 /* Ludi2 */;
 		};
