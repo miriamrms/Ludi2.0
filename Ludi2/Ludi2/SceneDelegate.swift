@@ -8,35 +8,48 @@
 import UIKit
 
 class SceneDelegate: UIResponder, UIWindowSceneDelegate {
-
+    
     var window: UIWindow?
+    var onboardingPages: [OnboardingPage] = [
+        OnboardingPage(title: "Ludi: Seu Guia no\nParque", imageName: "FamilyOnboarding", message: "O Ludi foi criado para tornar as visitas ao Parque da Jaqueira mais divertidas e tranquilas para crianças autistas.", nextPageIdentifier: "map"),
+        OnboardingPage(title: "Explore o Parque da Jaqueira com o Ludi", imageName: "ParkOnboarding", message: "Descubra os melhores locais para explorar, brincar e descansar através do nosso mapa interativo.", nextPageIdentifier: "visit"),
+        OnboardingPage(title: "Personalize a sua Visita", imageName: "PersonaliseOnboarding", message: "Crie uma visita personalizada para cada dia. É possível verificar a previsão do tempo, obter dicas de alimentação e higiene e montar um checklist personalizado.", nextPageIdentifier: "preferencias"),
+        OnboardingPage(title: "Comece a Explorar!", imageName: "KidsOnboarding", message: "Podemos começar a aventura? Siga em frente para organizar seus passeios.", nextPageIdentifier: "fim")
+    ]
 
     func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) {
-
+        
         guard let windowScene = (scene as? UIWindowScene) else { return }
-
-        let window = UIWindow(windowScene: windowScene)
-
-        // Tela inicial
-        let onboardingPage = OnboardingPage(
-            title: "Ludi: Seu Guia no\nParque",
-            imageName: "familia",
-            message: "O Ludi foi criado para tornar as visitas ao Parque da Jaqueira mais divertidas...",
-            nextPageIdentifier: "map"
+        
+        let firstViewModel = OnboardingViewModel(
+            page: onboardingPages[0],
+            currentPage: 0,
+            totalPages: onboardingPages.count
         )
-
-        let introVC = OnboardingViewController(viewModel: OnboardingViewModel(page: onboardingPage))
-        let navigationController = UINavigationController(rootViewController: introVC)
-
-        introVC.onNext = { nextIdentifier in
-            // Aqui você trata o push para a próxima tela
+        
+        let firstVC = OnboardingViewController(viewModel: firstViewModel)
+        
+        let navigationController = UINavigationController(rootViewController: firstVC)
+        
+        firstVC.onNext = { [weak self] identifier in
+            guard let self = self else { return }
+            guard let currentIndex = onboardingPages.firstIndex(where: { $0.nextPageIdentifier == identifier }) else { return }
+            
+            let nextIndex = currentIndex + 1
+            if nextIndex < self.onboardingPages.count {
+                let nextPage = self.onboardingPages[nextIndex]
+                let nextVM = OnboardingViewModel(page: nextPage, currentPage: nextIndex, totalPages: self.onboardingPages.count)
+                let nextVC = OnboardingViewController(viewModel: nextVM)
+                nextVC.onNext = firstVC.onNext
+                navigationController.pushViewController(nextVC, animated: true)
+            } else {
+                print("✅ Fim do onboarding. Vá para Home, Login, etc.")
+            }
         }
 
-        window.rootViewController = navigationController
-        self.window = window
-        window.makeKeyAndVisible()
+        window = UIWindow(windowScene: windowScene)
+        window?.rootViewController = navigationController
+        window?.makeKeyAndVisible()
     }
-
-
 }
 

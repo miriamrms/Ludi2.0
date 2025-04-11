@@ -8,10 +8,15 @@
 import UIKit
 
 class OnboardingViewModel {
-    let page: OnboardingPage
+    private let page: OnboardingPage
 
-    init(page: OnboardingPage) {
+    let currentPage: Int
+    let totalPages: Int
+
+    init(page: OnboardingPage, currentPage: Int, totalPages: Int) {
         self.page = page
+        self.currentPage = currentPage
+        self.totalPages = totalPages
     }
 
     var titleLines: [String] {
@@ -30,3 +35,4 @@ class OnboardingViewModel {
         return page.nextPageIdentifier
     }
 }
+
