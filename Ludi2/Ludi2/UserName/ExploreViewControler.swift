@@ -11,10 +11,26 @@ class ExploreViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         view.backgroundColor = .blue // So it’s not just a blank screen
-        title = "Explorar"
+        title = "Mapa"
     }
 }
 
 #Preview {
     ExploreViewController()
+}
+
+class VisitViewController: UIViewController {
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        view.backgroundColor = .red
+        title = "Sua Visita"
+    }
+}
+
+class ProfileViewController: UIViewController {
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        view.backgroundColor = .green
+        title = "Perfil"
+    }
 }
