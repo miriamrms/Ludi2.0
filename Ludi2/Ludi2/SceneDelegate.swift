@@ -44,12 +44,12 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
                 let nextVM = OnboardingViewModel(page: nextPage, currentPage: nextIndex, totalPages: self.onboardingPages.count)
                 let nextVC = OnboardingViewController(viewModel: nextVM)
                 nextVC.onNext = firstVC.onNext
-                navigationController.pushViewController(nextVC, animated: true)
+                navigationController.pushViewController(nextVC, animated: false)
             } else {
                 print("✅ Fim do onboarding. Vá para Home, Login, etc.")
                 // Exemplo: vá para UsernameViewController
                 let usernameVC = UsernameViewController()
-                navigationController.setViewControllers([usernameVC], animated: true)
+                navigationController.setViewControllers([usernameVC], animated: false)
             }
         }
 
