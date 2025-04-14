@@ -152,6 +152,8 @@ class UsernameViewController: UIViewController {
         nameErrorLabel.isHidden = isNameValid
         preferencesErrorLabel.isHidden = hasPreference
         discoveryErrorLabel.isHidden = hasDiscovery
+        UserDefaults.standard.set(viewModel.model.name, forKey: "userName")
+
 
         if !isNameValid {
             UIAccessibility.post(notification: .announcement, argument: "Por favor, preencha o nome para continuar.")
@@ -166,23 +168,21 @@ class UsernameViewController: UIViewController {
         }
 
         if isNameValid && hasPreference && hasDiscovery {
-            
+            // ✅ Save the user name to UsernameViewModel
+            viewModel.updateUserName(viewModel.model.name)
 
             let tabBarController = MainTabBarController()
             tabBarController.modalPresentationStyle = .fullScreen
+
             if let windowScene = UIApplication.shared.connectedScenes.first as? UIWindowScene,
                let window = windowScene.windows.first {
-                let tabBarController = MainTabBarController()
                 window.rootViewController = tabBarController
                 window.makeKeyAndVisible()
                 onFinish?()
             }
-            
-
-
         }
-
     }
+
 
 
     // Sets up all my user interface elements
@@ -272,7 +272,7 @@ class UsernameViewController: UIViewController {
     
     // Func that defines if the name was written
     @objc func nameChanged(_ textField: UITextField) {
-        viewModel.updateName(textField.text ?? "")
+        viewModel.updateUserName(textField.text ?? "")
         nameErrorLabel.isHidden = !viewModel.model.name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
         updateExploreButtonColor()
     }
