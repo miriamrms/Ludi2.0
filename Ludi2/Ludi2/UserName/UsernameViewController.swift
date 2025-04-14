@@ -137,6 +137,47 @@ class UsernameViewController: UIViewController {
         exploreButton.addTarget(self, action: #selector(handleExploreTapped), for: .touchUpInside)
     }
     
+//    @objc func handleExploreTapped() {
+//        let isNameValid = !(viewModel.model.name.isEmpty)
+//        let hasPreference = !viewModel.model.preferences.isEmpty
+//        let hasDiscovery = !viewModel.model.discoverySources.isEmpty
+//
+//        nameErrorLabel.isHidden = isNameValid
+//        preferencesErrorLabel.isHidden = hasPreference
+//        discoveryErrorLabel.isHidden = hasDiscovery
+//
+//        if !isNameValid {
+//            UIAccessibility.post(notification: .announcement, argument: "Por favor, preencha o nome para continuar.")
+//        }
+//
+//        if !hasPreference {
+//            UIAccessibility.post(notification: .announcement, argument: "Selecione ao menos uma preferência.")
+//        }
+//
+//        if !hasDiscovery {
+//            UIAccessibility.post(notification: .announcement, argument: "Selecione ao menos uma forma de como conheceu o Ludi.")
+//        }
+//
+//        if isNameValid && hasPreference && hasDiscovery {
+//            
+//
+//            let tabBarController = MainTabBarController()
+//            tabBarController.modalPresentationStyle = .fullScreen
+//            if let windowScene = UIApplication.shared.connectedScenes.first as? UIWindowScene,
+//               let window = windowScene.windows.first {
+//                let tabBarController = MainTabBarController()
+//                window.rootViewController = tabBarController
+//                window.makeKeyAndVisible()
+//                onFinish?()
+//            }
+//            
+//
+//
+//        }
+//
+//    }
+
+    
     @objc func handleExploreTapped() {
         let isNameValid = !(viewModel.model.name.isEmpty)
         let hasPreference = !viewModel.model.preferences.isEmpty
@@ -145,6 +186,8 @@ class UsernameViewController: UIViewController {
         nameErrorLabel.isHidden = isNameValid
         preferencesErrorLabel.isHidden = hasPreference
         discoveryErrorLabel.isHidden = hasDiscovery
+        UserDefaults.standard.set(viewModel.model.name, forKey: "userName")
+
 
         if !isNameValid {
             UIAccessibility.post(notification: .announcement, argument: "Por favor, preencha o nome para continuar.")
@@ -159,23 +202,21 @@ class UsernameViewController: UIViewController {
         }
 
         if isNameValid && hasPreference && hasDiscovery {
-            
+            // ✅ Save the user name to UsernameViewModel
+            viewModel.updateUserName(viewModel.model.name)
 
             let tabBarController = MainTabBarController()
             tabBarController.modalPresentationStyle = .fullScreen
+
             if let windowScene = UIApplication.shared.connectedScenes.first as? UIWindowScene,
                let window = windowScene.windows.first {
-                let tabBarController = MainTabBarController()
                 window.rootViewController = tabBarController
                 window.makeKeyAndVisible()
                 onFinish?()
             }
-            
-
-
         }
-
     }
+
 
 
     // Sets up all my user interface elements
@@ -265,7 +306,7 @@ class UsernameViewController: UIViewController {
     
     // Func that defines if the name was written
     @objc func nameChanged(_ textField: UITextField) {
-        viewModel.updateName(textField.text ?? "")
+        viewModel.updateUserName(textField.text ?? "")
         nameErrorLabel.isHidden = !viewModel.model.name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
         updateExploreButtonColor()
     }
