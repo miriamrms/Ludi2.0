@@ -5,10 +5,11 @@
 //  Created by Keine Vitor de Santana on 27/03/25.
 //
 
+
 import UIKit
 
 class SceneDelegate: UIResponder, UIWindowSceneDelegate {
-    
+
     var window: UIWindow?
     var onboardingPages: [OnboardingPage] = [
         OnboardingPage(title: "Ludi: Seu Guia no\nParque", imageName: "FamilyOnboarding", message: "O Ludi foi criado para tornar as visitas ao Parque da Jaqueira mais divertidas e tranquilas para crianças autistas.", nextPageIdentifier: "map"),
@@ -16,24 +17,30 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         OnboardingPage(title: "Personalize a sua Visita", imageName: "PersonaliseOnboarding", message: "Crie uma visita personalizada para cada dia. É possível verificar a previsão do tempo, obter dicas de alimentação e higiene e montar um checklist personalizado.", nextPageIdentifier: "preferencias"),
         OnboardingPage(title: "Comece a Explorar!", imageName: "KidsOnboarding", message: "Podemos começar a aventura? Siga em frente para organizar seus passeios.", nextPageIdentifier: "fim")
     ]
-    
-    func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) {
+
+    func scene(_ scene: UIScene,
+               willConnectTo session: UISceneSession,
+               options connectionOptions: UIScene.ConnectionOptions) {
+        
         guard let windowScene = (scene as? UIWindowScene) else { return }
 
-        // Crie a janela usando a propriedade da SceneDelegate
         window = UIWindow(windowScene: windowScene)
 
-        // Configure a primeira página do onboarding
+        // Create the first onboarding screen
         let firstViewModel = OnboardingViewModel(
             page: onboardingPages[0],
             currentPage: 0,
             totalPages: onboardingPages.count
         )
-        let firstVC = OnboardingViewController(viewModel: firstViewModel)
 
+        let firstVC = OnboardingViewController(viewModel: firstViewModel)
         let navigationController = UINavigationController(rootViewController: firstVC)
 
-        // Define a lógica de navegação entre as páginas
+        // Set root view controller immediately to avoid black screen
+        window?.rootViewController = navigationController
+        window?.makeKeyAndVisible()
+
+        // Handle navigation between onboarding pages
         firstVC.onNext = { [weak self] identifier in
             guard let self = self else { return }
             guard let currentIndex = self.onboardingPages.firstIndex(where: { $0.nextPageIdentifier == identifier }) else { return }
@@ -46,17 +53,17 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
                 nextVC.onNext = firstVC.onNext
                 navigationController.pushViewController(nextVC, animated: false)
             } else {
-                print("✅ Fim do onboarding. Vá para Home, Login, etc.")
-                // Exemplo: vá para UsernameViewController
+                print("✅ Fim do onboarding. Vá para UsernameViewController.")
                 let usernameVC = UsernameViewController()
+
                 navigationController.setViewControllers([usernameVC], animated: false)
+                
+                usernameVC.onFinish = { [weak self] in
+                    let mainTabBar = MainTabBarController()
+                    self?.window?.rootViewController = mainTabBar
+                    self?.window?.makeKeyAndVisible()
+                }
             }
         }
-
-        // Configure a janela e torne-a visível
-        window?.rootViewController = navigationController
-        window?.makeKeyAndVisible()
     }
-
 }
-
