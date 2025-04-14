@@ -27,10 +27,4 @@ class VisitViewController: UIViewController {
     }
 }
 
-class ProfileViewController: UIViewController {
-    override func viewDidLoad() {
-        super.viewDidLoad()
-        view.backgroundColor = .green
-        title = "Perfil"
-    }
-}
+

@@ -6,9 +6,11 @@
 //
 
 import Foundation
+import UIKit
 
 struct UserModel {
     var name: String = ""
     var preferences: [String] = []
     var discoverySources: [String] = []
+    var profileImage: UIImage? = nil  // Make sure this line is here
 }
