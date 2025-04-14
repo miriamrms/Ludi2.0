@@ -10,8 +10,9 @@ import UIKit
 
 class OnboardingViewController: UIViewController {
     
-    private let viewModel: OnboardingViewModel
+    private var viewModel: OnboardingViewModel
     var onNext: ((String) -> Void)?
+    
     
     init(viewModel: OnboardingViewModel) {
         self.viewModel = viewModel
@@ -33,8 +34,11 @@ class OnboardingViewController: UIViewController {
         view.backgroundColor = UIColor(named: "White") ?? .systemGreen
         setupUI()
         setupConstraints()
+        navigationItem.backBarButtonItem = UIBarButtonItem(title: "Voltar", style: .plain, target: nil, action: nil)
+        navigationController?.navigationBar.tintColor = UIColor(named: "GreenDark2")
+        
     }
-
+    
     private func setupUI() {
         titleLabel.numberOfLines = 0
         titleLabel.textAlignment = .center
@@ -43,7 +47,7 @@ class OnboardingViewController: UIViewController {
         titleLabel.text = viewModel.titleLines.joined(separator: "\n")
 
         imageView.image = viewModel.image
-        imageView.contentMode = .scaleAspectFit
+        imageView.contentMode = .scaleAspectFill
 
         messageLabel.text = viewModel.message
         messageLabel.font = UIFont.systemFont(ofSize: 15, weight: .medium)
@@ -65,6 +69,8 @@ class OnboardingViewController: UIViewController {
         pageControl.isUserInteractionEnabled = false
 
         [titleLabel, imageView, messageLabel, pageControl, nextButton].forEach { view.addSubview($0) }
+        
+        updateUI()
     }
 
     private func setupConstraints() {
@@ -95,10 +101,17 @@ class OnboardingViewController: UIViewController {
             nextButton.heightAnchor.constraint(equalToConstant: 56),
         ])
     }
+    
+    private func updateUI() {
+           titleLabel.text = viewModel.titleLines.joined(separator: "\n")
+           imageView.image = viewModel.image
+           messageLabel.text = viewModel.message
+           pageControl.currentPage = viewModel.currentPage
+           pageControl.numberOfPages = viewModel.totalPages
+       }
 
     @objc private func nextTapped() {
         onNext?(viewModel.nextPageIdentifier)
+        
     }
 }
-
-

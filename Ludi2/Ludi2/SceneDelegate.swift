@@ -51,18 +51,18 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
                 let nextVM = OnboardingViewModel(page: nextPage, currentPage: nextIndex, totalPages: self.onboardingPages.count)
                 let nextVC = OnboardingViewController(viewModel: nextVM)
                 nextVC.onNext = firstVC.onNext
-                navigationController.pushViewController(nextVC, animated: true)
+                navigationController.pushViewController(nextVC, animated: false)
             } else {
                 print("✅ Fim do onboarding. Vá para UsernameViewController.")
                 let usernameVC = UsernameViewController()
+
+                navigationController.setViewControllers([usernameVC], animated: false)
                 
                 usernameVC.onFinish = { [weak self] in
                     let mainTabBar = MainTabBarController()
                     self?.window?.rootViewController = mainTabBar
                     self?.window?.makeKeyAndVisible()
                 }
-
-                navigationController.setViewControllers([usernameVC], animated: true)
             }
         }
     }
