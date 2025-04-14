@@ -20,11 +20,26 @@ class ExploreViewController: UIViewController {
 }
 
 class VisitViewController: UIViewController {
+
     override func viewDidLoad() {
         super.viewDidLoad()
-        view.backgroundColor = .red
         title = "Sua Visita"
+        showVisitScreen()
+    }
+
+    private func showVisitScreen() {
+        let visitScreen = VisitScreenViewController()
+        addChild(visitScreen)
+        view.addSubview(visitScreen.view)
+        visitScreen.view.frame = view.bounds
+        visitScreen.view.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+        visitScreen.didMove(toParent: self)
     }
 }
-
-
+class ProfileViewController: UIViewController {
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        view.backgroundColor = .green
+        title = "Perfil"
+    }
+}
