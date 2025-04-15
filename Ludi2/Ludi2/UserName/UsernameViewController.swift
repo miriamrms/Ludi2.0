@@ -30,6 +30,7 @@ class UsernameViewController: UIViewController {
 
         nameTextField.addTarget(self, action: #selector(nameChanged(_:)), for: .editingChanged)
         exploreButton.addTarget(self, action: #selector(exploreTapped), for: .touchUpInside)
+        hideKeyboardWhenTappedAround()
     }
 
     override func viewDidLayoutSubviews() {
@@ -222,6 +223,17 @@ class UsernameViewController: UIViewController {
     }
 }
 
+extension UIViewController {
+    func hideKeyboardWhenTappedAround() {
+        let tap = UITapGestureRecognizer(target: self, action: #selector(dismissKeyboard))
+        tap.cancelsTouchesInView = false
+        view.addGestureRecognizer(tap)
+    }
+
+    @objc func dismissKeyboard() {
+        view.endEditing(true)
+    }
+}
 
 
 #Preview {
