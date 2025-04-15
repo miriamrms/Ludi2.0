@@ -31,7 +31,7 @@ class OnboardingViewController: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        view.backgroundColor = UIColor(named: "White") ?? .systemGreen
+        view.backgroundColor = UIColor(named: "GreenLight1") ?? .systemGreen
         setupUI()
         setupConstraints()
         navigationItem.backBarButtonItem = UIBarButtonItem(title: "Voltar", style: .plain, target: nil, action: nil)
@@ -56,9 +56,9 @@ class OnboardingViewController: UIViewController {
         messageLabel.textAlignment = .left
 
         nextButton.setTitle("Próximo", for: .normal)
-        nextButton.setTitleColor(.white, for: .normal)
+        nextButton.setTitleColor(UIColor(named: "GreenLight1"), for: .normal)
         nextButton.titleLabel?.font = UIFont.systemFont(ofSize: 17, weight: .semibold)
-        nextButton.backgroundColor = UIColor(named: "GreenDark2") ?? .systemOrange
+        nextButton.backgroundColor = UIColor(named: "GreenDark2")
         nextButton.layer.cornerRadius = 10
         nextButton.addTarget(self, action: #selector(nextTapped), for: .touchUpInside)
 
