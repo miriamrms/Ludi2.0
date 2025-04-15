@@ -33,11 +33,22 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
             totalPages: onboardingPages.count
         )
 
+        let onboardingDidFinished = UserDefaults.standard.bool(forKey: "onboardingDidFinished")
+        
         let firstVC = OnboardingViewController(viewModel: firstViewModel)
-        let navigationController = UINavigationController(rootViewController: firstVC)
+        
+        let onboardingNavigationController = UINavigationController(rootViewController: firstVC)
+        
+        let mainNavigationController = UINavigationController(rootViewController: MainTabBarController())
 
         // Set root view controller immediately to avoid black screen
-        window?.rootViewController = navigationController
+        if onboardingDidFinished{
+            window?.rootViewController = mainNavigationController
+        }
+        else{
+            window?.rootViewController = onboardingNavigationController
+        }
+        
         window?.makeKeyAndVisible()
 
         // Handle navigation between onboarding pages
@@ -51,12 +62,12 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
                 let nextVM = OnboardingViewModel(page: nextPage, currentPage: nextIndex, totalPages: self.onboardingPages.count)
                 let nextVC = OnboardingViewController(viewModel: nextVM)
                 nextVC.onNext = firstVC.onNext
-                navigationController.pushViewController(nextVC, animated: false)
+                onboardingNavigationController.pushViewController(nextVC, animated: false)
             } else {
                 print("✅ Fim do onboarding. Vá para UsernameViewController.")
                 let usernameVC = UsernameViewController()
 
-                navigationController.setViewControllers([usernameVC], animated: false)
+                onboardingNavigationController.setViewControllers([usernameVC], animated: false)
                 
                 usernameVC.onFinish = { [weak self] in
                     let mainTabBar = MainTabBarController()

@@ -28,9 +28,15 @@ class ProfileViewController: UIViewController {
     private let favoritesTitleLabel = UILabel()
 
     override func viewDidLoad() {
+
         super.viewDidLoad()
         view.backgroundColor = UIColor(named: "White") ?? .systemGreen
-
+        
+        setupCustomTitle()
+        setupNavigationBar()
+        setupNavigationBarAppearance()
+        
+        
         if ProfileViewModel.shared == nil {
             ProfileViewModel.initializeShared(user: userModel)
         }
@@ -51,6 +57,60 @@ class ProfileViewController: UIViewController {
 
         renderCards()
     }
+    
+    private func setupNavigationBar() {
+        navigationItem.rightBarButtonItem = UIBarButtonItem(
+            title: "Editar",
+            style: .plain,
+            target: self,
+            action: #selector(editNameTapped)
+            
+        )
+    }
+
+    
+    private func setupCustomTitle() {
+        let titleLabel = UILabel()
+        titleLabel.text = "Perfil"
+        titleLabel.font = UIFont.systemFont(ofSize: 17, weight: .regular)
+        titleLabel.textColor = .black
+        navigationItem.titleView = titleLabel
+    }
+
+    
+    @objc private func editNameTapped() {
+        let alert = UIAlertController(title: "Editar Nome", message: "Digite seu novo nome", preferredStyle: .alert)
+        alert.addTextField { textField in
+            textField.placeholder = "Novo nome"
+            textField.text = UserDefaults.standard.string(forKey: "userName") ?? ""
+        }
+
+        alert.addAction(UIAlertAction(title: "Cancelar", style: .cancel))
+        alert.addAction(UIAlertAction(title: "Salvar", style: .default) { [weak self] _ in
+            guard let self = self, let newName = alert.textFields?.first?.text, !newName.isEmpty else { return }
+
+            UserDefaults.standard.set(newName, forKey: "userName")
+            nameLabel.text = newName
+            nameLabel.accessibilityLabel = newName
+        })
+
+        present(alert, animated: true)
+    }
+    
+    private func setupNavigationBarAppearance() {
+        let appearance = UINavigationBarAppearance()
+        appearance.configureWithOpaqueBackground()
+        appearance.backgroundColor = UIColor(named: "GreenLight2")
+        appearance.titleTextAttributes = [.foregroundColor: UIColor.black]
+        appearance.largeTitleTextAttributes = [.foregroundColor: UIColor.black]
+
+        navigationController?.navigationBar.standardAppearance = appearance
+        navigationController?.navigationBar.scrollEdgeAppearance = appearance
+        navigationController?.navigationBar.compactAppearance = appearance
+        navigationController?.navigationBar.tintColor = .black
+    }
+
+
 
     override func viewDidLayoutSubviews() {
         super.viewDidLayoutSubviews()
@@ -61,7 +121,7 @@ class ProfileViewController: UIViewController {
 
         let isSmallScreen = screenHeight < 700
         let isLargeScreen = screenHeight > 800
-        let profileImageSize = screenWidth * (isSmallScreen ? 0.35 : 0.42)
+        let profileImageSize = screenWidth * (isSmallScreen ? 0.25 : 0.30)
         
         greenSquareView.frame = CGRect(
             x: (screenWidth - 405) / 10,
@@ -73,10 +133,12 @@ class ProfileViewController: UIViewController {
        
             profileImageView.frame = CGRect(
                 x: (screenWidth - profileImageSize) / 2,
-                y: screenHeight * (isSmallScreen ? 0.04 : 0.07),
+                y: screenHeight * (isSmallScreen ? 0.1 : 0.15),
                 width: profileImageSize,
                 height: profileImageSize
             )
+        
+        profileImageView.layer.cornerRadius = profileImageSize / 2
 
             nameLabel.frame = CGRect(
                 x: sideMargin,
@@ -341,7 +403,14 @@ extension ProfileViewController: UIImagePickerControllerDelegate, UINavigationCo
     func imagePickerControllerDidCancel(_ picker: UIImagePickerController) {
         picker.dismiss(animated: true)
     }
+    
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        navigationController?.setNavigationBarHidden(false, animated: false)
+    }
+
 }
+
 
 
 #Preview {
