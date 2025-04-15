@@ -34,7 +34,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         )
 
         let firstVC = OnboardingViewController(viewModel: firstViewModel)
-        let navigationController = UINavigationController(rootViewController: firstVC)
+        let navigationController = UINavigationController(rootViewController: ExploreViewController())
 
         // Set root view controller immediately to avoid black screen
         window?.rootViewController = navigationController
