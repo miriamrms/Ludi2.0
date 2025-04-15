@@ -19,7 +19,7 @@ public class CoreDataManager {
     
     /// Initializes Core Data container and context.
     init(){
-        container = NSPersistentContainer(name: "Ludi")
+        container = NSPersistentContainer(name: "LudiModel")
         container.loadPersistentStores { description, error in
             if let error = error {
                 print("Error loading core data \(error.localizedDescription)")
@@ -38,7 +38,7 @@ public class CoreDataManager {
             }
         }
     
-    // MARK: CRUD
+    // MARK: User CRUD
     
     /// Creates a new user and saves it to Core Data.
     func createUser(name: String, signupSource: String){
@@ -46,6 +46,16 @@ public class CoreDataManager {
         user.name = name
         user.signupSource = signupSource
         save()
+    }
+    
+    func fetchUser() -> [User] {
+            let request: NSFetchRequest<User> = User.fetchRequest()
+            do {
+                return try context.fetch(request)
+            } catch {
+                print("error fetching \(error)")
+                return []
+            }
     }
     
     
