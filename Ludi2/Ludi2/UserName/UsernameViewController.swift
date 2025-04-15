@@ -210,7 +210,7 @@ class UsernameViewController: UIViewController {
 
         if isFormValid() {
             viewModel.updateUserName(nameTextField.text ?? "")
-            viewModel.teste()
+            viewModel.createUser()
             onFinish?()
         } else {
             if !nameFilled {

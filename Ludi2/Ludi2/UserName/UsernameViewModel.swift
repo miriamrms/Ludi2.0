@@ -44,6 +44,10 @@
 import Foundation
 
 class UsernameViewModel {
+    
+    let defaults = UserDefaults.standard
+    
+    let coreDataManager = CoreDataManager.shared
     // The model that holds user data
     private(set) var model = UserModel()
 
@@ -58,9 +62,9 @@ class UsernameViewModel {
             model.name = name
         }
 
-    func teste() {
-        print(model.name)
-        print(model.discoverySources)
+    func createUser() {
+        coreDataManager.createUser(name: model.name, signupSource: model.discoverySources)
+        UserDefaults.standard.set(true, forKey: "onboardingDidFinished")
     }
 
     // Toggle discovery source selection (adds or removes discovery source from the model)
