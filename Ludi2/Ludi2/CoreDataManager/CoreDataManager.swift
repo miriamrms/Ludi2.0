@@ -41,8 +41,11 @@ public class CoreDataManager {
     // MARK: CRUD
     
     /// Creates a new user and saves it to Core Data.
-    func createUser(name: String){
-        
+    func createUser(name: String, signupSource: String){
+        let user = User(context: context)
+        user.name = name
+        user.signupSource = signupSource
+        save()
     }
     
     
