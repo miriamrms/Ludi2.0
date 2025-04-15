@@ -23,9 +23,9 @@ class RoundedGreenSquareView: UIView {
     // Setup the view with a green border and round corners
     private func setupView() {
         self.layer.borderWidth = 2
-        self.layer.borderColor = UIColor.green.cgColor
+        self.layer.borderColor = UIColor(named: "GreenLight2")?.cgColor
         self.layer.cornerRadius = 20
         self.clipsToBounds = true
-        self.backgroundColor = .green
+        self.backgroundColor = UIColor(named: "GreenLight2")
     }
 }

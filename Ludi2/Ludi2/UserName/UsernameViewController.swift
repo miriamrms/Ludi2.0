@@ -130,8 +130,9 @@ class UsernameViewController: UIViewController {
     //  method that gets called once when the view controllers view is first loaded into memory
     override func viewDidLoad() {
         super.viewDidLoad()
-        view.backgroundColor = .systemGroupedBackground
-        
+
+        view.backgroundColor = UIColor(named: "White") ?? .systemGreen
+
         let tapGesture = UITapGestureRecognizer(target: self, action: #selector(dismissKeyboard))
             view.addGestureRecognizer(tapGesture)
 
@@ -139,10 +140,11 @@ class UsernameViewController: UIViewController {
 
         exploreButton.addTarget(self, action: #selector(handleExploreTapped), for: .touchUpInside)
     }
-    
+
     @objc func dismissKeyboard() {
         view.endEditing(true)
     }
+
     
     @objc func handleExploreTapped() {
         let isNameValid = !(viewModel.model.name.isEmpty)

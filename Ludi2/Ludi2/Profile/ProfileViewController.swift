@@ -5,179 +5,6 @@
 //  Created by Raquel Ribeiro Hatem de Farias on 14/04/25.
 //
 
-//import UIKit
-//import AVFoundation
-//import Photos
-//
-//class ProfileViewController: UIViewController {
-//
-//    private let greenSquareView = RoundedGreenSquareView()
-//    private let profileImageView = UIImageView()
-//    private let imagePicker = UIImagePickerController()
-//    
-//    let userModel = UserModel()
-//    var userName: String = ""
-//
-//    // initializing ProfileViewModel and sharing across the app
-//    override func viewDidLoad() {
-//        super.viewDidLoad()
-//        
-//        view.addSubview(greenSquareView)
-//        
-//        // Initialize ProfileViewModel shared instance with a user model if not already done
-//        if ProfileViewModel.shared == nil {
-//            ProfileViewModel.initializeShared(user: userModel)
-//        }
-//        
-//        setupProfileImageView()
-//        imagePicker.delegate = self
-//
-//
-//        view.backgroundColor = .systemBackground
-//        setupNameLabel()
-//        
-//        greenSquareView.translatesAutoresizingMaskIntoConstraints = false
-//               NSLayoutConstraint.activate([
-//                   greenSquareView.centerXAnchor.constraint(equalTo: view.centerXAnchor),
-//                   greenSquareView.topAnchor.constraint(equalTo: profileImageView.bottomAnchor, constant: -300),
-//                   greenSquareView.widthAnchor.constraint(equalToConstant: 405),
-//                   greenSquareView.heightAnchor.constraint(equalToConstant: 400)
-//               ])
-//        
-//        
-//       
-//    }
-//
-//    private let nameLabel = UILabel()
-//    
-//    private func setupProfileImageView() {
-//        view.addSubview(profileImageView)
-//        profileImageView.translatesAutoresizingMaskIntoConstraints = false
-//        profileImageView.contentMode = .scaleAspectFit
-//        profileImageView.layer.cornerRadius = 60
-//        profileImageView.clipsToBounds = true
-//        profileImageView.isUserInteractionEnabled = true
-//        profileImageView.tintColor = .white // Optional if you're using template image
-//
-//        if let image = ProfileViewModel.shared?.profileImage {
-//            profileImageView.image = image
-//        } else {
-//            profileImageView.image = UIImage(systemName: "photo.circle.fill")
-//        }
-//
-//        let tapGesture = UITapGestureRecognizer(target: self, action: #selector(profileImageTapped))
-//        profileImageView.addGestureRecognizer(tapGesture)
-//
-//        NSLayoutConstraint.activate([
-//            profileImageView.centerXAnchor.constraint(equalTo: view.centerXAnchor),
-//            profileImageView.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 10),
-//            profileImageView.widthAnchor.constraint(equalToConstant: 170),
-//            profileImageView.heightAnchor.constraint(equalToConstant: 170)
-//        ])
-//    }
-//    
-//    @objc private func profileImageTapped() {
-//        checkPermissionsAndPresentOptions()
-//    }
-//
-//    private func checkPermissionsAndPresentOptions() {
-//        AVCaptureDevice.requestAccess(for: .video) { grantedCamera in
-//            PHPhotoLibrary.requestAuthorization { status in
-//                DispatchQueue.main.async {
-//                    if grantedCamera && status == .authorized {
-//                        self.showImageSourceOptions()
-//                    } else {
-//                        self.showPermissionAlert()
-//                    }
-//                }
-//            }
-//        }
-//    }
-//    
-//    private func showImageSourceOptions() {
-//        let alert = UIAlertController(title: "Foto de Perfil", message: "Escolha uma opção", preferredStyle: .actionSheet)
-//
-//        if UIImagePickerController.isSourceTypeAvailable(.camera) {
-//            alert.addAction(UIAlertAction(title: "Tirar foto", style: .default) { _ in
-//                self.presentImagePicker(sourceType: .camera)
-//            })
-//        }
-//
-//        alert.addAction(UIAlertAction(title: "Escolher da galeria", style: .default) { _ in
-//            self.presentImagePicker(sourceType: .photoLibrary)
-//        })
-//
-//        alert.addAction(UIAlertAction(title: "Cancelar", style: .cancel))
-//
-//        present(alert, animated: true)
-//    }
-//
-//    private func presentImagePicker(sourceType: UIImagePickerController.SourceType) {
-//        imagePicker.sourceType = sourceType
-//        present(imagePicker, animated: true)
-//    }
-//
-//
-//    private func showPermissionAlert() {
-//        let alert = UIAlertController(
-//            title: "Permissões necessárias",
-//            message: "Conceda acesso à câmera e às fotos nas configurações para mudar sua foto de perfil.",
-//            preferredStyle: .alert
-//        )
-//
-//        alert.addAction(UIAlertAction(title: "Abrir Ajustes", style: .default) { _ in
-//            guard let settingsURL = URL(string: UIApplication.openSettingsURLString) else { return }
-//            UIApplication.shared.open(settingsURL)
-//        })
-//
-//        alert.addAction(UIAlertAction(title: "Cancelar", style: .cancel))
-//        present(alert, animated: true)
-//    }
-//
-//
-//    private func setupNameLabel() {
-//        view.addSubview(nameLabel)
-//        nameLabel.translatesAutoresizingMaskIntoConstraints = false
-//        nameLabel.font = UIFont.preferredFont(forTextStyle: .largeTitle)
-//        nameLabel.textColor = .label
-//        nameLabel.textAlignment = .center
-//        nameLabel.adjustsFontForContentSizeCategory = true
-//        nameLabel.numberOfLines = 0
-//
-//        // Retrieving the stored name
-//        let storedName = UserDefaults.standard.string(forKey: "userName") ?? ""
-//
-//        // Update label
-//        nameLabel.text = storedName.isEmpty ? "Olá!" : "\(storedName)!"
-//        nameLabel.accessibilityLabel = nameLabel.text
-//
-//        NSLayoutConstraint.activate([
-//            nameLabel.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 190),
-//            nameLabel.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 20),
-//            nameLabel.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -20)
-//        ])
-//    }
-//    
-//}
-//
-//extension ProfileViewController: UIImagePickerControllerDelegate, UINavigationControllerDelegate {
-//    func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey : Any]) {
-//        if let selectedImage = info[.originalImage] as? UIImage {
-//            profileImageView.image = selectedImage
-//            ProfileViewModel.shared?.updateProfileImage(selectedImage)
-//        }
-//        picker.dismiss(animated: true)
-//    }
-//
-//    func imagePickerControllerDidCancel(_ picker: UIImagePickerController) {
-//        picker.dismiss(animated: true)
-//    }
-//}
-//
-//
-//#Preview {
-//    ProfileViewController()
-//}
 
 import UIKit
 import AVFoundation
@@ -200,6 +27,7 @@ class ProfileViewController: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
+        view.backgroundColor = UIColor(named: "White") ?? .systemGreen
 
         view.addSubview(greenSquareView)
 
@@ -374,7 +202,7 @@ class ProfileViewController: UIViewController {
             favoritesStack.topAnchor.constraint(equalTo: favoritesTitleLabel.bottomAnchor, constant: 8),
             favoritesStack.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 20),
             favoritesStack.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -20),
-            favoritesStack.heightAnchor.constraint(equalToConstant: 120)
+            favoritesStack.heightAnchor.constraint(equalToConstant: 130)
         ])
 
         renderCards()
@@ -407,11 +235,12 @@ class ProfileViewController: UIViewController {
         label.text = text
         label.textAlignment = .center
         label.numberOfLines = 0
-        label.backgroundColor = UIColor.systemGreen.withAlphaComponent(0.2)
+        label.backgroundColor = UIColor(named: "GreenLight2") ?? .systemGreen
         label.layer.cornerRadius = 8
         label.clipsToBounds = true
         return label
     }
+
 
     private func makeVisitCard(day: String, date: String, month: String) -> UIView {
         let stack = UIStackView()
@@ -431,7 +260,8 @@ class ProfileViewController: UIViewController {
         [dayLabel, dateLabel, monthLabel].forEach { stack.addArrangedSubview($0) }
 
         let card = UIView()
-        card.backgroundColor = .systemTeal.withAlphaComponent(0.6)
+        card.backgroundColor = UIColor(named: "GreenLight2") ?? .systemTeal
+
         card.layer.cornerRadius = 10
         card.translatesAutoresizingMaskIntoConstraints = false
         card.widthAnchor.constraint(equalToConstant: 70).isActive = true
