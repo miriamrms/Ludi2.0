@@ -16,7 +16,7 @@ class MainTabBarController: UITabBarController {
 
 
         let exploreVC = ExploreViewController()
-        let visitVC = VisitViewController()
+        let visitVC = VisitScreenViewController()
         let profileVC = ProfileViewController()
 
         exploreVC.tabBarItem = UITabBarItem(title: "Mapa", image: UIImage(systemName: "map"), tag: 0)
