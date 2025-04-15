@@ -41,19 +41,14 @@ class ProfileViewModel {
         model.profileImage = image
     }
 
-    func getPreferences() -> [String] {
-        return model.preferences
-    }
+    
 
-    func getDiscoverySources() -> [String] {
-        return model.discoverySources
-    }
-
-    func updatePreferences(_ preferences: [String]) {
-        model.preferences = preferences
-    }
-
-    func updateDiscoverySources(_ sources: [String]) {
-        model.discoverySources = sources
-    }
+//    func getDiscoverySources() -> [String] {
+//        return model.discoverySources
+//    }
+//
+//    
+//    func updateDiscoverySources(_ sources: [String]) {
+//        model.discoverySources = sources
+//    }
 }

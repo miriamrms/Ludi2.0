@@ -50,7 +50,6 @@ class UsernameViewModel {
     // Computed property that determines if the Explore button can be enabled
     var canExplore: Bool {
         return !model.name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty &&
-               !model.preferences.isEmpty &&
                !model.discoverySources.isEmpty
     }
 
@@ -59,21 +58,15 @@ class UsernameViewModel {
             model.name = name
         }
 
-    // Toggle preference selection (adds or removes preference from the model)
-    func togglePreference(_ preference: String) {
-        if model.preferences.contains(preference) {
-            model.preferences.removeAll { $0 == preference }
-        } else {
-            model.preferences.append(preference)
-        }
+    func teste() {
+        print(model.name)
+        print(model.discoverySources)
     }
 
     // Toggle discovery source selection (adds or removes discovery source from the model)
-    func toggleDiscoverySource(_ source: String) {
-        if model.discoverySources.contains(source) {
-            model.discoverySources.removeAll { $0 == source }
-        } else {
-            model.discoverySources.append(source)
-        }
+    // Seleciona apenas uma discovery source por vez
+    func updateDiscoverySource(_ source: String) {
+        model.discoverySources = source
     }
+
 }
