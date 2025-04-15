@@ -130,52 +130,12 @@ class UsernameViewController: UIViewController {
     //  method that gets called once when the view controllers view is first loaded into memory
     override func viewDidLoad() {
         super.viewDidLoad()
-        view.backgroundColor = .systemGroupedBackground
+        view.backgroundColor = UIColor(named: "White") ?? .systemGreen
 
         setupUI()
 
         exploreButton.addTarget(self, action: #selector(handleExploreTapped), for: .touchUpInside)
     }
-    
-//    @objc func handleExploreTapped() {
-//        let isNameValid = !(viewModel.model.name.isEmpty)
-//        let hasPreference = !viewModel.model.preferences.isEmpty
-//        let hasDiscovery = !viewModel.model.discoverySources.isEmpty
-//
-//        nameErrorLabel.isHidden = isNameValid
-//        preferencesErrorLabel.isHidden = hasPreference
-//        discoveryErrorLabel.isHidden = hasDiscovery
-//
-//        if !isNameValid {
-//            UIAccessibility.post(notification: .announcement, argument: "Por favor, preencha o nome para continuar.")
-//        }
-//
-//        if !hasPreference {
-//            UIAccessibility.post(notification: .announcement, argument: "Selecione ao menos uma preferência.")
-//        }
-//
-//        if !hasDiscovery {
-//            UIAccessibility.post(notification: .announcement, argument: "Selecione ao menos uma forma de como conheceu o Ludi.")
-//        }
-//
-//        if isNameValid && hasPreference && hasDiscovery {
-//            
-//
-//            let tabBarController = MainTabBarController()
-//            tabBarController.modalPresentationStyle = .fullScreen
-//            if let windowScene = UIApplication.shared.connectedScenes.first as? UIWindowScene,
-//               let window = windowScene.windows.first {
-//                let tabBarController = MainTabBarController()
-//                window.rootViewController = tabBarController
-//                window.makeKeyAndVisible()
-//                onFinish?()
-//            }
-//            
-//
-//
-//        }
-//
-//    }
 
     
     @objc func handleExploreTapped() {
