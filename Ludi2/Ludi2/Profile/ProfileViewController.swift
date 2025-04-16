@@ -76,6 +76,7 @@ class ProfileViewController: UIViewController {
         renderCards()
     }
     
+    // Setting up the title and the button in my nav bar
     private func setupNavigationBar() {
         navigationItem.title = "Perfil"
         navigationItem.rightBarButtonItem = UIBarButtonItem(
@@ -87,7 +88,7 @@ class ProfileViewController: UIViewController {
         )
     }
     
-    
+    // Making my name change when I use the edit button
     @objc private func editNameTapped() {
         let alert = UIAlertController(title: "Editar Nome", message: "Digite seu novo nome", preferredStyle: .alert)
         alert.addTextField { textField in
@@ -107,6 +108,7 @@ class ProfileViewController: UIViewController {
         present(alert, animated: true)
     }
     
+    // Personalizing the appearance of my nav bar
     private func setupNavigationBarAppearance() {
         let appearance = UINavigationBarAppearance()
         appearance.configureWithOpaqueBackground()
@@ -122,7 +124,7 @@ class ProfileViewController: UIViewController {
 
     
     
-    
+    // Organizing the layout and frame of my components in my view
     override func viewDidLayoutSubviews() {
         super.viewDidLayoutSubviews()
         
@@ -134,6 +136,7 @@ class ProfileViewController: UIViewController {
         let isLargeScreen = screenHeight > 800
         let profileImageSize = screenWidth * (isSmallScreen ? 0.17 : 0.3)
         
+        // Green squares that will be under some elements
         greenSquareView.frame = CGRect(
             x: (screenWidth - 405) / 10,
             y: nameLabel.frame.maxY + (isSmallScreen ? -100 : -30),
@@ -141,7 +144,7 @@ class ProfileViewController: UIViewController {
             height: (screenHeight) * 2/5 + (isSmallScreen ? 40 : -10)
         )
         
-        
+        // Frame of the user image
         profileImageView.frame = CGRect(
             x: (screenWidth - profileImageSize) / 2,
             y: screenHeight * (isSmallScreen ? 0.17 : 0.17),
@@ -149,8 +152,10 @@ class ProfileViewController: UIViewController {
             height: profileImageSize
         )
         
+        // Radius of the user image circle
         profileImageView.layer.cornerRadius = profileImageSize / 2
         
+        // Position and height of the user name based of the image size for propotion
         nameLabel.frame = CGRect(
             x: sideMargin,
             y: profileImageView.frame.maxY + (isSmallScreen ? 2 : 2),
@@ -158,6 +163,7 @@ class ProfileViewController: UIViewController {
             height: screenHeight * 0.04
         )
         
+        // Position and height of the Visits title based of the image size for propotion
         visitsTitleLabel.frame = CGRect(
             x: sideMargin,
             y: greenSquareView.frame.maxY + (isSmallScreen ? 20 : 40),
@@ -165,6 +171,7 @@ class ProfileViewController: UIViewController {
             height: 24
         )
         
+        // Position and height of the Favorites title based of the image size for propotion
         favoritesTitleLabel.frame = CGRect(
             x: sideMargin,
             y: visitsStack.frame.maxY + (isSmallScreen ? 20 : 40),
@@ -172,7 +179,7 @@ class ProfileViewController: UIViewController {
             height: 24
         )
         
-        
+        // The green square that will contain my visits cards, as well as make it clickable and create the little arrow
         visitsHeaderView.frame = CGRect(
             x: sideMargin,
             y: greenSquareView.frame.maxY + (isSmallScreen ? 20 : 40),
@@ -189,6 +196,7 @@ class ProfileViewController: UIViewController {
             height: 120
         )
         
+        // The green square that will contain my favorites cards, as well as make it clickable and create the little arrow
         favoritesHeaderView.frame = CGRect(
             x: sideMargin,
             y: visitsStack.frame.maxY + (isSmallScreen ? 20 : 40),
@@ -208,6 +216,7 @@ class ProfileViewController: UIViewController {
         
     }
     
+    // Setting up the profile place holder image and definitng the type of interaction (on tap)
     private func setupProfileImageView() {
         profileImageView.contentMode = .scaleAspectFit
         profileImageView.layer.cornerRadius = 85
@@ -221,6 +230,7 @@ class ProfileViewController: UIViewController {
         profileImageView.addGestureRecognizer(tapGesture)
     }
     
+    // Make sure I ask for permission to access camera and photos
     @objc private func profileImageTapped() {
         checkPermissionsAndPresentOptions()
     }
@@ -239,6 +249,7 @@ class ProfileViewController: UIViewController {
         }
     }
     
+    // Gives the option of using the camera to add a picture or select from you photos
     private func showImageSourceOptions() {
         let alert = UIAlertController(title: "Foto de Perfil", message: "Escolha uma opção", preferredStyle: .actionSheet)
         
@@ -262,6 +273,7 @@ class ProfileViewController: UIViewController {
         present(imagePicker, animated: true)
     }
     
+    // Sets up the permition alert itself
     private func showPermissionAlert() {
         let alert = UIAlertController(
             title: "Permissões necessárias",
@@ -278,6 +290,7 @@ class ProfileViewController: UIViewController {
         present(alert, animated: true)
     }
     
+    // Setts up the user name on the screen
     private func setupNameLabel() {
         nameLabel.font = UIFont.systemFont(ofSize: 20, weight: .semibold)
         nameLabel.textColor = .label
@@ -290,6 +303,7 @@ class ProfileViewController: UIViewController {
         nameLabel.accessibilityLabel = nameLabel.text
     }
     
+    // Sets up whats in the green square
     private func setupGreenSquareContent() {
         
         visitsTitleLabelWithArrow.text = "Suas visitas"
@@ -332,18 +346,19 @@ class ProfileViewController: UIViewController {
     }
     
     
-    
+    // navigate to the visits view
     @objc private func openVisits() {
         let vc = YourVisitsViewController()
         navigationController?.pushViewController(vc, animated: true)
     }
     
+    // navigate to the favorite view
     @objc private func openFavorites() {
         let vc = YourPreferencesViewController()
         navigationController?.pushViewController(vc, animated: true)
     }
     
-    
+    // Create cards to add to the favorite and visitis boxes
     private func renderCards() {
         visitsStack.arrangedSubviews.forEach { $0.removeFromSuperview() }
         favoritesStack.arrangedSubviews.forEach { $0.removeFromSuperview() }
@@ -366,6 +381,7 @@ class ProfileViewController: UIViewController {
         }
     }
     
+    // Empty label for whern the user selected nothing yet
     private func makeEmptyLabel(text: String) -> UIView {
         let label = UILabel()
         label.text = text
@@ -377,6 +393,7 @@ class ProfileViewController: UIViewController {
         return label
     }
     
+    // Creating the set up of the visit card
     private func makeVisitCard(day: String, date: String, month: String) -> UIView {
         let stack = UIStackView()
         stack.axis = .vertical
@@ -411,6 +428,7 @@ class ProfileViewController: UIViewController {
         return card
     }
     
+    // Creating the set up of the favorite card
     private func makeFavoriteCard(title: String, subtitle: String) -> UIView {
         let titleLabel = UILabel()
         titleLabel.text = title
@@ -459,6 +477,7 @@ class ProfileViewController: UIViewController {
     }
 }
 
+// Deals with the navigation and the image selection
 extension ProfileViewController: UIImagePickerControllerDelegate, UINavigationControllerDelegate {
     func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey : Any]) {
         if let selectedImage = info[.originalImage] as? UIImage {
