@@ -58,7 +58,11 @@ public class CoreDataManager {
             }
     }
     
+    // MARK: Activities CRUD
     
+    func createActivities(){
+        
+    }
     
     
     
