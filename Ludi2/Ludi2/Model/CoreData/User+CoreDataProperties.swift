@@ -19,7 +19,6 @@ extension User {
     @NSManaged public var name: String?
     @NSManaged public var profileImage: String?
     @NSManaged public var signupSource: String?
-    @NSManaged public var favoriteActivities: Park?
     @NSManaged public var scheduledVisits: Visit?
 
 }
