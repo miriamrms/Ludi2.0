@@ -8,7 +8,7 @@
 import Foundation
 
 
-class Activitie{
+class Activity{
     var name: String
     var description: String
     var image: String
