@@ -12,14 +12,15 @@ class Place{
     var name: String
     var description: String
     var pinImage: String
-    var activities: [Activitie]
+    var placeImage: String
+    var activities: [Activity]
     var coorninates: CLLocationCoordinate2D
   
-    
-    init(name: String, description: String, pinImage: String, activities: [Activitie], coorninates: CLLocationCoordinate2D) {
+    init(name: String, description: String, pinImage: String, placeImage: String, activities: [Activity], coorninates: CLLocationCoordinate2D) {
         self.name = name
         self.description = description
         self.pinImage = pinImage
+        self.placeImage = placeImage
         self.activities = activities
         self.coorninates = coorninates
     }
