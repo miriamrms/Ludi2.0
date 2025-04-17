@@ -210,7 +210,7 @@ class ProfileViewController: UIViewController {
     
     // Setting up the profile place holder image and definitng the type of interaction (on tap)
     private func setupProfileImageView() {
-        profileImageView.contentMode = .scaleAspectFit
+        profileImageView.contentMode = .scaleAspectFill
         profileImageView.layer.cornerRadius = 85
         profileImageView.clipsToBounds = true
         profileImageView.isUserInteractionEnabled = true
