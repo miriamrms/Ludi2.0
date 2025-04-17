@@ -35,7 +35,7 @@ class ActivitiesDataService{
     
     static let places: [Place] = [
             
-            Place(name: "Ciclofaixa", description: "Pista pavimentada, com uma alta frequência de pessoas no final de semana, praticando skate, bicicleta ou patins.", pinImage: "PinBike", placeImage: "CycleLane", activities: [], coordinates: CLLocationCoordinate2D(latitude: -8.03694, longitude: -34.90352)),
+        Place(name: "Ciclofaixa", description: "Pista pavimentada, com uma alta frequência de pessoas no final de semana, praticando skate, bicicleta ou patins.", pinImage: "PinBike", placeImage: "CycleLane", activities: [bikeRide], coordinates: CLLocationCoordinate2D(latitude: -8.03694, longitude: -34.90352)),
             
             Place(name: "Casinha", description: "Espaço com sombra perto da pista de skate. Bom para descansar ou fazer atividades criativas – use quando não tiver aula acontecendo.", pinImage: "PinHome", placeImage: "LittleHouse", activities: [], coordinates: CLLocationCoordinate2D(latitude: -8.03648, longitude: -34.90484)),
             
