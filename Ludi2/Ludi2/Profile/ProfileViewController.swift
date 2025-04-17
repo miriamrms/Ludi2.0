@@ -15,6 +15,8 @@ class ProfileViewController: UIViewController {
     
     // Here I declare all my constansts and variables that will be used through this code
     
+    let profileViewModel = ProfileViewModel()
+    
     private let greenSquareView = RoundedGreenSquareView()
     private let profileImageView = UIImageView()
     private let imagePicker = UIImagePickerController()
@@ -49,16 +51,10 @@ class ProfileViewController: UIViewController {
         setupNavigationBar()
         setupNavigationBarAppearance()
         
-        
-        // Ensure my ProfileViewModel starts only once, with my current userModel
-        if ProfileViewModel.shared == nil {
-            ProfileViewModel.initializeShared(user: userModel)
-        }
-        
         setupProfileImageView()
         imagePicker.delegate = self
         
-        // Adding my subviews 
+        // Adding my subviews
         view.addSubview(greenSquareView)
         view.addSubview(nameLabel)
         view.addSubview(profileImageView)
@@ -72,7 +68,6 @@ class ProfileViewController: UIViewController {
         
         setupNameLabel()
         setupGreenSquareContent()
-        
         renderCards()
     }
     
@@ -92,18 +87,16 @@ class ProfileViewController: UIViewController {
         let alert = UIAlertController(title: "Editar Nome", message: "Digite seu novo nome", preferredStyle: .alert)
         alert.addTextField { textField in
             textField.placeholder = "Novo nome"
-            textField.text = UserDefaults.standard.string(forKey: "userName") ?? ""
         }
         
         alert.addAction(UIAlertAction(title: "Cancelar", style: .cancel))
         alert.addAction(UIAlertAction(title: "Salvar", style: .default) { [weak self] _ in
             guard let self = self, let newName = alert.textFields?.first?.text, !newName.isEmpty else { return }
             
-            UserDefaults.standard.set(newName, forKey: "userName")
+            profileViewModel.updateUserName(name: newName)
             nameLabel.text = newName
             nameLabel.accessibilityLabel = newName
         })
-        
         present(alert, animated: true)
     }
     
@@ -112,14 +105,14 @@ class ProfileViewController: UIViewController {
         appearance.configureWithOpaqueBackground()
         appearance.backgroundColor = UIColor(named: "GreenLight2") ?? .systemGreen
         appearance.titleTextAttributes = [.foregroundColor: UIColor.black]
-
+        
         navigationController?.navigationBar.prefersLargeTitles = false
         navigationController?.navigationBar.standardAppearance = appearance
         navigationController?.navigationBar.scrollEdgeAppearance = appearance
         navigationController?.navigationBar.compactAppearance = appearance
         navigationController?.navigationBar.tintColor = .black
     }
-
+    
     
     
     
@@ -131,7 +124,6 @@ class ProfileViewController: UIViewController {
         let sideMargin: CGFloat = 20
         
         let isSmallScreen = screenHeight < 700
-        let isLargeScreen = screenHeight > 800
         let profileImageSize = screenWidth * (isSmallScreen ? 0.17 : 0.3)
         
         greenSquareView.frame = CGRect(
@@ -215,7 +207,7 @@ class ProfileViewController: UIViewController {
         profileImageView.isUserInteractionEnabled = true
         profileImageView.tintColor = .white
         
-        profileImageView.image = ProfileViewModel.shared?.profileImage ?? UIImage(systemName: "photo.circle.fill")
+        profileImageView.image = profileViewModel.getProfileImage()
         
         let tapGesture = UITapGestureRecognizer(target: self, action: #selector(profileImageTapped))
         profileImageView.addGestureRecognizer(tapGesture)
@@ -285,8 +277,7 @@ class ProfileViewController: UIViewController {
         nameLabel.adjustsFontForContentSizeCategory = true
         nameLabel.numberOfLines = 0
         
-        let storedName = UserDefaults.standard.string(forKey: "userName") ?? ""
-        nameLabel.text = storedName.isEmpty ? "Olá!" : "\(storedName)"
+        nameLabel.text = profileViewModel.getUserName()
         nameLabel.accessibilityLabel = nameLabel.text
     }
     
@@ -463,7 +454,7 @@ extension ProfileViewController: UIImagePickerControllerDelegate, UINavigationCo
     func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey : Any]) {
         if let selectedImage = info[.originalImage] as? UIImage {
             profileImageView.image = selectedImage
-            ProfileViewModel.shared?.updateProfileImage(selectedImage)
+            profileViewModel.updateProfileImage(image: selectedImage)
         }
         picker.dismiss(animated: true)
     }
@@ -477,11 +468,8 @@ extension ProfileViewController: UIImagePickerControllerDelegate, UINavigationCo
         setupNavigationBarAppearance()
         navigationController?.setNavigationBarHidden(false, animated: false)
     }
-
     
 }
-
-
 
 #Preview {
     ProfileViewController()

@@ -7,6 +7,7 @@
 
 import Foundation
 import CoreData
+import UIKit
 
 
 public class CoreDataManager {
@@ -56,6 +57,17 @@ public class CoreDataManager {
                 print("error fetching \(error)")
                 return []
             }
+    }
+    
+    
+    func updateUserName(user: User, name: String){
+        user.name = name
+        save()
+    }
+    
+    func updateUserImage(user: User, image: UIImage){
+        user.image = image
+        save()
     }
     
     // MARK: Activities CRUD
