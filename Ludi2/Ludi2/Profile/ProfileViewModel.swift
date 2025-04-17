@@ -11,6 +11,7 @@ import UIKit
 class ProfileViewModel {
     
     let coreDataManager = CoreDataManager.shared
+
     
     func getUserName() -> String{
         let user = coreDataManager.fetchUser().first
@@ -39,5 +40,5 @@ class ProfileViewModel {
         }
         return UIImage(systemName: "photo.circle.fill")!
     }
-    
+
 }
