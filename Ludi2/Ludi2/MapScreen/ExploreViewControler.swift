@@ -14,6 +14,7 @@ class ExploreViewController: UIViewController {
     
     lazy var mapView: MKMapView = {
         let map = MKMapView()
+        map.delegate = self
         map.showsUserLocation = true
         map.translatesAutoresizingMaskIntoConstraints = false
         return map
@@ -32,6 +33,7 @@ class ExploreViewController: UIViewController {
         locationManager.requestLocation()
         
         setupUI()
+        addPlacePins()
     }
     
     private func setupUI() {
@@ -44,6 +46,17 @@ class ExploreViewController: UIViewController {
                    mapView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
                    mapView.trailingAnchor.constraint(equalTo: view.trailingAnchor)
                ])
+    }
+    private func addPlacePins() {
+           // itera no array de Place do seu ActivitiesManager
+           ActivitiesManager.shared.places.forEach { place in
+               let pin = MapPin(
+                   title: place.name,
+                   coordinate: place.coordinates,
+                   imageName: place.pinImage
+               )
+               mapView.addAnnotation(pin)
+           }
     }
     
     private func checkLocationAuthorization() {
@@ -83,6 +96,55 @@ extension ExploreViewController: CLLocationManagerDelegate {
     
     func locationManager(_ manager: CLLocationManager, didFailWithError error: any Error) {
         print(error)
+    }
+}
+
+extension ExploreViewController: MKMapViewDelegate {
+
+    func mapView(_ mapView: MKMapView,
+                 viewFor annotation: MKAnnotation) -> MKAnnotationView? {
+        // deixa o pin azul do usuário intacto
+        guard !(annotation is MKUserLocation) else { return nil }
+
+        let reuseId = "CustomPin"
+        var annotationView = mapView.dequeueReusableAnnotationView(
+            withIdentifier: reuseId)
+
+        if annotationView == nil {
+            annotationView = MKAnnotationView(
+                annotation: annotation,
+                reuseIdentifier: reuseId)
+            annotationView?.canShowCallout = true
+            annotationView?.contentMode = .scaleAspectFit
+        } else {
+            annotationView?.annotation = annotation
+        }
+
+        // aplica a imagem do nosso MapPin
+        if let customPin = annotation as? MapPin,
+           let image = customPin.image {
+                   annotationView?.image = image
+
+                   // define o tamanho exato que você quer:
+                   let pinWidth:  CGFloat = 60
+                   let pinHeight: CGFloat = 70
+
+                   // opçã o 1: ajustar o frame
+                   annotationView?.frame = CGRect(x: 0, y: 0,
+                                                  width: pinWidth,
+                                                  height: pinHeight)
+
+                   // ou, alternativamente, ajustar só o bounds:
+                   // annotationView?.bounds = CGRect(origin: .zero,
+                   //                                size: CGSize(width: pinWidth,
+                   //                                             height: pinHeight))
+
+                   // reposiciona o “pé” do pin no ponto geográfico:
+                   annotationView?.centerOffset = CGPoint(x: 0,
+                                                          y: -pinHeight/2)
+               }
+
+        return annotationView
     }
 }
 
