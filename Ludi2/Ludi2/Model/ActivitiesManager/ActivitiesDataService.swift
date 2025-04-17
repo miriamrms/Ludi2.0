@@ -10,27 +10,27 @@ import MapKit
 
 class ActivitiesDataService{
  
-    let sensoryExploration = Activity(name: "Exploração Sensorial", description: "", image: "", types: [.sensorial,.fisico,.natureza])
+    static let sensoryExploration = Activity(name: "Exploração Sensorial", description: "", image: "", types: [.sensorial,.fisico,.natureza])
     
-    let lightWalk = Activity(name: "Caminhada Leve", description: "", image: "", types: [.sensorial,.fisico,.natureza])
+    static let lightWalk = Activity(name: "Caminhada Leve", description: "", image: "", types: [.sensorial,.fisico,.natureza])
     
-    let playgroundVisit = Activity(name: "Visita ao Playground Inclusivo", description: "", image: "", types: [.fisico, .sensorial,.interacaoFisica])
+    static let playgroundVisit = Activity(name: "Visita ao Playground Inclusivo", description: "", image: "", types: [.fisico, .sensorial,.interacaoFisica])
     
-    let picnic = Activity(name: "Piquenique", description: "", image: "", types: [.alimentacao,.relaxamento,.interacaoFisica])
+    static let picnic = Activity(name: "Piquenique", description: "", image: "", types: [.alimentacao,.relaxamento,.interacaoFisica])
     
-    let bikeRide = Activity(name: "Passeio de Bicicleta ou Triciclo", description: "", image: "", types: [.fisico,.natureza,.seguranca])
+    static let bikeRide = Activity(name: "Passeio de Bicicleta ou Triciclo", description: "", image: "", types: [.fisico,.natureza,.seguranca])
     
-    let groundRelaxation = Activity(name: "Relaxamento no Jardim", description: "", image: "", types: [.relaxamento,.natureza,.sensorial])
+    static let groundRelaxation = Activity(name: "Relaxamento no Jardim", description: "", image: "", types: [.relaxamento,.natureza,.sensorial])
     
-    let snackTents = Activity(name: "Lanche nas Barracas do Parque", description: "", image: "", types: [.alimentacao,.interacaoFisica])
+    static let snackTents = Activity(name: "Lanche nas Barracas do Parque", description: "", image: "", types: [.alimentacao,.interacaoFisica])
     
-    let natureObservation = Activity(name: "Observarção da Natureza", description: "", image: "", types: [.natureza,.aprendizagem,.sensorial])
+    static let natureObservation = Activity(name: "Observarção da Natureza", description: "", image: "", types: [.natureza,.aprendizagem,.sensorial])
     
-    let creativeGames = Activity(name: "Brincadeiras Criativas", description: "", image: "", types: [.criatividade,.sensorial,.autonomia])
+    static let creativeGames = Activity(name: "Brincadeiras Criativas", description: "", image: "", types: [.criatividade,.sensorial,.autonomia])
     
-    let physicalActivity = Activity(name: "Atividade Física no Playground Principal", description: "", image: "", types: [.fisico,.interacaoFisica,.seguranca])
+    static let physicalActivity = Activity(name: "Atividade Física no Playground Principal", description: "", image: "", types: [.fisico,.interacaoFisica,.seguranca])
     
-    let photoSession = Activity(name: "Sessão de Fotos Divertidas", description: "", image: "", types: [.interacaoFisica, .criatividade])
+    static let photoSession = Activity(name: "Sessão de Fotos Divertidas", description: "", image: "", types: [.interacaoFisica, .criatividade])
     
     
     static let places: [Place] = [
@@ -61,3 +61,4 @@ class ActivitiesDataService{
         ]
         
     }
+
