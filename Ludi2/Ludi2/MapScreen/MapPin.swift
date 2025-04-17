@@ -9,14 +9,15 @@ import MapKit
 import UIKit
 
 class MapPin: NSObject, MKAnnotation {
-    let title: String?
-    let coordinate: CLLocationCoordinate2D
+    let place: Place
+    
+    var title: String? { place.name }
+    var coordinate: CLLocationCoordinate2D { place.coordinates }
     let image: UIImage?
 
-    init(title: String?, coordinate: CLLocationCoordinate2D, imageName: String) {
-        self.title = title
-        self.coordinate = coordinate
-        self.image = UIImage(named: imageName)
-        super.init()
+    init(place: Place) {
+        self.place = place
+               self.image = UIImage(named: place.pinImage)
+               super.init()
     }
 }
