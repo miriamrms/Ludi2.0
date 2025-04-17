@@ -12,6 +12,7 @@ class ProfileViewModel {
     
     let coreDataManager = CoreDataManager.shared
 
+    var favorites: [(String, String)] = []
     
     func getUserName() -> String{
         let user = coreDataManager.fetchUser().first
@@ -40,5 +41,16 @@ class ProfileViewModel {
         }
         return UIImage(systemName: "photo.circle.fill")!
     }
+    
+    private func loadFavorites() {
+             // Aqui você pode buscar os dados de um banco local, arquivo ou qualquer fonte
+             // Vamos simular por enquanto:
+             favorites = [
+                 ("Passeio de Bicicleta ou Triciclo", "Uma atividade divertida e saudável ao ar livre."),
+                 ("Atividade Física no Playground", "Movimente-se com segurança e diversão."),
+                 ("Sessão de Fotos Divertidas", "Tire fotos criativas e registre o momento."),
+                 ("Caminhada", "Desfrute de uma caminhada tranquila com os amigos.")
+             ]
+         }
 
 }

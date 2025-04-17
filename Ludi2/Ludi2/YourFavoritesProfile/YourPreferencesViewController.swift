@@ -14,10 +14,13 @@ class YourPreferencesViewController: UIViewController {
     private let tableView = UITableView()
     private var isEditingFavorites = false
     private var selectedIndexes = Set<IndexPath>()
+    
+    //mudei aqui
+    let profileViewModel = ProfileViewModel()
 
     // Atividades favoritas armazenadas no ProfileViewModel
     private var favoriteActivities: [(String, String)] {
-        return ProfileViewModel.shared?.favorites ?? []
+        return profileViewModel.favorites
     }
 
     override func viewDidLoad() {
@@ -121,15 +124,17 @@ class YourPreferencesViewController: UIViewController {
 
     // remove the favorites from the model
     private func deleteSelectedFavorites() {
-        guard var currentFavorites = ProfileViewModel.shared?.favorites else { return }
+        //mudei aqui
+        var currentFavorites = profileViewModel.favorites
 
         // Remove pelas posições, começando de trás pra frente
         let sortedIndexes = selectedIndexes.sorted { $0.row > $1.row }
         for indexPath in sortedIndexes {
             currentFavorites.remove(at: indexPath.row)
         }
-
-        ProfileViewModel.shared?.favorites = currentFavorites
+        
+        //mudei aqui
+        profileViewModel.favorites = currentFavorites
         selectedIndexes.removeAll()
         tableView.reloadData()
     }
