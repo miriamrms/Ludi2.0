@@ -4,28 +4,273 @@
 //
 //  Created by Keine Vitor de Santana on 16/04/25.
 //
-
 import UIKit
+import CoreData
 
 class AddVisitViewController: UIViewController {
     
+    var locationText: String?
+    var dateText: String?
+    var temperatureText: String?
+
+    
+    private let infoLabel: UILabel = {
+        let label = UILabel()
+        label.textColor = .darkGray
+        label.numberOfLines = 0
+        label.font = UIFont.systemFont(ofSize: 16, weight: .medium)
+        label.translatesAutoresizingMaskIntoConstraints = false
+        return label
+    }()
+    
+    
+    private let topBar: UIView = {
+        let view = UIView()
+        view.translatesAutoresizingMaskIntoConstraints = false
+        return view
+    }()
+    
+    private var selectedDateAndTime: Date?  // Variável para armazenar a data e hora combinadas
+    //    private let managedObjectContext = (UIApplication.shared.delegate as! AppDelegate).persistentContainer.viewContext
+    
+    private let datePicker: UIDatePicker = {
+        let picker = UIDatePicker()
+        picker.datePickerMode = .date
+        picker.translatesAutoresizingMaskIntoConstraints = false
+        picker.tintColor = .systemBlue
+        return picker
+    }()
+    
+    private let timePicker: UIDatePicker = {
+        let picker = UIDatePicker()
+        picker.datePickerMode = .time
+        picker.translatesAutoresizingMaskIntoConstraints = false
+        picker.tintColor = .systemBlue
+        return picker
+    }()
+    
+    private let backgroundCard: UIView = {
+        let view = UIView()
+        view.backgroundColor = UIColor(named: "lightGray")
+        view.layer.cornerRadius = 12
+        view.layer.shadowColor = UIColor.black.cgColor
+        view.layer.shadowOffset = CGSize(width: 0, height: 4)
+        view.layer.shadowRadius = 8
+        view.layer.shadowOpacity = 0.1
+        view.translatesAutoresizingMaskIntoConstraints = false
+        return view
+    }()
+    
+    private let cancelButton: UIButton = {
+        let button = UIButton(type: .system)
+        button.setTitle("Cancelar", for: .normal)
+        button.setTitleColor(UIColor(named: "GreenDark1"), for: .normal)
+        button.addTarget(self, action: #selector(cancelAction), for: .touchUpInside)
+        button.translatesAutoresizingMaskIntoConstraints = false
+        return button
+    }()
+    
+    private let saveButton: UIButton = {
+        let button = UIButton(type: .system)
+        button.setTitle("Salvar", for: .normal)
+        button.setTitleColor(UIColor(named: "Black"), for: .normal)
+        button.addTarget(self, action: #selector(saveVisit), for: .touchUpInside)
+        button.translatesAutoresizingMaskIntoConstraints = false
+        return button
+    }()
+    
+    private let titleLabel: UILabel = {
+        let label = UILabel()
+        label.text = "Nova visita"
+        label.textAlignment = .center
+        label.font = UIFont.boldSystemFont(ofSize: 18)
+        label.translatesAutoresizingMaskIntoConstraints = false
+        return label
+    }()
+    
+    private let textWeatherLabel: UILabel = {
+        let label = UILabel()
+        label.text = "Como estará o dia"
+        label.font = UIFont.systemFont(ofSize: 22, weight: .semibold)
+        label.textAlignment = .center
+        label.textColor = UIColor(named: "GreenDark2")
+        label.translatesAutoresizingMaskIntoConstraints = false
+        return label
+    }()
+    
+    private let locationLabel: UILabel = {
+        let label = UILabel()
+        label.font = UIFont.boldSystemFont(ofSize: 14)
+        label.textColor = .darkGray
+        label.translatesAutoresizingMaskIntoConstraints = false
+        return label
+    }()
+    
+    private let dateLabel: UILabel = {
+        let label = UILabel()
+        label.font = UIFont.boldSystemFont(ofSize: 14)
+        label.textColor = .darkGray
+        label.translatesAutoresizingMaskIntoConstraints = false
+        return label
+    }()
+    
+    private let temperatureLabel: UILabel = {
+        let label = UILabel()
+        label.font = UIFont.boldSystemFont(ofSize: 14)
+        label.textColor = .darkGray
+        label.translatesAutoresizingMaskIntoConstraints = false
+        return label
+    }()
+    
+    private let weatherImageView: UIImageView = {
+        let imageView = UIImageView()
+        imageView.image = UIImage(named: "RushTime1")
+        imageView.contentMode = .scaleAspectFit
+        imageView.translatesAutoresizingMaskIntoConstraints = false
+        return imageView
+    }()
+    
+    private let textListLabel: UILabel = {
+        let label = UILabel()
+        label.text = "O que levar"
+        label.font = UIFont.systemFont(ofSize: 22, weight: .semibold)
+        label.textAlignment = .center
+        label.textColor = UIColor(named: "GreenDark2")
+        label.translatesAutoresizingMaskIntoConstraints = false
+        return label
+    }()
+    
     override func viewDidLoad() {
         super.viewDidLoad()
-        view.backgroundColor = .systemBackground // fundo claro ou escuro dependendo do modo
+        view.backgroundColor = UIColor(named: "GreenLight2")
         setupUI()
+        
+        locationLabel.text = locationText ?? "Recife, PE"
+        dateLabel.text = dateText ?? "22/04"
+        temperatureLabel.text = temperatureText ?? "27°"
+        
     }
     
     private func setupUI() {
-        let label = UILabel()
-        label.text = "Adicionar nova visita"
-        label.font = UIFont.systemFont(ofSize: 20, weight: .bold)
-        label.textAlignment = .center
+        // Adiciona a view de topo
+        view.addSubview(topBar)
+        topBar.addSubview(cancelButton)
+        topBar.addSubview(saveButton)
+        topBar.addSubview(titleLabel)
         
-        view.addSubview(label)
-        label.translatesAutoresizingMaskIntoConstraints = false
+        // Card central
+        view.addSubview(backgroundCard)
+        backgroundCard.addSubview(datePicker)
+        backgroundCard.addSubview(timePicker)
+        
+        // Informações do clima
+        view.addSubview(textWeatherLabel)
+        
+        // Coloca as labels de localização, data e temperatura lado a lado
+        let weatherStackView = UIStackView(arrangedSubviews: [locationLabel, dateLabel, temperatureLabel])
+        weatherStackView.axis = .horizontal
+        weatherStackView.spacing = 20
+        weatherStackView.alignment = .center
+        weatherStackView.translatesAutoresizingMaskIntoConstraints = false
+        weatherStackView.distribution = .fillEqually
+        view.addSubview(weatherStackView)
+        
+        view.addSubview(weatherImageView)
+        
+        view.addSubview(textListLabel)
+        
+        let checklistVC = ChecklistViewController()
+        addChild(checklistVC)
+        view.addSubview(checklistVC.view)
+        checklistVC.view.translatesAutoresizingMaskIntoConstraints = false
+        checklistVC.didMove(toParent: self)
+        
+        
+        // Constraints para a Top Bar (onde ficam os botões e título)
         NSLayoutConstraint.activate([
-            label.centerXAnchor.constraint(equalTo: view.centerXAnchor),
-            label.centerYAnchor.constraint(equalTo: view.centerYAnchor)
+            topBar.topAnchor.constraint(equalTo: view.topAnchor),
+            topBar.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            topBar.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+            topBar.heightAnchor.constraint(equalToConstant: 60), // altura da top bar
+            
+            cancelButton.leadingAnchor.constraint(equalTo: topBar.leadingAnchor, constant: 15),
+            cancelButton.centerYAnchor.constraint(equalTo: topBar.centerYAnchor),
+            
+            saveButton.trailingAnchor.constraint(equalTo: topBar.trailingAnchor, constant: -15),
+            saveButton.centerYAnchor.constraint(equalTo: topBar.centerYAnchor),
+            
+            titleLabel.centerXAnchor.constraint(equalTo: topBar.centerXAnchor),
+            titleLabel.centerYAnchor.constraint(equalTo: topBar.centerYAnchor),
+            
+            backgroundCard.topAnchor.constraint(equalTo: topBar.bottomAnchor, constant: 15),
+            backgroundCard.centerXAnchor.constraint(equalTo: view.centerXAnchor),
+            backgroundCard.widthAnchor.constraint(equalToConstant: 320),
+            backgroundCard.heightAnchor.constraint(equalToConstant: 84),
+            
+            datePicker.topAnchor.constraint(equalTo: backgroundCard.topAnchor, constant: 60),
+            datePicker.leadingAnchor.constraint(equalTo: backgroundCard.leadingAnchor, constant: -20),
+            datePicker.widthAnchor.constraint(equalToConstant: 140),
+            
+            timePicker.topAnchor.constraint(equalTo: backgroundCard.topAnchor, constant: 60),
+            timePicker.leadingAnchor.constraint(equalTo: datePicker.trailingAnchor, constant: 20),
+            timePicker.widthAnchor.constraint(equalToConstant: 140),
+            
+            textWeatherLabel.topAnchor.constraint(equalTo: backgroundCard.bottomAnchor, constant: 30),
+            textWeatherLabel.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 40),
+            
+            weatherStackView.topAnchor.constraint(equalTo: backgroundCard.bottomAnchor, constant: 70),
+                weatherStackView.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 40),
+                weatherStackView.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -20),
+            
+            weatherImageView.topAnchor.constraint(equalTo: textWeatherLabel.bottomAnchor, constant: 40),
+            weatherImageView.centerXAnchor.constraint(equalTo: view.centerXAnchor),
+            weatherImageView.widthAnchor.constraint(equalToConstant: 350),
+            weatherImageView.heightAnchor.constraint(equalToConstant: 150),
+            
+            textListLabel.topAnchor.constraint(equalTo: weatherImageView.bottomAnchor, constant: 30),
+            textListLabel.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 40),
+            
+            checklistVC.view.topAnchor.constraint(equalTo: weatherImageView.bottomAnchor, constant: 20),
+                checklistVC.view.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 16),
+                checklistVC.view.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -16),
+            checklistVC.view.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor, constant: -20)
+            
         ])
     }
+    
+    @objc private func saveVisit() {
+        // Combina a data e hora selecionadas
+        let selectedDate = datePicker.date
+        let selectedTime = timePicker.date
+        
+        let calendar = Calendar.current
+        let combinedDate = calendar.date(bySettingHour: calendar.component(.hour, from: selectedTime),
+                                         minute: calendar.component(.minute, from: selectedTime),
+                                         second: 0, of: selectedDate)
+        
+        if let finalDate = combinedDate {
+            self.selectedDateAndTime = finalDate  // Armazena a data e hora combinadas
+            
+            // Salva a data e hora no Core Data
+            //            let visitEntity = Visit(context: managedObjectContext)
+            //            visitEntity.dateAndTime = finalDate  // Supondo que "dateAndTime" seja um campo do tipo Date no Core Data
+            //
+            //            do {
+            //                try managedObjectContext.save()
+            //                print("Visita salva com sucesso!")
+            //            } catch {
+            //                print("Erro ao salvar visita:", error)
+            //            }
+        }
+    }
+    
+    @objc private func cancelAction() {
+        // Ação de cancelamento, volta para a tela anterior
+        self.dismiss(animated: true, completion: nil)
+    }
+}
+
+
+#Preview{
+    AddVisitViewController()
 }

@@ -268,10 +268,19 @@ class VisitScreenViewController: UIViewController {
             tipsStack.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -20),
             tipsStack.heightAnchor.constraint(equalToConstant: 172),
             
-            
-            
-            
         ])
+    }
+    
+    @objc func openAddVisit() {
+        let addVC = AddVisitViewController()
+        addVC.modalPresentationStyle = .fullScreen
+
+        // Passa os dados da tela atual para a nova tela
+        addVC.locationText = self.locationText
+        addVC.dateText = self.dateText
+        addVC.temperatureText = self.temperatureText
+
+        present(addVC, animated: true)
     }
     
     private func fetchWeather(for location: CLLocation) {
