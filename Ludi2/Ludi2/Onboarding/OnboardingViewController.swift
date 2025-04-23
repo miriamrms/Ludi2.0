@@ -42,7 +42,7 @@ class OnboardingViewController: UIViewController {
     private func setupUI() {
         titleLabel.numberOfLines = 0
         titleLabel.textAlignment = .center
-        titleLabel.font = UIFont.systemFont(ofSize: 34, weight: .bold)
+        titleLabel.font = FontHelper.roundedFont(weight: .bold, size: 34)
         titleLabel.textColor = UIColor(named: "GreenDark2") ?? .white
         titleLabel.text = viewModel.titleLines.joined(separator: "\n")
 
@@ -50,14 +50,14 @@ class OnboardingViewController: UIViewController {
         imageView.contentMode = .scaleAspectFill
 
         messageLabel.text = viewModel.message
-        messageLabel.font = UIFont.systemFont(ofSize: 15, weight: .medium)
+        messageLabel.font = FontHelper.roundedFont(textStyle: .body, weight: .medium, size: 15)
         messageLabel.textColor = UIColor(named: "GreenDark2") ?? .white
         messageLabel.numberOfLines = 0
         messageLabel.textAlignment = .left
 
         nextButton.setTitle("Próximo", for: .normal)
         nextButton.setTitleColor(UIColor(named: "GreenLight1"), for: .normal)
-        nextButton.titleLabel?.font = UIFont.systemFont(ofSize: 17, weight: .semibold)
+        nextButton.titleLabel?.font = FontHelper.roundedFont(textStyle: .body, weight: .semibold, size: 17)
         nextButton.backgroundColor = UIColor(named: "GreenDark2")
         nextButton.layer.cornerRadius = 10
         nextButton.addTarget(self, action: #selector(nextTapped), for: .touchUpInside)

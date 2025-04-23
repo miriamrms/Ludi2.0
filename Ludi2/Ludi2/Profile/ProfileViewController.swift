@@ -284,7 +284,7 @@ class ProfileViewController: UIViewController {
     
     // Setts up the user name on the screen
     private func setupNameLabel() {
-        nameLabel.font = UIFont.systemFont(ofSize: 20, weight: .semibold)
+        nameLabel.font = FontHelper.roundedFont(weight: .semibold, size: 20)
         nameLabel.textColor = .label
         nameLabel.textAlignment = .center
         nameLabel.adjustsFontForContentSizeCategory = true
@@ -298,7 +298,7 @@ class ProfileViewController: UIViewController {
     private func setupGreenSquareContent() {
         
         visitsTitleLabelWithArrow.text = "Suas visitas"
-        visitsTitleLabelWithArrow.font = .boldSystemFont(ofSize: 20)
+        visitsTitleLabelWithArrow.font = FontHelper.roundedFont(weight: .bold, size: 20)
         
         visitsArrowImageView.image = UIImage(systemName: "chevron.right")
         visitsArrowImageView.tintColor = .black
@@ -312,7 +312,7 @@ class ProfileViewController: UIViewController {
         
         
         favoritesTitleLabelWithArrow.text = "Atividades favoritas"
-        favoritesTitleLabelWithArrow.font = .boldSystemFont(ofSize: 20)
+        favoritesTitleLabelWithArrow.font = FontHelper.roundedFont(textStyle: .headline, weight: .bold)
         
         favoritesArrowImageView.image = UIImage(systemName: "chevron.right")
         favoritesArrowImageView.tintColor = .black
@@ -376,6 +376,7 @@ class ProfileViewController: UIViewController {
     private func makeEmptyLabel(text: String) -> UIView {
         let label = UILabel()
         label.text = text
+        label.font = FontHelper.roundedFont(textStyle: .body)
         label.textAlignment = .center
         label.numberOfLines = 0
         label.backgroundColor = UIColor(named: "GreenLight2") ?? .systemGreen
@@ -392,13 +393,15 @@ class ProfileViewController: UIViewController {
         
         let dayLabel = UILabel()
         dayLabel.text = day
-        dayLabel.font = .boldSystemFont(ofSize: 16)
+        dayLabel.font = FontHelper.roundedFont(textStyle: .body, weight: .bold)
         
         let dateLabel = UILabel()
         dateLabel.text = date
+        dateLabel.font = FontHelper.roundedFont()
         
         let monthLabel = UILabel()
         monthLabel.text = month
+        monthLabel.font = FontHelper.roundedFont()
         
         [dayLabel, dateLabel, monthLabel].forEach { stack.addArrangedSubview($0) }
         
@@ -423,11 +426,11 @@ class ProfileViewController: UIViewController {
     private func makeFavoriteCard(title: String, subtitle: String) -> UIView {
         let titleLabel = UILabel()
         titleLabel.text = title
-        titleLabel.font = .boldSystemFont(ofSize: 14)
+        titleLabel.font = FontHelper.roundedFont(weight: .bold, size: 14)
         
         let subtitleLabel = UILabel()
         subtitleLabel.text = subtitle
-        subtitleLabel.font = .systemFont(ofSize: 13)
+        subtitleLabel.font = FontHelper.roundedFont(size: 13)
         
         let stack = UIStackView(arrangedSubviews: [titleLabel, subtitleLabel])
         stack.axis = .vertical
