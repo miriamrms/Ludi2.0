@@ -290,7 +290,9 @@
 				CODE_SIGN_ENTITLEMENTS = Ludi2/Ludi2.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+
 				DEVELOPMENT_TEAM = 749GUA3P8M;
+
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Ludi2/Info.plist;
 				INFOPLIST_KEY_NSCameraUsageDescription = "";
@@ -324,7 +326,9 @@
 				CODE_SIGN_ENTITLEMENTS = Ludi2/Ludi2.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+
 				DEVELOPMENT_TEAM = 749GUA3P8M;
+
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Ludi2/Info.plist;
 				INFOPLIST_KEY_NSCameraUsageDescription = "";

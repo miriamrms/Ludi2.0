@@ -40,10 +40,13 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         let onboardingNavigationController = UINavigationController(rootViewController: firstVC)
         
         let mainNavigationController = UINavigationController(rootViewController: MainTabBarController())
+        
+//        let tipsViewController = UINavigationController(rootViewController: TipsViewController())
 
         // Set root view controller immediately to avoid black screen
         if onboardingDidFinished{
             window?.rootViewController = mainNavigationController
+//            window?.rootViewController = tipsViewController
         }
         else{
             window?.rootViewController = onboardingNavigationController
