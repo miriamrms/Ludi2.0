@@ -93,7 +93,7 @@ class UsernameViewController: UIViewController {
 
     func setupUI() {
         nameLabel.text = "Nome do responsável"
-        nameLabel.font = UIFont.systemFont(ofSize: 22, weight: .medium)
+        nameLabel.font = FontHelper.roundedFont( weight: .medium, size: 22)
         nameLabel.textColor = .label
         view.addSubview(nameLabel)
 
@@ -102,18 +102,18 @@ class UsernameViewController: UIViewController {
         view.addSubview(nameTextField)
 
         nameErrorLabel.text = "*Preencha para continuar"
-        nameErrorLabel.font = .systemFont(ofSize: 13)
+        nameErrorLabel.font = FontHelper.roundedFont( weight: .medium, size: 13)
         nameErrorLabel.textColor = .systemRed
         nameErrorLabel.isHidden = true
         view.addSubview(nameErrorLabel)
 
         discoveryTitle.text = "Como você conheceu o Ludi?"
-        discoveryTitle.font = UIFont.systemFont(ofSize: 22, weight: .medium)
+        discoveryTitle.font = FontHelper.roundedFont( weight: .medium, size: 22)
         discoveryTitle.textColor = .label
         view.addSubview(discoveryTitle)
 
         discoveryErrorLabel.text = "*Selecione a opção que mais se encaixa"
-        discoveryErrorLabel.font = .systemFont(ofSize: 13)
+        discoveryErrorLabel.font = FontHelper.roundedFont( weight: .medium, size: 13)
         discoveryErrorLabel.textColor = .systemRed
         discoveryErrorLabel.isHidden = true
         view.addSubview(discoveryErrorLabel)
@@ -147,7 +147,7 @@ class UsernameViewController: UIViewController {
         let button = UIButton(configuration: config)
         button.addTarget(self, action: action, for: .touchUpInside)
         button.translatesAutoresizingMaskIntoConstraints = false
-        button.titleLabel?.font = UIFont.systemFont(ofSize: 14)
+        button.titleLabel?.font = FontHelper.roundedFont(size: 14)
         button.heightAnchor.constraint(equalToConstant: 44).isActive = true
         button.widthAnchor.constraint(greaterThanOrEqualToConstant: 44).isActive = true
         return button
