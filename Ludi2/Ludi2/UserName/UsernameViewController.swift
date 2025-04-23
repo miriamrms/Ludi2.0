@@ -13,8 +13,8 @@ class UsernameViewController: UIViewController {
     let nameTextField = UITextField()
     let nameErrorLabel = UILabel()
     let discoveryTitle = UILabel()
+    let discoverySubtitleLabel = UILabel()
     let discoveryFlowView = FlowLayoutView()
-    let discoveryErrorLabel = UILabel()
     let exploreButton = UIButton()
     var onFinish: (() -> Void)?
 
@@ -71,16 +71,16 @@ class UsernameViewController: UIViewController {
         let flowHeight = discoveryFlowView.intrinsicContentSize.height
         discoveryFlowView.frame = CGRect(
             x: sideMargin,
-            y: screenHeight * 0.33,
+            y: screenHeight * 0.36,
             width: screenWidth - 2 * sideMargin,
             height: flowHeight
         )
-
-        discoveryErrorLabel.frame = CGRect(
+        
+        discoverySubtitleLabel.frame = CGRect(
             x: sideMargin,
-            y: discoveryFlowView.frame.maxY + 5,
+            y: discoveryTitle.frame.maxY + 4,
             width: screenWidth - 2 * sideMargin,
-            height: 16
+            height: 20
         )
 
         exploreButton.frame = CGRect(
@@ -90,6 +90,14 @@ class UsernameViewController: UIViewController {
             height: 50
         )
     }
+    
+    private func setPlaceholderColor(_ color: UIColor) {
+        nameTextField.attributedPlaceholder = NSAttributedString(
+            string: "Coloque seu nome",
+            attributes: [.foregroundColor: color]
+        )
+    }
+
 
     func setupUI() {
         nameLabel.text = "Nome do responsável"
@@ -97,11 +105,15 @@ class UsernameViewController: UIViewController {
         nameLabel.textColor = .label
         view.addSubview(nameLabel)
 
-        nameTextField.placeholder = "Coloque seu nome"
+        setPlaceholderColor(.placeholderText)
         nameTextField.borderStyle = .roundedRect
+        nameTextField.layer.borderColor = UIColor.black.cgColor
+        nameTextField.layer.borderWidth = 1
+        nameTextField.layer.cornerRadius = 8
+
         view.addSubview(nameTextField)
 
-        nameErrorLabel.text = "*Preencha para continuar"
+        nameErrorLabel.text = "*Preencha seu nome para avançar"
         nameErrorLabel.font = FontHelper.roundedFont( weight: .medium, size: 13)
         nameErrorLabel.textColor = .systemRed
         nameErrorLabel.isHidden = true
@@ -111,12 +123,16 @@ class UsernameViewController: UIViewController {
         discoveryTitle.font = FontHelper.roundedFont( weight: .medium, size: 22)
         discoveryTitle.textColor = .label
         view.addSubview(discoveryTitle)
+        
+        discoverySubtitleLabel.text = "Selecione a opção que mais se encaixa"
+        discoverySubtitleLabel.font = FontHelper.roundedFont(weight: .regular, size: 15)
+        discoverySubtitleLabel.textColor = .label
+        discoverySubtitleLabel.numberOfLines = 0
+        discoverySubtitleLabel.textAlignment = .left
+        view.addSubview(discoverySubtitleLabel)
 
-        discoveryErrorLabel.text = "*Selecione a opção que mais se encaixa"
-        discoveryErrorLabel.font = FontHelper.roundedFont( weight: .medium, size: 13)
-        discoveryErrorLabel.textColor = .systemRed
-        discoveryErrorLabel.isHidden = true
-        view.addSubview(discoveryErrorLabel)
+
+        
 
         view.addSubview(discoveryFlowView)
 
@@ -169,7 +185,6 @@ class UsernameViewController: UIViewController {
 
         if valid {
             nameErrorLabel.isHidden = true
-            discoveryErrorLabel.isHidden = true
         }
     }
 
@@ -177,8 +192,22 @@ class UsernameViewController: UIViewController {
 
     @objc func nameChanged(_ textField: UITextField) {
         viewModel.updateUserName(textField.text ?? "")
+        
+        let nameFilled = !(textField.text?.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ?? true)
+        
+        if nameFilled {
+            nameErrorLabel.isHidden = true
+            nameTextField.layer.borderColor = UIColor.black.cgColor
+            setPlaceholderColor(.placeholderText)
+        } else {
+            nameTextField.layer.borderColor = UIColor.systemRed.cgColor
+            setPlaceholderColor(.systemRed)
+        }
+        
         updateExploreButtonState()
     }
+
+
 
     @objc func discoveryTapped(_ sender: UIButton) {
         guard let selectedTitle = sender.titleLabel?.text else { return }
@@ -197,7 +226,6 @@ class UsernameViewController: UIViewController {
         var config = sender.configuration
         config?.baseBackgroundColor = UIColor(named: "OrangeLight2") ?? .systemOrange
         sender.configuration = config
-
         updateExploreButtonState()
     }
 
@@ -207,7 +235,16 @@ class UsernameViewController: UIViewController {
         let hasDiscovery = !viewModel.model.discoverySources.isEmpty
 
         nameErrorLabel.isHidden = nameFilled
-        discoveryErrorLabel.isHidden = hasDiscovery
+
+        if nameFilled {
+            nameTextField.layer.borderColor = UIColor.black.cgColor
+            setPlaceholderColor(.placeholderText)
+        } else {
+            nameTextField.layer.borderColor = UIColor.systemRed.cgColor
+            setPlaceholderColor(.systemRed)
+        }
+
+
 
         if isFormValid() {
             viewModel.updateUserName(nameTextField.text ?? "")

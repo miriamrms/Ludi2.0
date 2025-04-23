@@ -47,7 +47,7 @@ class ProfileViewController: UIViewController {
         
         super.viewDidLoad()
         // Setting the background to my personalised color
-        view.backgroundColor = UIColor(named: "White") ?? .systemGreen
+        view.backgroundColor = UIColor(named: "GreenLight2") ?? .systemGreen
         setupNavigationBar()
         setupNavigationBarAppearance()
         
@@ -105,7 +105,7 @@ class ProfileViewController: UIViewController {
     private func setupNavigationBarAppearance() {
         let appearance = UINavigationBarAppearance()
         appearance.configureWithOpaqueBackground()
-        appearance.backgroundColor = UIColor(named: "GreenLight2") ?? .systemGreen
+        appearance.backgroundColor = UIColor(named: "GreenLight1") ?? .systemGreen
         appearance.titleTextAttributes = [.foregroundColor: UIColor.black]
         
         navigationController?.navigationBar.prefersLargeTitles = false
@@ -145,6 +145,7 @@ class ProfileViewController: UIViewController {
         )
         
         // Radius of the user image circle
+        profileImageView.backgroundColor = UIColor(named: "GreenLight2") ?? .systemGreen
         profileImageView.layer.cornerRadius = profileImageSize / 2
         
         // Position and height of the user name based of the image size for propotion
@@ -298,7 +299,7 @@ class ProfileViewController: UIViewController {
     private func setupGreenSquareContent() {
         
         visitsTitleLabelWithArrow.text = "Suas visitas"
-        visitsTitleLabelWithArrow.font = FontHelper.roundedFont(weight: .bold, size: 20)
+        visitsTitleLabelWithArrow.font = FontHelper.roundedFont(weight: .semibold, size: 20)
         
         visitsArrowImageView.image = UIImage(systemName: "chevron.right")
         visitsArrowImageView.tintColor = .black
@@ -312,7 +313,7 @@ class ProfileViewController: UIViewController {
         
         
         favoritesTitleLabelWithArrow.text = "Atividades favoritas"
-        favoritesTitleLabelWithArrow.font = FontHelper.roundedFont(textStyle: .headline, weight: .bold)
+        favoritesTitleLabelWithArrow.font = FontHelper.roundedFont(weight: .semibold, size: 20)
         
         favoritesArrowImageView.image = UIImage(systemName: "chevron.right")
         favoritesArrowImageView.tintColor = .black
@@ -379,7 +380,7 @@ class ProfileViewController: UIViewController {
         label.font = FontHelper.roundedFont(textStyle: .body)
         label.textAlignment = .center
         label.numberOfLines = 0
-        label.backgroundColor = UIColor(named: "GreenLight2") ?? .systemGreen
+        label.backgroundColor = UIColor(named: "GreenLight1") ?? .systemGreen
         label.layer.cornerRadius = 8
         label.clipsToBounds = true
         return label
@@ -406,7 +407,7 @@ class ProfileViewController: UIViewController {
         [dayLabel, dateLabel, monthLabel].forEach { stack.addArrangedSubview($0) }
         
         let card = UIView()
-        card.backgroundColor = UIColor(named: "GreenLight2") ?? .systemTeal
+        card.backgroundColor = UIColor(named: "GreenLight1") ?? .systemTeal
         card.layer.cornerRadius = 10
         card.translatesAutoresizingMaskIntoConstraints = false
         card.widthAnchor.constraint(equalToConstant: 70).isActive = true
