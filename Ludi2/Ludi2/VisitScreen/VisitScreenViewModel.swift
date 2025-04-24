@@ -5,3 +5,7 @@
 //  Created by Keine Vitor de Santana on 14/04/25.
 //
 
+
+class VisitScreenViewModel{
+    
+}
