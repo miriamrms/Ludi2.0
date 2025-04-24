@@ -20,7 +20,7 @@ extension Item {
     @NSManaged public var name: String?
     @NSManaged public var visit: Visit?
     
-    public var wrappedName: String{
+    public var unwrappedName: String{
         name ?? "Unknown Name"
     }
 
