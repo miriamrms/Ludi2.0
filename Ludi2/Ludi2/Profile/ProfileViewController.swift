@@ -17,6 +17,7 @@ class ProfileViewController: UIViewController {
     // Here I declare all my constansts and variables that will be used through this code
     
     let profileViewModel = ProfileViewModel()
+    private let visitViewModel = VisitViewModel()
     
     private let greenSquareView = RoundedGreenSquareView()
     private let profileImageView = UIImageView()
@@ -370,23 +371,18 @@ class ProfileViewController: UIViewController {
     
     // Create cards to add to the favorite and visitis boxes
     private func renderCards() {
-        visitsStack.arrangedSubviews.forEach { $0.removeFromSuperview() }
         favoritesStack.arrangedSubviews.forEach { $0.removeFromSuperview() }
 
-        // VISITS FROM CORE DATA
-        let visitsFromCoreData = CoreDataManager.shared.fetchVisit()
-        let formattedVisits = visitsFromCoreData.compactMap { visit -> (String, String, String)? in
-            guard let date = visit.date else { return nil }
-            return formatDateComponents(from: date)
-        }
+        // VISITS USING VIEWMODEL
+        visitsStack.arrangedSubviews.forEach { $0.removeFromSuperview() }
 
-        if formattedVisits.isEmpty {
+        if visitViewModel.numberOfVisits() == 0 {
             visitsStack.addArrangedSubview(makeEmptyLabel(text: "Você ainda não tem visitas agendadas"))
         } else {
-            for (day, date, month) in formattedVisits {
-                visitsStack.addArrangedSubview(makeVisitCard(day: day, date: date, month: month))
-            }
+            let visitsContainer = makeVisitsSection()
+            visitsStack.addArrangedSubview(visitsContainer)
         }
+
 
         // FAVORITES FROM CORE DATA
         let context = CoreDataManager.shared.context
@@ -412,7 +408,7 @@ class ProfileViewController: UIViewController {
             print("Erro ao buscar favoritos: \(error.localizedDescription)")
         }
     }
-
+    
     // Empty label for whern the user selected nothing yet
     private func makeEmptyLabel(text: String) -> UIView {
         let label = UILabel()
@@ -426,42 +422,80 @@ class ProfileViewController: UIViewController {
         return label
     }
     
+    private func makeVisitsSection() -> UIView {
+        let container = RoundedGreenSquareView()
+        container.translatesAutoresizingMaskIntoConstraints = false
+        container.heightAnchor.constraint(equalToConstant: 110).isActive = true
+
+        // Stack para os cards
+        let cardsStack = UIStackView()
+        cardsStack.axis = .horizontal
+        cardsStack.alignment = .center
+        cardsStack.distribution = .equalSpacing
+        cardsStack.spacing = 12
+        cardsStack.translatesAutoresizingMaskIntoConstraints = false
+
+        let visitCount = min(4, visitViewModel.numberOfVisits())
+
+        for index in 0..<visitCount {
+            if let (day, date, month) = visitViewModel.formattedVisit(at: index) {
+                let card = makeVisitCard(day: day, date: date, month: month)
+                cardsStack.addArrangedSubview(card)
+            }
+        }
+
+        container.addSubview(cardsStack)
+
+        NSLayoutConstraint.activate([
+            cardsStack.centerYAnchor.constraint(equalTo: container.centerYAnchor),
+            cardsStack.centerXAnchor.constraint(equalTo: container.centerXAnchor)
+        ])
+
+        return container
+    }
+
+
+    
     // Creating the set up of the visit card
     private func makeVisitCard(day: String, date: String, month: String) -> UIView {
-        let stack = UIStackView()
-        stack.axis = .vertical
-        stack.alignment = .center
-        
+        let card = UIStackView()
+        card.axis = .vertical
+        card.alignment = .center
+        card.spacing = 2
+        card.translatesAutoresizingMaskIntoConstraints = false
+        card.backgroundColor = .white
+        card.layer.cornerRadius = 12
+        card.layer.masksToBounds = true
+
         let dayLabel = UILabel()
         dayLabel.text = day
-        dayLabel.font = FontHelper.roundedFont(textStyle: .body, weight: .bold)
-        
+        dayLabel.font = UIFont.systemFont(ofSize: 14, weight: .semibold)
+        dayLabel.textColor = .label
+
         let dateLabel = UILabel()
         dateLabel.text = date
-        dateLabel.font = FontHelper.roundedFont()
-        
+        dateLabel.font = UIFont.boldSystemFont(ofSize: 22)
+        dateLabel.textColor = .label
+
         let monthLabel = UILabel()
         monthLabel.text = month
-        monthLabel.font = FontHelper.roundedFont()
-        
-        [dayLabel, dateLabel, monthLabel].forEach { stack.addArrangedSubview($0) }
-        
-        let card = UIView()
-        card.backgroundColor = UIColor(named: "GreenLight1") ?? .systemTeal
-        card.layer.cornerRadius = 10
-        card.translatesAutoresizingMaskIntoConstraints = false
-        card.widthAnchor.constraint(equalToConstant: 70).isActive = true
-        card.heightAnchor.constraint(equalToConstant: 90).isActive = true
-        
-        card.addSubview(stack)
-        stack.translatesAutoresizingMaskIntoConstraints = false
+        monthLabel.font = UIFont.systemFont(ofSize: 13)
+        monthLabel.textColor = .label
+
+        card.addArrangedSubview(dayLabel)
+        card.addArrangedSubview(dateLabel)
+        card.addArrangedSubview(monthLabel)
+
         NSLayoutConstraint.activate([
-            stack.centerXAnchor.constraint(equalTo: card.centerXAnchor),
-            stack.centerYAnchor.constraint(equalTo: card.centerYAnchor)
+            card.widthAnchor.constraint(equalToConstant: 73),
+            card.heightAnchor.constraint(equalToConstant: 92)
         ])
-        
+
         return card
     }
+
+
+
     
     // Creating the set up of the favorite card
     private func makeFavoriteCard(title: String, subtitle: String) -> UIView {
@@ -530,6 +564,8 @@ extension ProfileViewController: UIImagePickerControllerDelegate, UINavigationCo
         super.viewWillAppear(animated)
 //        setupNavigationBarAppearance()
 //        navigationController?.setNavigationBarHidden(false, animated: false)
+        visitViewModel.fetchVisits()
+        renderCards()
     }
     
 }
