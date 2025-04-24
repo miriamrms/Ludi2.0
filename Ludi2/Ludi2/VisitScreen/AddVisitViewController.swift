@@ -6,13 +6,15 @@
 //
 import UIKit
 import CoreData
+import UserNotifications
 
 class AddVisitViewController: UIViewController {
+    
     
     var locationText: String?
     var dateText: String?
     var temperatureText: String?
-
+    var selectedNotificationOffset: TimeInterval?
     
     private let infoLabel: UILabel = {
         let label = UILabel()
@@ -30,7 +32,7 @@ class AddVisitViewController: UIViewController {
         return view
     }()
     
-    private var selectedDateAndTime: Date?  // Variável para armazenar a data e hora combinadas
+     var selectedDateAndTime: Date?  // Variável para armazenar a data e hora combinadas
     //    private let managedObjectContext = (UIApplication.shared.delegate as! AppDelegate).persistentContainer.viewContext
     
     private let datePicker: UIDatePicker = {
@@ -237,6 +239,32 @@ class AddVisitViewController: UIViewController {
             
         ])
     }
+    
+    private func scheduleLocalNotification(at date: Date, date visitDate: Date) {
+        let content = UNMutableNotificationContent()
+        content.title = "Sua visita é hoje!"
+
+        let formatter = DateFormatter()
+        formatter.dateFormat = "HH:mm"
+        let timeString = formatter.string(from: visitDate)
+
+        content.body = "Hoje às \(timeString)"
+        content.sound = .default
+
+        let triggerDate = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute], from: date)
+        let trigger = UNCalendarNotificationTrigger(dateMatching: triggerDate, repeats: false)
+
+        let request = UNNotificationRequest(identifier: UUID().uuidString, content: content, trigger: trigger)
+
+        UNUserNotificationCenter.current().add(request) { error in
+            if let error = error {
+                print("Erro ao agendar notificação: \(error)")
+            } else {
+                print("✅ Notificação agendada para \(date)")
+            }
+        }
+    }
+
     
     @objc private func saveVisit() {
         // Combina a data e hora selecionadas

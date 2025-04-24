@@ -10,16 +10,41 @@ import UIKit
 
 class ChecklistViewController: UIViewController, UITableViewDataSource, UITableViewDelegate {
     
+    var selectedDateAndTime: Date?
+    
     private var items: [ChecklistItem] = [ChecklistItem(text: "", isChecked: false)]
     private let tableView = UITableView()
+    
+    private let notifyButton: UIButton = {
+        let button = UIButton(type: .system)
+        button.setTitle("Ativar notificação", for: .normal)
+        button.setTitleColor(.white, for: .normal)
+        button.backgroundColor = UIColor(named: "GreenDark1")
+        button.layer.cornerRadius = 12
+        button.titleLabel?.font = UIFont.boldSystemFont(ofSize: 16)
+        button.translatesAutoresizingMaskIntoConstraints = false
+        button.addTarget(self, action: #selector(scheduleNotification), for: .touchUpInside)
+        return button
+    }()
     
     override func viewDidLoad() {
         super.viewDidLoad()
         setupTable()
+        
+        UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) { granted, error in
+            if granted {
+                print("Permissão para notificações concedida.")
+            } else {
+                print("Permissão negada.")
+            }
+        }
+        
     }
     
     private func setupTable() {
         view.addSubview(tableView)
+        view.addSubview(notifyButton)
+
         tableView.dataSource = self
         tableView.delegate = self
         tableView.register(ChecklistCell.self, forCellReuseIdentifier: "ChecklistCell")
@@ -28,10 +53,40 @@ class ChecklistViewController: UIViewController, UITableViewDataSource, UITableV
         
         NSLayoutConstraint.activate([
             tableView.topAnchor.constraint(equalTo: view.topAnchor),
-            tableView.bottomAnchor.constraint(equalTo: view.bottomAnchor),
             tableView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
-            tableView.trailingAnchor.constraint(equalTo: view.trailingAnchor)
+            tableView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+            tableView.bottomAnchor.constraint(equalTo: notifyButton.topAnchor, constant: -16),
+
+            notifyButton.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 20),
+            notifyButton.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -20),
+            notifyButton.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor, constant: -16),
+            notifyButton.heightAnchor.constraint(equalToConstant: 44)
         ])
+    }
+    
+    private func scheduleLocalNotification(at date: Date) {
+        let content = UNMutableNotificationContent()
+        content.title = "Sua visita é hoje!"
+        
+        let formatter = DateFormatter()
+        formatter.dateFormat = "HH:mm"
+        let timeString = formatter.string(from: date)
+        
+        content.body = "Hoje às \(timeString)"
+        content.sound = .default
+
+        let triggerDate = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute], from: date)
+        let trigger = UNCalendarNotificationTrigger(dateMatching: triggerDate, repeats: false)
+        
+        let request = UNNotificationRequest(identifier: UUID().uuidString, content: content, trigger: trigger)
+
+        UNUserNotificationCenter.current().add(request) { error in
+            if let error = error {
+                print("Erro ao agendar notificação:", error)
+            } else {
+                print("Notificação agendada para:", date)
+            }
+        }
     }
     
     // MARK: - TableView
@@ -62,5 +117,26 @@ class ChecklistViewController: UIViewController, UITableViewDataSource, UITableV
         }
         
         return cell
+    }
+    @objc private func scheduleNotification() {
+        let alert = UIAlertController(title: "Quando gostaria de ser notificado?", message: nil, preferredStyle: .actionSheet)
+
+        let options: [(String, TimeInterval)] = [
+            ("5 minutos antes", -300),
+            ("30 minutos antes", -1800),
+            ("1 hora antes", -3600),
+            ("1 dia antes", -86400)
+        ]
+
+        for (title, offset) in options {
+            alert.addAction(UIAlertAction(title: title, style: .default, handler: { _ in
+                if let parent = self.parent as? AddVisitViewController {
+                    parent.selectedNotificationOffset = offset
+                }
+            }))
+        }
+
+        alert.addAction(UIAlertAction(title: "Cancelar", style: .cancel))
+        present(alert, animated: true)
     }
 }
