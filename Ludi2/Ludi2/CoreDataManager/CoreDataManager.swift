@@ -31,13 +31,13 @@ public class CoreDataManager {
     }
     
     /// Saves into Core Data .
-        func save(){
-            do {
-                try context.save()
-            } catch(let error){
-                print("Error saving core data \(error.localizedDescription)")
-            }
+    func save(){
+        do {
+            try context.save()
+        } catch(let error){
+            print("Error saving core data \(error.localizedDescription)")
         }
+    }
     
     // MARK: User CRUD
     
@@ -50,13 +50,13 @@ public class CoreDataManager {
     }
     
     func fetchUser() -> [User] {
-            let request: NSFetchRequest<User> = User.fetchRequest()
-            do {
-                return try context.fetch(request)
-            } catch {
-                print("error fetching \(error)")
-                return []
-            }
+        let request: NSFetchRequest<User> = User.fetchRequest()
+        do {
+            return try context.fetch(request)
+        } catch {
+            print("error fetching \(error)")
+            return []
+        }
     }
     
     
@@ -76,6 +76,52 @@ public class CoreDataManager {
         
     }
     
+    // MARK: Visits CRUD
     
+    func createCheckLists(visit: Visit, name: String){
+        let item = Item(context: context)
+        item.name = name
+        item.check = false
+        visit.addToChecklist(item)
+        do {
+            try context.save()
+        } catch {
+            print("Failed Saving!")
+        }
+    }
+    
+    func createVisit(date: Date, notification: String){
+        let visit = Visit(context: context)
+        visit.date = date
+        visit.notification = notification
+        visit.status = "To Go"
+    }
+    
+    func fetchVisit() -> [Visit] {
+        let request: NSFetchRequest<Visit> = Visit.fetchRequest()
+        do {
+            return try context.fetch(request)
+        } catch {
+            print("error fetching \(error)")
+            return []
+        }
+    }
+    
+    func getVisitChecklist(visit: Visit) -> [Item]{
+        if let checklist = visit.checklist as? Set<Item> {
+            return Array(checklist)
+        }
+        return []
+    }
+    
+    func getVisitChecklist2(from visit: Visit) -> [Item] {
+        
+        let checklist = visit.checklist as? Set<Item> ?? []
+        
+        return checklist.sorted {
+            $0.wrappedName < $1.wrappedName
+        }
+    }
+
     
 }

@@ -19,6 +19,10 @@ extension Item {
     @NSManaged public var check: Bool
     @NSManaged public var name: String?
     @NSManaged public var visit: Visit?
+    
+    public var wrappedName: String{
+        name ?? "Unknown Name"
+    }
 
 }
 
