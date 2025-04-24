@@ -10,6 +10,7 @@
 import UIKit
 import AVFoundation
 import Photos
+import CoreData
 
 class ProfileViewController: UIViewController {
     
@@ -46,6 +47,7 @@ class ProfileViewController: UIViewController {
     override func viewDidLoad() {
         
         super.viewDidLoad()
+
         // Setting the background to my personalised color
         view.backgroundColor = UIColor(named: "GreenLight2") ?? .systemGreen
         setupNavigationBar()
@@ -350,29 +352,67 @@ class ProfileViewController: UIViewController {
         navigationController?.pushViewController(vc, animated: true)
     }
     
+    private func formatDateComponents(from date: Date) -> (String, String, String) {
+        let formatter = DateFormatter()
+
+        formatter.dateFormat = "EEE"
+        let day = formatter.string(from: date).capitalized
+
+        formatter.dateFormat = "dd"
+        let dateString = formatter.string(from: date)
+
+        formatter.dateFormat = "MMM"
+        let month = formatter.string(from: date).capitalized
+
+        return (day, dateString, month)
+    }
+
+    
     // Create cards to add to the favorite and visitis boxes
     private func renderCards() {
         visitsStack.arrangedSubviews.forEach { $0.removeFromSuperview() }
         favoritesStack.arrangedSubviews.forEach { $0.removeFromSuperview() }
-        
-        if visits.isEmpty {
+
+        // VISITS FROM CORE DATA
+        let visitsFromCoreData = CoreDataManager.shared.fetchVisit()
+        let formattedVisits = visitsFromCoreData.compactMap { visit -> (String, String, String)? in
+            guard let date = visit.date else { return nil }
+            return formatDateComponents(from: date)
+        }
+
+        if formattedVisits.isEmpty {
             visitsStack.addArrangedSubview(makeEmptyLabel(text: "Você ainda não tem visitas agendadas"))
         } else {
-            for (day, date, month) in visits {
+            for (day, date, month) in formattedVisits {
                 visitsStack.addArrangedSubview(makeVisitCard(day: day, date: date, month: month))
             }
         }
-        
-        if favorites.isEmpty {
-            favoritesStack.addArrangedSubview(makeEmptyLabel(text: "Você ainda não tem atividades favoritadas"))
-        } else {
-            for (title, subtitle) in favorites {
-                let card = makeFavoriteCard(title: title, subtitle: subtitle)
-                favoritesStack.addArrangedSubview(card)
+
+        // FAVORITES FROM CORE DATA
+        let context = CoreDataManager.shared.context
+        let request: NSFetchRequest<FavoritActivity> = FavoritActivity.fetchRequest()
+
+        do {
+            let activities = try context.fetch(request)
+            let favoritesFromCoreData = activities.compactMap { activity -> (String, String)? in
+                guard let name = activity.name, let outline = activity.outline else { return nil }
+                return (name, outline)
             }
+
+            self.favorites = favoritesFromCoreData
+
+            if favoritesFromCoreData.isEmpty {
+                favoritesStack.addArrangedSubview(makeEmptyLabel(text: "Você ainda não tem atividades favoritadas"))
+            } else {
+                for (title, subtitle) in favoritesFromCoreData {
+                    favoritesStack.addArrangedSubview(makeFavoriteCard(title: title, subtitle: subtitle))
+                }
+            }
+        } catch {
+            print("Erro ao buscar favoritos: \(error.localizedDescription)")
         }
     }
-    
+
     // Empty label for whern the user selected nothing yet
     private func makeEmptyLabel(text: String) -> UIView {
         let label = UILabel()
@@ -488,12 +528,8 @@ extension ProfileViewController: UIImagePickerControllerDelegate, UINavigationCo
     
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
-        setupNavigationBarAppearance()
-        navigationController?.setNavigationBarHidden(false, animated: false)
+//        setupNavigationBarAppearance()
+//        navigationController?.setNavigationBarHidden(false, animated: false)
     }
     
-}
-
-#Preview {
-    ProfileViewController()
 }
