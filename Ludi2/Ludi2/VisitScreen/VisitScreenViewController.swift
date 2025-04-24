@@ -49,7 +49,7 @@ class VisitScreenViewController: UIViewController {
         let addVisitVC = AddVisitViewController()
         addVisitVC.modalPresentationStyle = .pageSheet
         if let sheet = addVisitVC.sheetPresentationController {
-            sheet.detents = [.medium(), .large()]
+            sheet.detents = [.large(), .large()]
             sheet.prefersGrabberVisible = true
         }
         present(addVisitVC, animated: true, completion: nil)

@@ -208,27 +208,27 @@ class AddVisitViewController: UIViewController {
             titleLabel.centerXAnchor.constraint(equalTo: topBar.centerXAnchor),
             titleLabel.centerYAnchor.constraint(equalTo: topBar.centerYAnchor),
             
-            backgroundCard.topAnchor.constraint(equalTo: topBar.bottomAnchor, constant: 15),
+            backgroundCard.topAnchor.constraint(equalTo: titleLabel.bottomAnchor, constant: 15),
             backgroundCard.centerXAnchor.constraint(equalTo: view.centerXAnchor),
             backgroundCard.widthAnchor.constraint(equalToConstant: 320),
             backgroundCard.heightAnchor.constraint(equalToConstant: 84),
             
-            datePicker.topAnchor.constraint(equalTo: backgroundCard.topAnchor, constant: 60),
+            datePicker.topAnchor.constraint(equalTo: titleLabel.topAnchor, constant: 60),
             datePicker.leadingAnchor.constraint(equalTo: backgroundCard.leadingAnchor, constant: -20),
             datePicker.widthAnchor.constraint(equalToConstant: 140),
             
-            timePicker.topAnchor.constraint(equalTo: backgroundCard.topAnchor, constant: 60),
+            timePicker.topAnchor.constraint(equalTo: titleLabel.topAnchor, constant: 60),
             timePicker.leadingAnchor.constraint(equalTo: datePicker.trailingAnchor, constant: 20),
             timePicker.widthAnchor.constraint(equalToConstant: 140),
             
-            textWeatherLabel.topAnchor.constraint(equalTo: backgroundCard.bottomAnchor, constant: 30),
+            textWeatherLabel.topAnchor.constraint(equalTo: timePicker.bottomAnchor, constant: 30),
             textWeatherLabel.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 40),
             
-            weatherStackView.topAnchor.constraint(equalTo: backgroundCard.bottomAnchor, constant: 70),
+            weatherStackView.topAnchor.constraint(equalTo: textWeatherLabel.bottomAnchor, constant: 20),
             weatherStackView.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 40),
             weatherStackView.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -20),
             
-            weatherImageView.topAnchor.constraint(equalTo: textWeatherLabel.bottomAnchor, constant: 40),
+            weatherImageView.topAnchor.constraint(equalTo: weatherStackView.bottomAnchor, constant: 20),
             weatherImageView.centerXAnchor.constraint(equalTo: view.centerXAnchor),
             weatherImageView.widthAnchor.constraint(equalToConstant: 350),
             weatherImageView.heightAnchor.constraint(equalToConstant: 150),
@@ -236,7 +236,7 @@ class AddVisitViewController: UIViewController {
             textListLabel.topAnchor.constraint(equalTo: weatherImageView.bottomAnchor, constant: 30),
             textListLabel.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 40),
             
-            checklistVC.view.topAnchor.constraint(equalTo: weatherImageView.bottomAnchor, constant: 20),
+            checklistVC.view.topAnchor.constraint(equalTo: textListLabel.bottomAnchor, constant: 20),
             checklistVC.view.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 16),
             checklistVC.view.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -16),
             checklistVC.view.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor, constant: -20)
