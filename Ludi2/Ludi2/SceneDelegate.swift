@@ -39,7 +39,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         
         let onboardingNavigationController = UINavigationController(rootViewController: firstVC)
         
-        let mainNavigationController = UINavigationController(rootViewController: MainTabBarController())
+        let mainNavigationController = MainTabBarController()
         
 //        let tipsViewController = UINavigationController(rootViewController: TipsViewController())
 
