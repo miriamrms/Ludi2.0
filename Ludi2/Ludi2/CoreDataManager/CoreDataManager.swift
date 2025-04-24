@@ -78,23 +78,25 @@ public class CoreDataManager {
     
     // MARK: Visits CRUD
     
-    func createCheckLists(visit: Visit, name: String){
-        let item = Item(context: context)
-        item.name = name
-        item.check = false
-        visit.addToChecklist(item)
-        do {
-            try context.save()
-        } catch {
-            print("Failed Saving!")
-        }
-    }
-    
-    func createVisit(date: Date, notification: String){
+    func createVisit(date: Date, notification: String, checklist: [ChecklistItem]){
         let visit = Visit(context: context)
         visit.date = date
         visit.notification = notification
         visit.status = "To Go"
+        
+        for item in checklist{
+            let itemToSave = Item(context: context)
+            itemToSave.name = item.text
+            itemToSave.check = item.isChecked
+            visit.addToChecklist(itemToSave)
+        }
+        
+        do {
+            try context.save()
+        }
+        catch {
+            print("Failed Saving!")
+        }
     }
     
     func fetchVisit() -> [Visit] {
@@ -107,19 +109,19 @@ public class CoreDataManager {
         }
     }
     
-    func getVisitChecklist(visit: Visit) -> [Item]{
-        if let checklist = visit.checklist as? Set<Item> {
-            return Array(checklist)
-        }
-        return []
-    }
+//    func getVisitChecklist(visit: Visit) -> [Item]{
+//        if let checklist = visit.checklist as? Set<Item> {
+//            return Array(checklist)
+//        }
+//        return []
+//    }
     
-    func getVisitChecklist2(from visit: Visit) -> [Item] {
+    func getVisitChecklist(visit: Visit) -> [Item] {
         
         let checklist = visit.checklist as? Set<Item> ?? []
         
         return checklist.sorted {
-            $0.wrappedName < $1.wrappedName
+            $0.unwrappedName < $1.unwrappedName
         }
     }
 

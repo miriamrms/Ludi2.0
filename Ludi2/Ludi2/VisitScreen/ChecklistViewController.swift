@@ -13,7 +13,10 @@ class ChecklistViewController: UIViewController, UITableViewDataSource, UITableV
     var selectedDateAndTime: Date?
     
     private var items: [ChecklistItem] = [ChecklistItem(text: "", isChecked: false)]
+    
     private let tableView = UITableView()
+    
+    weak var parentViewModel: VisitScreenViewModel?
     
     private let notifyButton: UIButton = {
         let button = UIButton(type: .system)
@@ -29,6 +32,7 @@ class ChecklistViewController: UIViewController, UITableViewDataSource, UITableV
     
     override func viewDidLoad() {
         super.viewDidLoad()
+        //fetch item2
         setupTable()
         
         UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) { granted, error in
@@ -38,7 +42,6 @@ class ChecklistViewController: UIViewController, UITableViewDataSource, UITableV
                 print("Permissão negada.")
             }
         }
-        
     }
     
     private func setupTable() {
@@ -93,6 +96,7 @@ class ChecklistViewController: UIViewController, UITableViewDataSource, UITableV
     
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
         return items.count
+//        return items2.count
     }
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
@@ -101,7 +105,10 @@ class ChecklistViewController: UIViewController, UITableViewDataSource, UITableV
             return UITableViewCell()
         }
         
+        //fetch
+        
         let item = items[indexPath.row]
+//        let item = items2[indexPath.row]
         cell.textField.text = item.text
         let imageName = item.isChecked ? "checkmark.square" : "square"
         cell.checkbox.setImage(UIImage(systemName: imageName), for: .normal)
@@ -109,7 +116,9 @@ class ChecklistViewController: UIViewController, UITableViewDataSource, UITableV
         cell.onTextCommitted = { [weak self] text in
             guard let self = self else { return }
             self.items[indexPath.row].text = text
-            
+            let item = ChecklistItem(text: text, isChecked: false)
+            parentViewModel?.checklist.append(item)
+//
             if indexPath.row == self.items.count - 1 && !text.isEmpty {
                 self.items.append(ChecklistItem(text: "", isChecked: false))
                 self.tableView.reloadData()
@@ -129,7 +138,10 @@ class ChecklistViewController: UIViewController, UITableViewDataSource, UITableV
         ]
 
         for (title, offset) in options {
-            alert.addAction(UIAlertAction(title: title, style: .default, handler: { _ in
+            alert.addAction(UIAlertAction(title: title, style: .default, handler: { [self] _ in
+                
+                parentViewModel?.notification = title
+                
                 if let parent = self.parent as? AddVisitViewController {
                     parent.selectedNotificationOffset = offset
                 }
@@ -139,4 +151,8 @@ class ChecklistViewController: UIViewController, UITableViewDataSource, UITableV
         alert.addAction(UIAlertAction(title: "Cancelar", style: .cancel))
         present(alert, animated: true)
     }
+}
+
+#Preview {
+    ChecklistViewController()
 }

@@ -10,11 +10,14 @@ import UserNotifications
 
 class AddVisitViewController: UIViewController {
     
+    let visitViewModel = VisitScreenViewModel()
+    
     
     var locationText: String?
     var dateText: String?
     var temperatureText: String?
     var selectedNotificationOffset: TimeInterval?
+    var selectedDateAndTime: Date?  // Variável para armazenar a data e hora combinadas
     
     private let infoLabel: UILabel = {
         let label = UILabel()
@@ -32,7 +35,7 @@ class AddVisitViewController: UIViewController {
         return view
     }()
     
-     var selectedDateAndTime: Date?  // Variável para armazenar a data e hora combinadas
+    
     //    private let managedObjectContext = (UIApplication.shared.delegate as! AppDelegate).persistentContainer.viewContext
     
     private let datePicker: UIDatePicker = {
@@ -182,6 +185,7 @@ class AddVisitViewController: UIViewController {
         view.addSubview(textListLabel)
         
         let checklistVC = ChecklistViewController()
+        checklistVC.parentViewModel = self.visitViewModel
         addChild(checklistVC)
         view.addSubview(checklistVC.view)
         checklistVC.view.translatesAutoresizingMaskIntoConstraints = false
@@ -221,8 +225,8 @@ class AddVisitViewController: UIViewController {
             textWeatherLabel.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 40),
             
             weatherStackView.topAnchor.constraint(equalTo: backgroundCard.bottomAnchor, constant: 70),
-                weatherStackView.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 40),
-                weatherStackView.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -20),
+            weatherStackView.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 40),
+            weatherStackView.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -20),
             
             weatherImageView.topAnchor.constraint(equalTo: textWeatherLabel.bottomAnchor, constant: 40),
             weatherImageView.centerXAnchor.constraint(equalTo: view.centerXAnchor),
@@ -233,8 +237,8 @@ class AddVisitViewController: UIViewController {
             textListLabel.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 40),
             
             checklistVC.view.topAnchor.constraint(equalTo: weatherImageView.bottomAnchor, constant: 20),
-                checklistVC.view.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 16),
-                checklistVC.view.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -16),
+            checklistVC.view.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 16),
+            checklistVC.view.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -16),
             checklistVC.view.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor, constant: -20)
             
         ])
@@ -243,19 +247,19 @@ class AddVisitViewController: UIViewController {
     private func scheduleLocalNotification(at date: Date, date visitDate: Date) {
         let content = UNMutableNotificationContent()
         content.title = "Sua visita é hoje!"
-
+        
         let formatter = DateFormatter()
         formatter.dateFormat = "HH:mm"
         let timeString = formatter.string(from: visitDate)
-
+        
         content.body = "Hoje às \(timeString)"
         content.sound = .default
-
+        
         let triggerDate = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute], from: date)
         let trigger = UNCalendarNotificationTrigger(dateMatching: triggerDate, repeats: false)
-
+        
         let request = UNNotificationRequest(identifier: UUID().uuidString, content: content, trigger: trigger)
-
+        
         UNUserNotificationCenter.current().add(request) { error in
             if let error = error {
                 print("Erro ao agendar notificação: \(error)")
@@ -264,10 +268,12 @@ class AddVisitViewController: UIViewController {
             }
         }
     }
-
+    
     
     @objc private func saveVisit() {
         // Combina a data e hora selecionadas
+        
+        
         let selectedDate = datePicker.date
         let selectedTime = timePicker.date
         
@@ -278,17 +284,10 @@ class AddVisitViewController: UIViewController {
         
         if let finalDate = combinedDate {
             self.selectedDateAndTime = finalDate  // Armazena a data e hora combinadas
+            if let date = selectedDateAndTime{
+                visitViewModel.createVisit(date: date)
+            }
             
-            // Salva a data e hora no Core Data
-            //            let visitEntity = Visit(context: managedObjectContext)
-            //            visitEntity.dateAndTime = finalDate  // Supondo que "dateAndTime" seja um campo do tipo Date no Core Data
-            //
-            //            do {
-            //                try managedObjectContext.save()
-            //                print("Visita salva com sucesso!")
-            //            } catch {
-            //                print("Erro ao salvar visita:", error)
-            //            }
         }
     }
     
