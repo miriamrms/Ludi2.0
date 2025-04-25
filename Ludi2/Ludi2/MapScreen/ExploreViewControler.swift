@@ -80,19 +80,38 @@ class ExploreViewController: UIViewController {
     private func presentDetailSheet(for place: Place) {
         let detailVC = PlaceDetailViewController()
         detailVC.place = place
+        
+        detailVC.view.backgroundColor = .greenLight2
+        
         if let sheet = detailVC.sheetPresentationController {
-            sheet.detents = [.medium(), .large()]
-            sheet.prefersGrabberVisible = true
-            sheet.preferredCornerRadius = 16
+                // identificador unico para a altura pequena da sheet
+                let smallId = UISheetPresentationController.Detent.Identifier("small")
+
+                // fixa uma altura da sheet pra iniciar
+            let smallDetent = UISheetPresentationController.Detent.custom(identifier: smallId) { context in
+              return context.maximumDetentValue * 0.23
+            }
+
+                sheet.detents = [
+                    smallDetent,
+                    .medium()
+                ]
+
+                // pra sheet “começar no detent small
+                sheet.selectedDetentIdentifier = smallId
+
+                sheet.prefersGrabberVisible = true
+                sheet.preferredCornerRadius = 16
+            }
+
+            present(detailVC, animated: true)
         }
-        present(detailVC, animated: true)
-    }
 }
 
 extension ExploreViewController: CLLocationManagerDelegate {
     
     func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
-        print("to aqui")
+//        print("to aqui")
         checkLocationAuthorization()
     }
     
