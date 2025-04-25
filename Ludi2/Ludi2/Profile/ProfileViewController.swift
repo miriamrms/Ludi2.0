@@ -380,7 +380,7 @@ class ProfileViewController: UIViewController {
 
         // FAVORITES FROM CORE DATA
         let context = CoreDataManager.shared.context
-        let request: NSFetchRequest<FavoritActivity> = FavoritActivity.fetchRequest()
+        let request: NSFetchRequest<FavoriteActivity> = FavoriteActivity.fetchRequest()
 
         do {
             let activities = try context.fetch(request)

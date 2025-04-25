@@ -184,7 +184,7 @@ import UIKit
 
 class FavoriteActivityViewController: UIViewController {
 
-    var favoriteActivity: FavoritActivity?
+    var favoriteActivity: FavoriteActivity?
 
     private let imageView = UIImageView()
     private let descriptionTitleLabel = UILabel()
