@@ -59,7 +59,6 @@ public class CoreDataManager {
         }
     }
     
-    
     func updateUserName(user: User, name: String){
         user.name = name
         save()

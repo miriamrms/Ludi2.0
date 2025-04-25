@@ -291,15 +291,19 @@ class PlaceDetailViewController: UIViewController, UIPageViewControllerDataSourc
     
     @objc private func heartButtonTapped(_ sender: CustomButton) {
         sender.isSelected.toggle()
-        if sender.isSelected {
-            if let placeName = sender.place{
-                if let activity = sender.activity{
-                    viewModel.coreDataManager.createFavoriteActivities(activity: activity, placeName: placeName)
+        if let placeName = sender.place{
+            if let activity = sender.activity{
+                if sender.isSelected {
+                    viewModel.saveActivity(activity: activity, placeName: placeName)
+                    print("salvando")
+                    print(activity)
+                }
+                else{
+                    viewModel.deleteActivity(activity: activity, placeName: placeName)
+                    print("deletando")
+                    print(activity)
                 }
             }
-        }
-        else{
-            
         }
     }
     
