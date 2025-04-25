@@ -50,6 +50,7 @@ class ProfileViewController: UIViewController {
         .systemPink,
         .systemOrange
     ]
+    
 
     
     // Loading my view and calling some functions that will compose my profile
@@ -420,12 +421,11 @@ class ProfileViewController: UIViewController {
         container.translatesAutoresizingMaskIntoConstraints = false
         container.heightAnchor.constraint(equalToConstant: 110).isActive = true
 
-        // Stack para os cards
         let cardsStack = UIStackView()
         cardsStack.axis = .horizontal
         cardsStack.alignment = .center
         cardsStack.distribution = .equalSpacing
-        cardsStack.spacing = 12
+        cardsStack.spacing = 12 //Even distance between cards
         cardsStack.translatesAutoresizingMaskIntoConstraints = false
 
         let visitCount = min(4, visitViewModel.numberOfVisits())
@@ -439,7 +439,7 @@ class ProfileViewController: UIViewController {
                 let isPast = visitDate < Calendar.current.startOfDay(for: now)
                 let color: UIColor = isPast ? .systemGray : cardColors[index % cardColors.count]
 
-                let card = makeVisitCard(day: day, date: date, month: month, color: color)
+                let card = makeVisitCard(day: day, date: date, month: month, color: color, index: index)
                 cardsStack.addArrangedSubview(card)
             }
         }
@@ -447,16 +447,20 @@ class ProfileViewController: UIViewController {
         container.addSubview(cardsStack)
 
         NSLayoutConstraint.activate([
-            cardsStack.centerYAnchor.constraint(equalTo: container.centerYAnchor),
-            cardsStack.centerXAnchor.constraint(equalTo: container.centerXAnchor)
+            cardsStack.topAnchor.constraint(equalTo: container.topAnchor, constant: 8),
+            cardsStack.leadingAnchor.constraint(equalTo: container.leadingAnchor, constant: 12), // Fixed space on the lft
+            cardsStack.trailingAnchor.constraint(lessThanOrEqualTo: container.trailingAnchor, constant: -12), // Cards stay the same size
+            cardsStack.bottomAnchor.constraint(equalTo: container.bottomAnchor, constant: -8)
         ])
 
         return container
     }
 
 
+
+
     // Creating the set up of the visit card
-    private func makeVisitCard(day: String, date: String, month: String, color: UIColor) -> UIView {
+    private func makeVisitCard(day: String, date: String, month: String, color: UIColor, index: Int) -> UIView {
         let card = UIView()
         card.translatesAutoresizingMaskIntoConstraints = false
         card.backgroundColor = color
@@ -501,7 +505,22 @@ class ProfileViewController: UIViewController {
             monthLabel.centerXAnchor.constraint(equalTo: card.centerXAnchor)
         ])
 
+        let tapGesture = UITapGestureRecognizer(target: self, action: #selector(visitCardTapped(_:)))
+           card.addGestureRecognizer(tapGesture)
+           card.isUserInteractionEnabled = true
+           card.tag = index
         return card
+    }
+
+    @objc private func visitCardTapped(_ gesture: UITapGestureRecognizer) {
+        guard let cardView = gesture.view else { return }
+        let index = cardView.tag
+
+        guard let visit = visitViewModel.visit(at: index) else { return }
+
+        let editVC = EditVisitViewController()
+        editVC.visit = visit // ✅ Passe a visita para a próxima tela
+        navigationController?.pushViewController(editVC, animated: true)
     }
 
 
