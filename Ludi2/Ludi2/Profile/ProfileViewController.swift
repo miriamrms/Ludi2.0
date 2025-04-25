@@ -44,6 +44,14 @@ class ProfileViewController: UIViewController {
     private let favoritesTitleLabelWithArrow = UILabel()
     private let favoritesArrowImageView = UIImageView()
     
+    private let cardColors: [UIColor] = [
+        .systemBlue,
+        .systemRed,
+        .systemPink,
+        .systemOrange
+    ]
+
+    
     // Loading my view and calling some functions that will compose my profile
     override func viewDidLoad() {
         
@@ -352,21 +360,6 @@ class ProfileViewController: UIViewController {
         let vc = YourPreferencesViewController()
         navigationController?.pushViewController(vc, animated: true)
     }
-    
-    private func formatDateComponents(from date: Date) -> (String, String, String) {
-        let formatter = DateFormatter()
-
-        formatter.dateFormat = "EEE"
-        let day = formatter.string(from: date).capitalized
-
-        formatter.dateFormat = "dd"
-        let dateString = formatter.string(from: date)
-
-        formatter.dateFormat = "MMM"
-        let month = formatter.string(from: date).capitalized
-
-        return (day, dateString, month)
-    }
 
     
     // Create cards to add to the favorite and visitis boxes
@@ -436,10 +429,17 @@ class ProfileViewController: UIViewController {
         cardsStack.translatesAutoresizingMaskIntoConstraints = false
 
         let visitCount = min(4, visitViewModel.numberOfVisits())
+        let now = Date()
 
         for index in 0..<visitCount {
-            if let (day, date, month) = visitViewModel.formattedVisit(at: index) {
-                let card = makeVisitCard(day: day, date: date, month: month)
+            if let (day, date, month) = visitViewModel.formattedVisitAbbreviated(at: index),
+               let visit = visitViewModel.visit(at: index),
+               let visitDate = visit.date {
+                
+                let isPast = visitDate < Calendar.current.startOfDay(for: now)
+                let color: UIColor = isPast ? .systemGray : cardColors[index % cardColors.count]
+
+                let card = makeVisitCard(day: day, date: date, month: month, color: color)
                 cardsStack.addArrangedSubview(card)
             }
         }
@@ -455,45 +455,54 @@ class ProfileViewController: UIViewController {
     }
 
 
-    
     // Creating the set up of the visit card
-    private func makeVisitCard(day: String, date: String, month: String) -> UIView {
-        let card = UIStackView()
-        card.axis = .vertical
-        card.alignment = .center
-        card.spacing = 2
+    private func makeVisitCard(day: String, date: String, month: String, color: UIColor) -> UIView {
+        let card = UIView()
         card.translatesAutoresizingMaskIntoConstraints = false
-        card.backgroundColor = .white
+        card.backgroundColor = color
         card.layer.cornerRadius = 12
         card.layer.masksToBounds = true
 
+        // Labels
         let dayLabel = UILabel()
         dayLabel.text = day
         dayLabel.font = UIFont.systemFont(ofSize: 14, weight: .semibold)
-        dayLabel.textColor = .label
+        dayLabel.textColor = .white
+        dayLabel.translatesAutoresizingMaskIntoConstraints = false
 
         let dateLabel = UILabel()
         dateLabel.text = date
         dateLabel.font = UIFont.boldSystemFont(ofSize: 22)
-        dateLabel.textColor = .label
+        dateLabel.textColor = .white
+        dateLabel.translatesAutoresizingMaskIntoConstraints = false
 
         let monthLabel = UILabel()
         monthLabel.text = month
         monthLabel.font = UIFont.systemFont(ofSize: 13)
-        monthLabel.textColor = .label
+        monthLabel.textColor = .white
+        monthLabel.translatesAutoresizingMaskIntoConstraints = false
 
-        card.addArrangedSubview(dayLabel)
-        card.addArrangedSubview(dateLabel)
-        card.addArrangedSubview(monthLabel)
+        // Add to card
+        card.addSubview(dayLabel)
+        card.addSubview(dateLabel)
+        card.addSubview(monthLabel)
 
         NSLayoutConstraint.activate([
             card.widthAnchor.constraint(equalToConstant: 73),
-            card.heightAnchor.constraint(equalToConstant: 92)
+            card.heightAnchor.constraint(equalToConstant: 92),
+
+            dateLabel.centerYAnchor.constraint(equalTo: card.centerYAnchor),
+            dateLabel.centerXAnchor.constraint(equalTo: card.centerXAnchor),
+
+            dayLabel.bottomAnchor.constraint(equalTo: dateLabel.topAnchor, constant: -6),
+            dayLabel.centerXAnchor.constraint(equalTo: card.centerXAnchor),
+
+            monthLabel.topAnchor.constraint(equalTo: dateLabel.bottomAnchor, constant: 6),
+            monthLabel.centerXAnchor.constraint(equalTo: card.centerXAnchor)
         ])
 
         return card
     }
-
 
 
     
@@ -562,8 +571,6 @@ extension ProfileViewController: UIImagePickerControllerDelegate, UINavigationCo
     
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
-//        setupNavigationBarAppearance()
-//        navigationController?.setNavigationBarHidden(false, animated: false)
         visitViewModel.fetchVisits()
         renderCards()
     }
