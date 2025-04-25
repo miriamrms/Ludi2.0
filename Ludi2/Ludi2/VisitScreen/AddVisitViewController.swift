@@ -11,8 +11,6 @@ import UserNotifications
 class AddVisitViewController: UIViewController {
     
     let visitViewModel = VisitScreenViewModel()
-    
-    
     var locationText: String?
     var dateText: String?
     var temperatureText: String?
@@ -34,9 +32,6 @@ class AddVisitViewController: UIViewController {
         view.translatesAutoresizingMaskIntoConstraints = false
         return view
     }()
-    
-    
-    //    private let managedObjectContext = (UIApplication.shared.delegate as! AppDelegate).persistentContainer.viewContext
     
     private let datePicker: UIDatePicker = {
         let picker = UIDatePicker()

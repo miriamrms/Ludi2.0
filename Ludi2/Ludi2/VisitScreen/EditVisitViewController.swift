@@ -6,20 +6,270 @@
 //
 
 import UIKit
+import CoreData
+import UserNotifications
 
 class EditVisitViewController: UIViewController {
-
+    
     var visit: Visit? // ✅ Recebe a visita passada
+    
+    let visitViewModel = VisitScreenViewModel()
+    var locationText: String?
+    var dateText: String?
+    var temperatureText: String?
+    var selectedNotificationOffset: TimeInterval?
+    var selectedDateAndTime: Date?  // Variável para armazenar a data e hora combinadas
+    
+    private let infoLabel: UILabel = {
+        let label = UILabel()
+        label.textColor = .darkGray
+        label.numberOfLines = 0
+        label.font = UIFont.systemFont(ofSize: 16, weight: .medium)
+        label.translatesAutoresizingMaskIntoConstraints = false
+        return label
+    }()
+    
+    
+    private let topBar: UIView = {
+        let view = UIView()
+        view.translatesAutoresizingMaskIntoConstraints = false
+        return view
+    }()
+    
+    
+    private let backgroundCard: UIView = {
+        let view = UIView()
+        view.backgroundColor = UIColor(named: "lightGray")
+        view.layer.cornerRadius = 12
+        view.layer.shadowColor = UIColor.black.cgColor
+        view.layer.shadowOffset = CGSize(width: 0, height: 4)
+        view.layer.shadowRadius = 8
+        view.layer.shadowOpacity = 0.1
+        view.translatesAutoresizingMaskIntoConstraints = false
+        return view
+    }()
+    
+    
+//    private let editButton: UIButton = {
+//        let button = UIButton(type: .system)
+//        button.setTitle("Editar", for: .normal)
+//        button.setTitleColor(UIColor(named: "Black"), for: .normal)
+//        button.addTarget(self, action: #selector(saveVisit), for: .touchUpInside)
+//        button.translatesAutoresizingMaskIntoConstraints = false
+//        return button
+//    }()
+    
+    private let locationLabel: UILabel = {
+        let label = UILabel()
+        label.font = UIFont.boldSystemFont(ofSize: 14)
+        label.textColor = .darkGray
+        label.translatesAutoresizingMaskIntoConstraints = false
+        return label
+    }()
+    
+    private let dateLabel: UILabel = {
+        let label = UILabel()
+        label.font = UIFont.boldSystemFont(ofSize: 14)
+        label.textColor = .darkGray
+        label.translatesAutoresizingMaskIntoConstraints = false
+        return label
+    }()
+    
+    private let temperatureLabel: UILabel = {
+        let label = UILabel()
+        label.font = UIFont.boldSystemFont(ofSize: 14)
+        label.textColor = .darkGray
+        label.translatesAutoresizingMaskIntoConstraints = false
+        return label
+    }()
+    
+    private let weatherImageView: UIImageView = {
+        let imageView = UIImageView()
+        imageView.image = UIImage(named: "RushTime1")
+        imageView.contentMode = .scaleAspectFit
+        imageView.translatesAutoresizingMaskIntoConstraints = false
+        return imageView
+    }()
+    
+    private let textListLabel: UILabel = {
+        let label = UILabel()
+        label.text = "O que levar"
+        label.font = UIFont.systemFont(ofSize: 22, weight: .semibold)
+        label.textAlignment = .center
+        label.textColor = UIColor(named: "GreenDark2")
+        label.translatesAutoresizingMaskIntoConstraints = false
+        return label
+    }()
+    
+    private let deleteButton: UIButton = {
+        let button = UIButton(type: .system)
+        button.setTitle("Excluir visita", for: .normal)
+        button.setTitleColor(.white, for: .normal)
+        button.backgroundColor = UIColor(named: "GreenDark1")
+        button.layer.cornerRadius = 12
+        button.titleLabel?.font = UIFont.boldSystemFont(ofSize: 16)
+        button.translatesAutoresizingMaskIntoConstraints = false
+        button.addTarget(self, action: #selector(deleteVisit), for: .touchUpInside)
+        return button
+    }()
 
+    
     override func viewDidLoad() {
         super.viewDidLoad()
-
-        view.backgroundColor = .white
-        title = "Editar Visita"
-
+        view.backgroundColor = UIColor(named: "GreenLight2")
+        setupUI()
+        
+        locationLabel.text = locationText ?? "Recife, PE"
+        dateLabel.text = dateText ?? "22/04"
+        temperatureLabel.text = temperatureText ?? "27°"
+        
+        title = "Sua Visita"
+        
         if let visit = visit {
             // Agora você pode usar `visit` para configurar a tela
             print("Visit Date: \(visit.date)")
         }
     }
+    
+    private func setupUI() {
+        
+        view.addSubview(topBar)
+//        topBar.addSubview(editButton)
+        
+        // Card central
+        view.addSubview(backgroundCard)
+        view.addSubview(deleteButton)
+        
+        // Coloca as labels de localização, data e temperatura lado a lado
+        let weatherStackView = UIStackView(arrangedSubviews: [locationLabel, dateLabel, temperatureLabel])
+        weatherStackView.axis = .horizontal
+        weatherStackView.spacing = 20
+        weatherStackView.alignment = .center
+        weatherStackView.translatesAutoresizingMaskIntoConstraints = false
+        weatherStackView.distribution = .fillEqually
+        view.addSubview(weatherStackView)
+        
+        view.addSubview(weatherImageView)
+        
+        view.addSubview(textListLabel)
+        
+        let checklistVC = ChecklistViewController()
+        checklistVC.parentViewModel = self.visitViewModel
+        addChild(checklistVC)
+        view.addSubview(checklistVC.view)
+        checklistVC.view.translatesAutoresizingMaskIntoConstraints = false
+        checklistVC.didMove(toParent: self)
+        
+        
+        // Constraints para a Top Bar (onde ficam os botões e título)
+        NSLayoutConstraint.activate([
+            topBar.topAnchor.constraint(equalTo: view.topAnchor),
+            topBar.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            topBar.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+            topBar.heightAnchor.constraint(equalToConstant: 120),
+            
+//            editButton.trailingAnchor.constraint(equalTo: topBar.trailingAnchor, constant: -15),
+//            editButton.centerYAnchor.constraint(equalTo: topBar.centerYAnchor),
+            
+            
+            backgroundCard.topAnchor.constraint(equalTo: topBar.bottomAnchor, constant: -20),
+            backgroundCard.centerXAnchor.constraint(equalTo: view.centerXAnchor),
+            backgroundCard.widthAnchor.constraint(equalToConstant: 320),
+            backgroundCard.heightAnchor.constraint(equalToConstant: 84),
+            
+            
+            weatherStackView.topAnchor.constraint(equalTo: backgroundCard.bottomAnchor, constant: -60),
+            weatherStackView.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 80),
+            weatherStackView.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -20),
+            
+            weatherImageView.topAnchor.constraint(equalTo: weatherStackView.bottomAnchor, constant: 20),
+            weatherImageView.centerXAnchor.constraint(equalTo: view.centerXAnchor),
+            weatherImageView.widthAnchor.constraint(equalToConstant: 350),
+            weatherImageView.heightAnchor.constraint(equalToConstant: 150),
+            
+            textListLabel.topAnchor.constraint(equalTo: weatherImageView.bottomAnchor, constant: 30),
+            textListLabel.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 40),
+            
+            checklistVC.view.topAnchor.constraint(equalTo: textListLabel.bottomAnchor, constant: 20),
+            checklistVC.view.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 16),
+            checklistVC.view.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -16),
+            checklistVC.view.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor, constant: -60),
+            
+            deleteButton.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 35),
+            deleteButton.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -35),
+            deleteButton.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor, constant: -15),
+            deleteButton.heightAnchor.constraint(equalToConstant: 44)
+            
+        ])
+    }
+    
+    private func scheduleLocalNotification(at date: Date, date visitDate: Date) {
+        let content = UNMutableNotificationContent()
+        content.title = "Sua visita é hoje!"
+        
+        let formatter = DateFormatter()
+        formatter.dateFormat = "HH:mm"
+        let timeString = formatter.string(from: visitDate)
+        
+        content.body = "Hoje às \(timeString)"
+        content.sound = .default
+        
+        let triggerDate = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute], from: date)
+        let trigger = UNCalendarNotificationTrigger(dateMatching: triggerDate, repeats: false)
+        
+        let request = UNNotificationRequest(identifier: UUID().uuidString, content: content, trigger: trigger)
+        
+        UNUserNotificationCenter.current().add(request) { error in
+            if let error = error {
+                print("Erro ao agendar notificação: \(error)")
+            } else {
+                print("✅ Notificação agendada para \(date)")
+            }
+        }
+    }
+    
+    @objc private func saveVisit() {
+        // Combina a data e hora selecionadas
+        
+    }
+    
+    @objc private func deleteVisit() {
+        guard let visit = self.visit else { return }
+
+        let alert = UIAlertController(title: "Excluir Visita", message: "Tem certeza que deseja excluir esta visita?", preferredStyle: .alert)
+        
+        alert.addAction(UIAlertAction(title: "Cancelar", style: .cancel, handler: nil))
+        
+        alert.addAction(UIAlertAction(title: "Excluir", style: .destructive, handler: { _ in
+            // Formatar a data da visita para um formato legível
+            let dateFormatter = DateFormatter()
+            dateFormatter.dateFormat = "dd/MM/yyyy HH:mm"
+            
+            if let visitDate = visit.date {
+                let formattedDate = dateFormatter.string(from: visitDate)
+                print("🗑️ Visita excluída: em \(formattedDate)")
+            } else {
+                print("🗑️ Visita excluída: data desconhecida")
+            }
+            
+            if let context = visit.managedObjectContext {
+                context.delete(visit)
+                try? context.save()
+            }
+            self.navigationController?.popViewController(animated: true)
+        }))
+        
+        present(alert, animated: true)
+    }
+    
+    @objc private func cancelAction() {
+        // Ação de cancelamento, volta para a tela anterior
+        self.dismiss(animated: true, completion: nil)
+    }
 }
+
+
+#Preview{
+    EditVisitViewController()
+}
+

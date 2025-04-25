@@ -16,17 +16,26 @@ class ChecklistViewController: UIViewController, UITableViewDataSource, UITableV
     
     private let tableView = UITableView()
     
+    
     weak var parentViewModel: VisitScreenViewModel?
     
     private let notifyButton: UIButton = {
         let button = UIButton(type: .system)
-        button.setTitle("Ativar notificação", for: .normal)
-        button.setTitleColor(.white, for: .normal)
-        button.backgroundColor = UIColor(named: "GreenDark1")
+        button.setTitle("  Ativar notificação", for: .normal)
+        button.setTitleColor(.black, for: .normal)
+        button.backgroundColor = .white
         button.layer.cornerRadius = 12
         button.titleLabel?.font = UIFont.boldSystemFont(ofSize: 16)
+        let bellImage = UIImage(systemName: "bell")?.withRenderingMode(.alwaysTemplate)
+        button.setImage(bellImage, for: .normal)
+        button.tintColor = .black 
         button.translatesAutoresizingMaskIntoConstraints = false
         button.addTarget(self, action: #selector(scheduleNotification), for: .touchUpInside)
+        button.layer.shadowColor = UIColor.black.cgColor
+        button.layer.shadowOpacity = 0.05
+        button.layer.shadowOffset = CGSize(width: 0, height: 4)
+        button.layer.shadowRadius = 2
+        
         return button
     }()
     
