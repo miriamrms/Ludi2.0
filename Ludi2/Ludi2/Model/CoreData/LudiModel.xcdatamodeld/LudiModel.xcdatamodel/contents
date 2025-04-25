@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <model type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="23605" systemVersion="24A335" minimumToolsVersion="Automatic" sourceLanguage="Swift" usedWithSwiftData="YES" userDefinedModelVersionIdentifier="">
-    <entity name="FavoritActivity" representedClassName="FavoritActivity" syncable="YES">
+    <entity name="FavoriteActivity" representedClassName="FavoriteActivity" syncable="YES">
         <attribute name="image" optional="YES" attributeType="String"/>
         <attribute name="name" optional="YES" attributeType="String"/>
         <attribute name="outline" optional="YES" attributeType="String"/>
@@ -17,7 +17,7 @@
         <attribute name="image" optional="YES" attributeType="Transformable" customClassName="UIImage"/>
         <attribute name="name" optional="YES" attributeType="String"/>
         <attribute name="signupSource" optional="YES" attributeType="String"/>
-        <relationship name="activities" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="FavoritActivity" inverseName="user" inverseEntity="FavoritActivity"/>
+        <relationship name="activities" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="FavoriteActivity" inverseName="user" inverseEntity="FavoriteActivity"/>
         <relationship name="visits" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="Visit" inverseName="user" inverseEntity="Visit"/>
     </entity>
     <entity name="Visit" representedClassName="Visit" syncable="YES">

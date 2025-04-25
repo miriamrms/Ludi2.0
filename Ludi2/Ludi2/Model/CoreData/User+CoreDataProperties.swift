@@ -29,10 +29,10 @@ extension User {
 extension User {
 
     @objc(addActivitiesObject:)
-    @NSManaged public func addToActivities(_ value: FavoritActivity)
+    @NSManaged public func addToActivities(_ value: FavoriteActivity)
 
     @objc(removeActivitiesObject:)
-    @NSManaged public func removeFromActivities(_ value: FavoritActivity)
+    @NSManaged public func removeFromActivities(_ value: FavoriteActivity)
 
     @objc(addActivities:)
     @NSManaged public func addToActivities(_ values: NSSet)

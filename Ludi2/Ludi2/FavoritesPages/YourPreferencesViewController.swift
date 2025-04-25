@@ -16,7 +16,7 @@ class YourPreferencesViewController: UIViewController {
     private var isEditingFavorites = false
     private var selectedIndexes = Set<IndexPath>()
 
-    private var favoriteActivities: [FavoritActivity] = []
+    private var favoriteActivities: [FavoriteActivity] = []
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -77,7 +77,7 @@ class YourPreferencesViewController: UIViewController {
     }
 
     private func fetchFavorites() {
-        let request: NSFetchRequest<FavoritActivity> = FavoritActivity.fetchRequest()
+        let request: NSFetchRequest<FavoriteActivity> = FavoriteActivity.fetchRequest()
 
         do {
             favoriteActivities = try CoreDataManager.shared.context.fetch(request)

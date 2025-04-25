@@ -72,9 +72,30 @@ public class CoreDataManager {
     
     // MARK: Activities CRUD
     
-    func createActivities(){
-        
+    func createFavoriteActivities(activity: Activity, placeName: String){
+        let favActivity = FavoriteActivity(context: context)
+        favActivity.name = activity.name
+        favActivity.image = activity.image
+        favActivity.outline = activity.description
+        favActivity.placeName = placeName
+        save()
     }
+    
+    func fetchFavoriteActivities()->[FavoriteActivity]{
+        let request: NSFetchRequest<FavoriteActivity> = FavoriteActivity.fetchRequest()
+        do {
+            return try context.fetch(request)
+        } catch {
+            print("error fetching \(error)")
+            return []
+        }
+    }
+    
+    func deleteFavoriteActivity(activity: FavoriteActivity){
+        context.delete(activity)
+        save()
+    }
+    
     
     // MARK: Visits CRUD
     
@@ -109,12 +130,12 @@ public class CoreDataManager {
         }
     }
     
-//    func getVisitChecklist(visit: Visit) -> [Item]{
-//        if let checklist = visit.checklist as? Set<Item> {
-//            return Array(checklist)
-//        }
-//        return []
-//    }
+    //    func getVisitChecklist(visit: Visit) -> [Item]{
+    //        if let checklist = visit.checklist as? Set<Item> {
+    //            return Array(checklist)
+    //        }
+    //        return []
+    //    }
     
     func getVisitChecklist(visit: Visit) -> [Item] {
         
@@ -124,6 +145,6 @@ public class CoreDataManager {
             $0.unwrappedName < $1.unwrappedName
         }
     }
-
+    
     
 }

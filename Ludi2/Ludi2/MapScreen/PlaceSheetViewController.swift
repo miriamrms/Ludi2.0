@@ -17,6 +17,7 @@ class PlaceDetailViewController: UIViewController, UIPageViewControllerDataSourc
     // MARK: – Propriedade pública para receber o Place
     var place: Place!
     
+    let viewModel = PlaceSheetViewModel()
     
     // MARK: – Subviews da sheet
     private let imageView: UIImageView = {
@@ -290,6 +291,16 @@ class PlaceDetailViewController: UIViewController, UIPageViewControllerDataSourc
     
     @objc private func heartButtonTapped(_ sender: CustomButton) {
         sender.isSelected.toggle()
+        if sender.isSelected {
+            if let placeName = sender.place{
+                if let activity = sender.activity{
+                    viewModel.coreDataManager.createFavoriteActivities(activity: activity, placeName: placeName)
+                }
+            }
+        }
+        else{
+            
+        }
     }
     
 }
