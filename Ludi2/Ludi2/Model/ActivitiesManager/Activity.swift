@@ -13,6 +13,7 @@ class Activity{
     var description: String
     var image: String
     var types: [ActivityTypes]
+    var isFavorite: Bool = false
     
     init(name: String, description: String, image: String, types: [ActivityTypes]) {
         self.name = name
