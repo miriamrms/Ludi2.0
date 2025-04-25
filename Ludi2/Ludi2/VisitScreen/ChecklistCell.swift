@@ -62,3 +62,6 @@ class ChecklistCell: UITableViewCell, UITextFieldDelegate {
     }
 }
 
+#Preview{
+    ChecklistCell()
+}

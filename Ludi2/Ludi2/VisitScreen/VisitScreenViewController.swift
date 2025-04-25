@@ -134,7 +134,7 @@ class VisitScreenViewController: UIViewController {
                    let visitDate = visit.date {
                     let isPast = visitDate < Calendar.current.startOfDay(for: now)
                     let color: UIColor = isPast ? .systemGray : cardColors[index % cardColors.count]
-                    let card = makeVisitCard(day: day, date: date, month: month, color: color)
+                    let card = makeVisitCard(day: day, date: date, month: month, color: color, index: index)
                     stack.addArrangedSubview(card)
                 }
             }
@@ -147,51 +147,56 @@ class VisitScreenViewController: UIViewController {
         }
     }
 
-    private func makeVisitCard(day: String, date: String, month: String, color: UIColor) -> UIView {
+    private func makeVisitCard(day: String, date: String, month: String, color: UIColor, index: Int) -> UIView {
         let card = UIView()
         card.translatesAutoresizingMaskIntoConstraints = false
         card.backgroundColor = color
         card.layer.cornerRadius = 12
         card.layer.masksToBounds = true
-
+        // Labels
         let dayLabel = UILabel()
         dayLabel.text = day
         dayLabel.font = UIFont.systemFont(ofSize: 14, weight: .semibold)
         dayLabel.textColor = .white
         dayLabel.translatesAutoresizingMaskIntoConstraints = false
-
         let dateLabel = UILabel()
         dateLabel.text = date
         dateLabel.font = UIFont.boldSystemFont(ofSize: 22)
         dateLabel.textColor = .white
         dateLabel.translatesAutoresizingMaskIntoConstraints = false
-
         let monthLabel = UILabel()
         monthLabel.text = month
         monthLabel.font = UIFont.systemFont(ofSize: 13)
         monthLabel.textColor = .white
         monthLabel.translatesAutoresizingMaskIntoConstraints = false
-
+        // Add to card
         card.addSubview(dayLabel)
         card.addSubview(dateLabel)
         card.addSubview(monthLabel)
-
         NSLayoutConstraint.activate([
-            card.widthAnchor.constraint(equalToConstant: 73),
-            card.heightAnchor.constraint(equalToConstant: 92),
-
-            dateLabel.centerYAnchor.constraint(equalTo: card.centerYAnchor),
-            dateLabel.centerXAnchor.constraint(equalTo: card.centerXAnchor),
-
-            dayLabel.bottomAnchor.constraint(equalTo: dateLabel.topAnchor, constant: -6),
-            dayLabel.centerXAnchor.constraint(equalTo: card.centerXAnchor),
-
-            monthLabel.topAnchor.constraint(equalTo: dateLabel.bottomAnchor, constant: 6),
-            monthLabel.centerXAnchor.constraint(equalTo: card.centerXAnchor)
+          card.widthAnchor.constraint(equalToConstant: 73),
+          card.heightAnchor.constraint(equalToConstant: 92),
+          dateLabel.centerYAnchor.constraint(equalTo: card.centerYAnchor),
+          dateLabel.centerXAnchor.constraint(equalTo: card.centerXAnchor),
+          dayLabel.bottomAnchor.constraint(equalTo: dateLabel.topAnchor, constant: -6),
+          dayLabel.centerXAnchor.constraint(equalTo: card.centerXAnchor),
+          monthLabel.topAnchor.constraint(equalTo: dateLabel.bottomAnchor, constant: 6),
+          monthLabel.centerXAnchor.constraint(equalTo: card.centerXAnchor)
         ])
-
+        let tapGesture = UITapGestureRecognizer(target: self, action: #selector(visitCardTapped(_:)))
+          card.addGestureRecognizer(tapGesture)
+          card.isUserInteractionEnabled = true
+          card.tag = index
         return card
-    }
+      }
+      @objc private func visitCardTapped(_ gesture: UITapGestureRecognizer) {
+        guard let cardView = gesture.view else { return }
+        let index = cardView.tag
+        guard let visit = visitViewModel.visit(at: index) else { return }
+        let editVC = EditVisitViewController()
+        editVC.visit = visit // :marca_de_verificação_branca: Passe a visita para a próxima tela
+        navigationController?.pushViewController(editVC, animated: true)
+      }
 
 
     
