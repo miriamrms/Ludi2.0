@@ -16,6 +16,9 @@ class VisitScreenViewController: UIViewController {
     private var locationText: String?
     private var dateText: String?
     private var temperatureText: String?
+    private let visitViewModel = VisitViewModel()
+    private let cardColors: [UIColor] = [.systemBlue, .systemRed, .systemPink, .systemOrange]
+
     
     private let greetingLabel: UILabel = {
         let label = UILabel()
@@ -91,6 +94,106 @@ class VisitScreenViewController: UIViewController {
         
         return stack
     }
+    
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        visitViewModel.fetchVisits()
+        renderVisitCards()
+    }
+    
+    private func renderVisitCards() {
+        // Limpa os subviews antigos
+        nextVisitStack.subviews.forEach { $0.removeFromSuperview() }
+
+        if visitViewModel.numberOfVisits() == 0 {
+            let label = UILabel()
+            label.text = "Você ainda não tem visitas agendadas"
+            label.font = UIFont.systemFont(ofSize: 16, weight: .medium)
+            label.textAlignment = .center
+            label.textColor = UIColor(named: "GreenDark1")
+            nextVisitStack.addSubview(label)
+            label.translatesAutoresizingMaskIntoConstraints = false
+            NSLayoutConstraint.activate([
+                label.centerXAnchor.constraint(equalTo: nextVisitStack.centerXAnchor),
+                label.centerYAnchor.constraint(equalTo: nextVisitStack.centerYAnchor)
+            ])
+        } else {
+            let stack = UIStackView()
+            stack.axis = .horizontal
+            stack.spacing = 12
+            stack.alignment = .center
+            stack.distribution = .equalSpacing
+            stack.translatesAutoresizingMaskIntoConstraints = false
+
+            let visitCount = min(4, visitViewModel.numberOfVisits())
+            let now = Date()
+
+            for index in 0..<visitCount {
+                if let (day, date, month) = visitViewModel.formattedVisitAbbreviated(at: index),
+                   let visit = visitViewModel.visit(at: index),
+                   let visitDate = visit.date {
+                    let isPast = visitDate < Calendar.current.startOfDay(for: now)
+                    let color: UIColor = isPast ? .systemGray : cardColors[index % cardColors.count]
+                    let card = makeVisitCard(day: day, date: date, month: month, color: color)
+                    stack.addArrangedSubview(card)
+                }
+            }
+
+            nextVisitStack.addSubview(stack)
+            NSLayoutConstraint.activate([
+                stack.centerXAnchor.constraint(equalTo: nextVisitStack.centerXAnchor),
+                stack.centerYAnchor.constraint(equalTo: nextVisitStack.centerYAnchor)
+            ])
+        }
+    }
+
+    private func makeVisitCard(day: String, date: String, month: String, color: UIColor) -> UIView {
+        let card = UIView()
+        card.translatesAutoresizingMaskIntoConstraints = false
+        card.backgroundColor = color
+        card.layer.cornerRadius = 12
+        card.layer.masksToBounds = true
+
+        let dayLabel = UILabel()
+        dayLabel.text = day
+        dayLabel.font = UIFont.systemFont(ofSize: 14, weight: .semibold)
+        dayLabel.textColor = .white
+        dayLabel.translatesAutoresizingMaskIntoConstraints = false
+
+        let dateLabel = UILabel()
+        dateLabel.text = date
+        dateLabel.font = UIFont.boldSystemFont(ofSize: 22)
+        dateLabel.textColor = .white
+        dateLabel.translatesAutoresizingMaskIntoConstraints = false
+
+        let monthLabel = UILabel()
+        monthLabel.text = month
+        monthLabel.font = UIFont.systemFont(ofSize: 13)
+        monthLabel.textColor = .white
+        monthLabel.translatesAutoresizingMaskIntoConstraints = false
+
+        card.addSubview(dayLabel)
+        card.addSubview(dateLabel)
+        card.addSubview(monthLabel)
+
+        NSLayoutConstraint.activate([
+            card.widthAnchor.constraint(equalToConstant: 73),
+            card.heightAnchor.constraint(equalToConstant: 92),
+
+            dateLabel.centerYAnchor.constraint(equalTo: card.centerYAnchor),
+            dateLabel.centerXAnchor.constraint(equalTo: card.centerXAnchor),
+
+            dayLabel.bottomAnchor.constraint(equalTo: dateLabel.topAnchor, constant: -6),
+            dayLabel.centerXAnchor.constraint(equalTo: card.centerXAnchor),
+
+            monthLabel.topAnchor.constraint(equalTo: dateLabel.bottomAnchor, constant: 6),
+            monthLabel.centerXAnchor.constraint(equalTo: card.centerXAnchor)
+        ])
+
+        return card
+    }
+
+
     
     private func createNextVisitHeader() -> UIStackView {
         let label = UILabel()
