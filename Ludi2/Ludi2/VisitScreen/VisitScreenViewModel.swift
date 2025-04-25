@@ -8,20 +8,22 @@
 import UIKit
 
 class VisitScreenViewModel{
- 
+    
     let coreDataManager = CoreDataManager.shared
     
     public var checklist: [ChecklistItem] = []
     
     public var notification: String = ""
     
+    public var visits: [Visit] = []
     
     func createVisit(date: Date){
         coreDataManager.createVisit(date: date, notification: notification, checklist: checklist)
+        getVisits()
     }
     
     func getVisits(){
-       
+        self.visits = coreDataManager.fetchVisit()
     }
     
 }

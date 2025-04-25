@@ -46,7 +46,7 @@ class VisitViewModel {
     }
 
     /// Formata uma data para (Dia da semana, Dia, Mês)
-    private static func formatDateComponents(from date: Date) -> (String, String, String) {
+     static func formatDateComponents(from date: Date) -> (String, String, String) {
         let formatter = DateFormatter()
         
         formatter.dateFormat = "EEE"
