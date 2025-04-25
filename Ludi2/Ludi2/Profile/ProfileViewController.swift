@@ -421,21 +421,50 @@ class ProfileViewController: UIViewController {
         container.translatesAutoresizingMaskIntoConstraints = false
         container.heightAnchor.constraint(equalToConstant: 110).isActive = true
 
+        // Scroll View
+        let scrollView = UIScrollView()
+        scrollView.translatesAutoresizingMaskIntoConstraints = false
+        scrollView.showsHorizontalScrollIndicator = false
+        scrollView.showsVerticalScrollIndicator = false
+        scrollView.alwaysBounceHorizontal = true
+        scrollView.alwaysBounceVertical = false
+        scrollView.isScrollEnabled = true
+        scrollView.isDirectionalLockEnabled = true
+
+        container.addSubview(scrollView)
+
+        NSLayoutConstraint.activate([
+            scrollView.topAnchor.constraint(equalTo: container.topAnchor),
+            scrollView.leadingAnchor.constraint(equalTo: container.leadingAnchor),
+            scrollView.trailingAnchor.constraint(equalTo: container.trailingAnchor),
+            scrollView.bottomAnchor.constraint(equalTo: container.bottomAnchor)
+        ])
+
+        // Stack View dentro do ScrollView
         let cardsStack = UIStackView()
         cardsStack.axis = .horizontal
         cardsStack.alignment = .center
         cardsStack.distribution = .equalSpacing
-        cardsStack.spacing = 12 //Even distance between cards
+        cardsStack.spacing = 12
         cardsStack.translatesAutoresizingMaskIntoConstraints = false
 
-        let visitCount = min(4, visitViewModel.numberOfVisits())
+        scrollView.addSubview(cardsStack)
+
+        NSLayoutConstraint.activate([
+            cardsStack.centerYAnchor.constraint(equalTo: scrollView.centerYAnchor),
+            cardsStack.leadingAnchor.constraint(equalTo: scrollView.leadingAnchor, constant: 12),
+            cardsStack.trailingAnchor.constraint(equalTo: scrollView.trailingAnchor, constant: -12),
+            cardsStack.heightAnchor.constraint(equalTo: scrollView.heightAnchor)
+        ])
+
+        let visitCount = visitViewModel.numberOfVisits()
         let now = Date()
 
         for index in 0..<visitCount {
             if let (day, date, month) = visitViewModel.formattedVisitAbbreviated(at: index),
                let visit = visitViewModel.visit(at: index),
                let visitDate = visit.date {
-                
+
                 let isPast = visitDate < Calendar.current.startOfDay(for: now)
                 let color: UIColor = isPast ? .systemGray : cardColors[index % cardColors.count]
 
@@ -444,17 +473,10 @@ class ProfileViewController: UIViewController {
             }
         }
 
-        container.addSubview(cardsStack)
-
-        NSLayoutConstraint.activate([
-            cardsStack.topAnchor.constraint(equalTo: container.topAnchor, constant: 8),
-            cardsStack.leadingAnchor.constraint(equalTo: container.leadingAnchor, constant: 12), // Fixed space on the lft
-            cardsStack.trailingAnchor.constraint(lessThanOrEqualTo: container.trailingAnchor, constant: -12), // Cards stay the same size
-            cardsStack.bottomAnchor.constraint(equalTo: container.bottomAnchor, constant: -8)
-        ])
-
         return container
     }
+
+
 
 
 
@@ -519,7 +541,9 @@ class ProfileViewController: UIViewController {
         guard let visit = visitViewModel.visit(at: index) else { return }
 
         let editVC = EditVisitViewController()
-        editVC.visit = visit // ✅ Passe a visita para a próxima tela
+        editVC.visit = visit
+        
+        navigationItem.backButtonDisplayMode = .minimal
         navigationController?.pushViewController(editVC, animated: true)
     }
 

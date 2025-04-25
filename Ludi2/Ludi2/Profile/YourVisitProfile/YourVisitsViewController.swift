@@ -98,6 +98,20 @@ class YourVisitsViewController: UIViewController, UITableViewDataSource, UITable
             return 60
         }
     }
+    
+    func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        tableView.deselectRow(at: indexPath, animated: true)
+
+        guard let visit = viewModel.visit(at: indexPath.row) else { return }
+
+        let editVC = EditVisitViewController()
+        editVC.visit = visit
+        
+        navigationItem.backButtonDisplayMode = .minimal
+        
+        navigationController?.pushViewController(editVC, animated: true)
+    }
+
 
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         guard let cell = tableView.dequeueReusableCell(withIdentifier: "VisitCell", for: indexPath) as? VisitCell,
