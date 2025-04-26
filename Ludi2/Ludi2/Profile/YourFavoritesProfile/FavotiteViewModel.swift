@@ -9,7 +9,9 @@ import Foundation
 
 class FavoriteViewModel {
     
-    private var favorites: [FavoriteActivity] = []
+    private(set) var favorites: [FavoriteActivity] = []
+    private(set) var selectedFavorites: Set<FavoriteActivity> = []
+    var isEditingMode: Bool = false
     
     init() {
         fetchFavorites()
@@ -34,12 +36,36 @@ class FavoriteViewModel {
         let favorite = favorites[index]
         return (favorite.placeName ?? "Local desconhecido", favorite.name ?? "Atividade desconhecida")
     }
-
-
     
-    // Retorna uma atividade favorita bruta (caso queira usar diretamente)
+    // Retorna uma atividade favorita bruta
     func favorite(at index: Int) -> FavoriteActivity? {
         guard index < favorites.count else { return nil }
         return favorites[index]
+    }
+    
+    // Marca/desmarca atividade selecionada
+    func toggleSelection(at index: Int) {
+        guard index < favorites.count else { return }
+        let favorite = favorites[index]
+        
+        if selectedFavorites.contains(favorite) {
+            selectedFavorites.remove(favorite)
+        } else {
+            selectedFavorites.insert(favorite)
+        }
+    }
+    
+    // Deleta atividades selecionadas
+    func deleteSelectedFavorites() {
+        for favorite in selectedFavorites {
+            CoreDataManager.shared.deleteFavoriteActivity(activity: favorite)
+        }
+        selectedFavorites.removeAll()
+        fetchFavorites()
+    }
+    
+    // Limpa seleção
+    func clearSelection() {
+        selectedFavorites.removeAll()
     }
 }

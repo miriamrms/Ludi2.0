@@ -5,6 +5,8 @@
 //  Created by Raquel Ribeiro Hatem de Farias on 25/04/25.
 //
 
+// Tela que cria a lista com as atividades favoritas
+
 import UIKit
 
 class YourFavoritesViewController: UIViewController, UITableViewDataSource, UITableViewDelegate {
@@ -25,13 +27,21 @@ class YourFavoritesViewController: UIViewController, UITableViewDataSource, UITa
             action: #selector(backToProfile)
         )
         
+        navigationItem.rightBarButtonItem = UIBarButtonItem(
+            title: "Editar",
+            style: .plain,
+            target: self,
+            action: #selector(editButtonTapped)
+        )
+
+        
         setupTableView()
     }
     
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         setupNavigationBarAppearance()
-        viewModel.fetchFavorites() // Atualiza a lista sempre que a tela aparece
+        viewModel.fetchFavorites()
         tableView.reloadData()
     }
     
@@ -55,6 +65,7 @@ class YourFavoritesViewController: UIViewController, UITableViewDataSource, UITa
     private func setupTableView() {
         view.addSubview(tableView)
         tableView.translatesAutoresizingMaskIntoConstraints = false
+        tableView.allowsMultipleSelectionDuringEditing = true
         
         let screenHeight = UIScreen.main.bounds.height
         let height: CGFloat = {
@@ -76,7 +87,35 @@ class YourFavoritesViewController: UIViewController, UITableViewDataSource, UITa
         tableView.separatorStyle = .singleLine
         tableView.backgroundColor = .clear
     }
-
+    
+    @objc private func editButtonTapped() {
+        let isEditing = tableView.isEditing
+        tableView.setEditing(!isEditing, animated: true)
+        navigationItem.rightBarButtonItem?.title = isEditing ? "Editar" : "Excluir"
+        
+        // Se o usuário clicar em "Excluir" (terminar edição), processar a exclusão
+        if isEditing {
+            if !viewModel.selectedFavorites.isEmpty {
+                let alert = UIAlertController(
+                    title: "Excluir Favoritos",
+                    message: "Deseja excluir as atividades selecionadas?",
+                    preferredStyle: .alert
+                )
+                alert.addAction(UIAlertAction(title: "Cancelar", style: .cancel, handler: { _ in
+                    self.viewModel.clearSelection()
+                    self.tableView.reloadData()
+                }))
+                alert.addAction(UIAlertAction(title: "Excluir", style: .destructive, handler: { _ in
+                    self.viewModel.deleteSelectedFavorites()
+                    self.tableView.reloadData()
+                }))
+                present(alert, animated: true)
+            } else {
+                viewModel.clearSelection()
+                tableView.reloadData()
+            }
+        }
+    }
     
     // MARK: - TableView DataSource
     
@@ -106,23 +145,32 @@ class YourFavoritesViewController: UIViewController, UITableViewDataSource, UITa
             isFirst: isFirst,
             isLast: isLast
         )
+        
+        cell.selectionStyle = .default
 
         return cell
     }
-    
+
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
-        tableView.deselectRow(at: indexPath, animated: true)
+        if tableView.isEditing {
+            viewModel.toggleSelection(at: indexPath.row)
+        } else {
+            tableView.deselectRow(at: indexPath, animated: true)
+            guard let favorite = viewModel.favorite(at: indexPath.row) else { return }
+            navigationItem.backButtonDisplayMode = .minimal
 
-        guard let favorite = viewModel.favorite(at: indexPath.row) else { return }
-        navigationItem.backButtonDisplayMode = .minimal
-
-        let detailVC = FavoriteActivityViewController()
-        detailVC.activityName = favorite.name ?? "Atividade"
-        detailVC.outline = favorite.outline ?? "Sem descrição disponível."
-        detailVC.imageName = favorite.image ?? ""
-
-        navigationController?.pushViewController(detailVC, animated: true)
+            let detailVC = FavoriteActivityViewController()
+            detailVC.activityName = favorite.name ?? "Atividade"
+            detailVC.outline = favorite.outline ?? "Sem descrição disponível."
+            detailVC.imageName = favorite.image ?? ""
+            detailVC.placeName = favorite.placeName ?? ""
+            navigationController?.pushViewController(detailVC, animated: true)
+        }
     }
 
-
+    func tableView(_ tableView: UITableView, didDeselectRowAt indexPath: IndexPath) {
+        if tableView.isEditing {
+            viewModel.toggleSelection(at: indexPath.row)
+        }
+    }
 }
