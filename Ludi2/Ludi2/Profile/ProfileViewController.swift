@@ -18,6 +18,7 @@ class ProfileViewController: UIViewController {
     
     let profileViewModel = ProfileViewModel()
     private let visitViewModel = VisitViewModel()
+    let favoriteViewModel = FavoriteViewModel()
     
     private let greenSquareView = RoundedGreenSquareView()
     private let profileImageView = UIImageView()
@@ -358,7 +359,7 @@ class ProfileViewController: UIViewController {
     
     // navigate to the favorite view
     @objc private func openFavorites() {
-        let vc = YourPreferencesViewController()
+        let vc = YourFavoritesViewController()
         navigationController?.pushViewController(vc, animated: true)
     }
 
@@ -369,6 +370,9 @@ class ProfileViewController: UIViewController {
 
         // VISITS USING VIEWMODEL
         visitsStack.arrangedSubviews.forEach { $0.removeFromSuperview() }
+        
+        favoriteViewModel.fetchFavorites()
+
 
         if visitViewModel.numberOfVisits() == 0 {
             visitsStack.addArrangedSubview(makeEmptyLabel(text: "Você ainda não tem visitas agendadas"))
@@ -394,9 +398,7 @@ class ProfileViewController: UIViewController {
             if favoritesFromCoreData.isEmpty {
                 favoritesStack.addArrangedSubview(makeEmptyLabel(text: "Você ainda não tem atividades favoritadas"))
             } else {
-                for (title, subtitle) in favoritesFromCoreData {
-                    favoritesStack.addArrangedSubview(makeFavoriteCard(title: title, subtitle: subtitle))
-                }
+                favoritesStack.addArrangedSubview(makeFavoritesSection())
             }
         } catch {
             print("Erro ao buscar favoritos: \(error.localizedDescription)")
@@ -477,7 +479,54 @@ class ProfileViewController: UIViewController {
     }
 
 
+    private func makeFavoritesSection() -> UIView {
+        let container = RoundedGreenSquareView()
+        container.translatesAutoresizingMaskIntoConstraints = false
+        container.heightAnchor.constraint(equalToConstant: 130).isActive = true
 
+        let scrollView = UIScrollView()
+        scrollView.translatesAutoresizingMaskIntoConstraints = false
+        scrollView.showsHorizontalScrollIndicator = false
+        scrollView.alwaysBounceHorizontal = true
+        scrollView.alwaysBounceVertical = false
+        scrollView.isDirectionalLockEnabled = true
+
+        container.addSubview(scrollView)
+
+        NSLayoutConstraint.activate([
+            scrollView.topAnchor.constraint(equalTo: container.topAnchor),
+            scrollView.leadingAnchor.constraint(equalTo: container.leadingAnchor),
+            scrollView.trailingAnchor.constraint(equalTo: container.trailingAnchor),
+            scrollView.bottomAnchor.constraint(equalTo: container.bottomAnchor)
+        ])
+
+        let cardsStack = UIStackView()
+        cardsStack.axis = .horizontal
+        cardsStack.alignment = .center
+        cardsStack.distribution = .equalSpacing
+        cardsStack.spacing = 12
+        cardsStack.translatesAutoresizingMaskIntoConstraints = false
+
+        scrollView.addSubview(cardsStack)
+
+        NSLayoutConstraint.activate([
+            cardsStack.centerYAnchor.constraint(equalTo: scrollView.centerYAnchor),
+            cardsStack.leadingAnchor.constraint(equalTo: scrollView.leadingAnchor, constant: 12),
+            cardsStack.trailingAnchor.constraint(equalTo: scrollView.trailingAnchor, constant: -12),
+            cardsStack.heightAnchor.constraint(equalTo: scrollView.heightAnchor)
+        ])
+
+        let favoriteCount = favoriteViewModel.numberOfFavorites()
+        for index in 0..<favoriteCount {
+            if let formatted = favoriteViewModel.formattedFavorite(at: index) {
+                let card = makeFavoriteCard(title: formatted.placeName, subtitle: formatted.activityName)
+                cardsStack.addArrangedSubview(card)
+            }
+        }
+
+
+        return container
+    }
 
 
 
@@ -550,51 +599,143 @@ class ProfileViewController: UIViewController {
 
     
     // Creating the set up of the favorite card
+//    private func makeFavoriteCard(title: String, subtitle: String) -> UIView {
+//        let titleLabel = UILabel()
+//        titleLabel.text = title
+//        titleLabel.font = FontHelper.roundedFont(weight: .bold, size: 14)
+//        titleLabel.textColor = .black
+//        titleLabel.textAlignment = .center
+//        titleLabel.numberOfLines = 2
+//        titleLabel.lineBreakMode = .byWordWrapping
+//
+//        let subtitleLabel = UILabel()
+//        subtitleLabel.text = subtitle
+//        subtitleLabel.font = FontHelper.roundedFont(size: 13)
+//        subtitleLabel.textColor = .black
+//        subtitleLabel.textAlignment = .center
+//        subtitleLabel.numberOfLines = 2
+//        subtitleLabel.lineBreakMode = .byWordWrapping
+//
+//        let stack = UIStackView(arrangedSubviews: [titleLabel, subtitleLabel])
+//        stack.axis = .vertical
+//        stack.spacing = 4
+//        stack.alignment = .center
+//        stack.translatesAutoresizingMaskIntoConstraints = false
+//
+//        let card = UIView()
+//        card.backgroundColor = UIColor.systemRed.withAlphaComponent(0.5)
+//        card.layer.cornerRadius = 12
+//        card.translatesAutoresizingMaskIntoConstraints = false
+//
+//        card.addSubview(stack)
+//
+//        NSLayoutConstraint.activate([
+//            stack.topAnchor.constraint(equalTo: card.topAnchor, constant: 8),
+//            stack.leadingAnchor.constraint(equalTo: card.leadingAnchor, constant: 8),
+//            stack.trailingAnchor.constraint(equalTo: card.trailingAnchor, constant: -8),
+//            stack.bottomAnchor.constraint(equalTo: card.bottomAnchor, constant: -8)
+//        ])
+//
+//        let screenWidth = UIScreen.main.bounds.width
+//        let sideMargins: CGFloat = 70
+//        let spacingBetweenCards: CGFloat = 12 
+//        let numberOfCardsPerRow: CGFloat = 2
+//
+//        let availableWidth = screenWidth - sideMargins - (spacingBetweenCards * (numberOfCardsPerRow - 1))
+//        let cardWidth = availableWidth / numberOfCardsPerRow
+//
+//        NSLayoutConstraint.activate([
+//            card.widthAnchor.constraint(equalToConstant: cardWidth),
+//            card.heightAnchor.constraint(equalToConstant: 90)
+//        ])
+//
+//        return card
+//    }
+
     private func makeFavoriteCard(title: String, subtitle: String) -> UIView {
         let titleLabel = UILabel()
         titleLabel.text = title
         titleLabel.font = FontHelper.roundedFont(weight: .bold, size: 14)
-        
+        titleLabel.textColor = .black
+        titleLabel.textAlignment = .center
+        titleLabel.numberOfLines = 2
+        titleLabel.lineBreakMode = .byWordWrapping
+
         let subtitleLabel = UILabel()
         subtitleLabel.text = subtitle
         subtitleLabel.font = FontHelper.roundedFont(size: 13)
-        
+        subtitleLabel.textColor = .black
+        subtitleLabel.textAlignment = .center
+        subtitleLabel.numberOfLines = 2
+        subtitleLabel.lineBreakMode = .byWordWrapping
+
         let stack = UIStackView(arrangedSubviews: [titleLabel, subtitleLabel])
         stack.axis = .vertical
         stack.spacing = 4
-        
-        let card = UIView()
-        card.backgroundColor = .systemRed.withAlphaComponent(0.5)
-        card.layer.cornerRadius = 10
-        card.translatesAutoresizingMaskIntoConstraints = false
-        card.heightAnchor.constraint(equalToConstant: 60).isActive = true
-        
-        card.addSubview(stack)
+        stack.alignment = .center
         stack.translatesAutoresizingMaskIntoConstraints = false
+
+        let card = UIView()
+        card.backgroundColor = UIColor.systemRed.withAlphaComponent(0.5)
+        card.layer.cornerRadius = 12
+        card.translatesAutoresizingMaskIntoConstraints = false
+
+        card.addSubview(stack)
+
         NSLayoutConstraint.activate([
-            stack.leadingAnchor.constraint(equalTo: card.leadingAnchor, constant: 10),
-            stack.trailingAnchor.constraint(equalTo: card.trailingAnchor, constant: -10),
-            stack.centerYAnchor.constraint(equalTo: card.centerYAnchor)
+            stack.topAnchor.constraint(equalTo: card.topAnchor, constant: 8),
+            stack.leadingAnchor.constraint(equalTo: card.leadingAnchor, constant: 8),
+            stack.trailingAnchor.constraint(equalTo: card.trailingAnchor, constant: -8),
+            stack.bottomAnchor.constraint(equalTo: card.bottomAnchor, constant: -8)
         ])
-        
-        let tap = UITapGestureRecognizer(target: self, action: #selector(favoriteTapped(_:)))
+
+        let screenWidth = UIScreen.main.bounds.width
+        let sideMargins: CGFloat = 70
+        let spacingBetweenCards: CGFloat = 12
+        let numberOfCardsPerRow: CGFloat = 2
+
+        let availableWidth = screenWidth - sideMargins - (spacingBetweenCards * (numberOfCardsPerRow - 1))
+        let cardWidth = availableWidth / numberOfCardsPerRow
+
+        NSLayoutConstraint.activate([
+            card.widthAnchor.constraint(equalToConstant: cardWidth),
+            card.heightAnchor.constraint(equalToConstant: 90)
+        ])
+
+        // ⬇️ Aqui adicionamos o gesto
+        let tap = UITapGestureRecognizer(target: self, action: #selector(favoriteCardTapped(_:)))
         card.addGestureRecognizer(tap)
         card.isUserInteractionEnabled = true
         card.accessibilityLabel = title
-        
+
         return card
     }
+
+
     
-    @objc private func favoriteTapped(_ gesture: UITapGestureRecognizer) {
-        guard let view = gesture.view, let title = view.accessibilityLabel else { return }
+    @objc private func favoriteCardTapped(_ gesture: UITapGestureRecognizer) {
+        guard let cardView = gesture.view,
+              let title = cardView.accessibilityLabel else { return }
         
-        let alert = UIAlertController(title: "Deseja remover esta atividade?", message: title, preferredStyle: .alert)
-        alert.addAction(UIAlertAction(title: "Sim", style: .destructive, handler: { _ in
-            self.favorites.removeAll { $0.0 == title }
-            self.renderCards()
-        }))
-        alert.addAction(UIAlertAction(title: "Cancelar", style: .cancel))
-        present(alert, animated: true)
+        navigationItem.backButtonDisplayMode = .minimal
+
+
+        let context = CoreDataManager.shared.context
+        let request: NSFetchRequest<FavoriteActivity> = FavoriteActivity.fetchRequest()
+        request.predicate = NSPredicate(format: "placeName == %@", title)
+
+        do {
+            if let activity = try context.fetch(request).first {
+                let detailVC = FavoriteActivityViewController()
+                detailVC.activityName = activity.name ?? "Atividade"
+                detailVC.outline = activity.outline ?? "Sem descrição disponível."
+                detailVC.imageName = activity.image ?? ""
+
+                navigationController?.pushViewController(detailVC, animated: true)
+            }
+        } catch {
+            print("Erro ao buscar atividade favorita: \(error.localizedDescription)")
+        }
     }
 }
 
