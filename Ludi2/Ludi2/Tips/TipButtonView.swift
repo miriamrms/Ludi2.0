@@ -8,12 +8,15 @@
 import Foundation
 import UIKit
 
-public class TipButtonView: UIView{
+public class TipButtonView: UIView {
     
     private var button: UIButton = {
         let variable = UIButton()
-        variable.heightAnchor.constraint(equalToConstant: 93.0).isActive = true
         variable.translatesAutoresizingMaskIntoConstraints = false
+        variable.layer.cornerRadius = 8
+        variable.layer.masksToBounds = true
+        variable.backgroundColor = UIColor.white // Fundo branco
+        variable.heightAnchor.constraint(equalToConstant: 60).isActive = true
         return variable
     }()
     
@@ -31,8 +34,8 @@ public class TipButtonView: UIView{
         let variable = UIImageView()
         variable.translatesAutoresizingMaskIntoConstraints = false
         variable.contentMode = .scaleAspectFit
-        variable.widthAnchor.constraint(equalToConstant: 20).isActive = true
-        variable.heightAnchor.constraint(equalToConstant: 20).isActive = true
+        variable.widthAnchor.constraint(equalToConstant: 40).isActive = true
+        variable.heightAnchor.constraint(equalToConstant: 40).isActive = true
         return variable
     }()
     
@@ -46,13 +49,15 @@ public class TipButtonView: UIView{
     
     init(tip: Tip) {
         super.init(frame: .zero)
-        button.addTarget(self, action: #selector(actionButton), for: .touchUpInside)
-        
         setupView()
         setConstraints()
+        
+        // Configurando a imagem e o texto do botão
         image.image = UIImage(named: tip.image)
         text.text = tip.name
-
+        
+        // Configurando a ação do botão com base no item de cada botão
+        button.addTarget(self, action: #selector(actionButton), for: .touchUpInside)
     }
     
     required init?(coder: NSCoder) {
@@ -60,7 +65,6 @@ public class TipButtonView: UIView{
     }
     
     private func setupView(){
-        backgroundColor = .white
         addComponents()
     }
     
@@ -72,22 +76,21 @@ public class TipButtonView: UIView{
     }
     
     private func setConstraints(){
-        button.topAnchor.constraint(equalTo: self.topAnchor, constant: 24).isActive = true
-        button.leadingAnchor.constraint(equalTo: self.leadingAnchor, constant: 36).isActive = true
-        button.trailingAnchor.constraint(equalTo: self.trailingAnchor, constant: -36).isActive = true
-        button.bottomAnchor.constraint(equalTo: self.bottomAnchor, constant: -24).isActive = true
+        button.topAnchor.constraint(equalTo: self.topAnchor, constant: 80).isActive = true
+        button.leadingAnchor.constraint(equalTo: self.leadingAnchor, constant: 0).isActive = true
+        button.trailingAnchor.constraint(equalTo: self.trailingAnchor, constant: 0).isActive = true
+        button.bottomAnchor.constraint(equalTo: self.bottomAnchor, constant: 50).isActive = true
         
         hStack.leadingAnchor.constraint(equalTo: button.leadingAnchor, constant: 12).isActive = true
-        hStack.trailingAnchor.constraint(equalTo: button.trailingAnchor, constant: -12).isActive = true
+        hStack.trailingAnchor.constraint(equalTo: button.trailingAnchor, constant: 12).isActive = true
         hStack.topAnchor.constraint(equalTo: button.topAnchor, constant: 8).isActive = true
         hStack.bottomAnchor.constraint(equalTo: button.bottomAnchor, constant: -8).isActive = true
-        
     }
     
-    @objc
-    private func actionButton(){
-        print("oi oio ioio")
+    @objc private func actionButton() {
+        // Aqui o código vai imprimir "oi tio ioio" ao clicar no botão
+        print("oi tio ioio")
     }
-    
-    
 }
+
+

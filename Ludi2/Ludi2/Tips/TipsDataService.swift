@@ -32,7 +32,7 @@ Use uma escova de dente portátil e pasta de dente para escovar os dentes.  Se p
 
 Use lenços de papel ou uma toalha pequena para limpar o rosto e a boca após escovar os dentes. 
 """),
-        Tip(name: "Após Ecercícios", image: "towel", needs: ["Toalha Pequena", "Roupas e meias limpas", "Pente ou escova de cabelo"], description: """
+        Tip(name: "Após Exercícios", image: "towel", needs: ["Toalha Pequena", "Roupas e meias limpas", "Pente ou escova de cabelo"], description: """
 Após atividades físicas intensas, como correr ou brincar no playground, a criança pode precisar de uma pausa para se refrescar. 
 
 Use uma toalha pequena para secar o suor e ofereça uma troca de roupas limpas, incluindo meias, para maior conforto. 

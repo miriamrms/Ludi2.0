@@ -59,12 +59,12 @@ class VisitScreenViewController: UIViewController {
     }
     
     @objc private func openFood() {
-        let vc = FoodViewController()
+        let vc = TipsViewController(type: .food)
         navigationController?.pushViewController(vc, animated: true)
     }
 
     @objc private func openHygiene() {
-        let vc = HygieneViewController()
+        let vc = TipsViewController(type: .hygiene)
         navigationController?.pushViewController(vc, animated: true)
     }
     
@@ -237,20 +237,21 @@ class VisitScreenViewController: UIViewController {
         return container
     }()
     
-    private func createTipButton(title: String, imageName: String, action: Selector) -> UIButton {
+    private func createTipButton(title: String, imageName: String, isSystemImage: Bool = true, action: Selector) -> UIButton {
         let button = UIButton(type: .system)
         button.backgroundColor = UIColor(named: "GreenLight1")
         button.layer.cornerRadius = 16
         button.translatesAutoresizingMaskIntoConstraints = false
         button.widthAnchor.constraint(equalToConstant: 150).isActive = true
         button.heightAnchor.constraint(equalToConstant: 131).isActive = true
-        
-        let imageView = UIImageView(image: UIImage(systemName: imageName))
+
+        let image = isSystemImage ? UIImage(systemName: imageName) : UIImage(named: imageName)
+        let imageView = UIImageView(image: image)
         imageView.tintColor = UIColor(named: "GreenDark2")
         imageView.contentMode = .scaleAspectFit
         imageView.translatesAutoresizingMaskIntoConstraints = false
-        imageView.heightAnchor.constraint(equalToConstant: 40).isActive = true
-        
+        imageView.heightAnchor.constraint(equalToConstant: 70).isActive = true
+
         let titleLabel = UILabel()
         titleLabel.text = title
         titleLabel.font = UIFont.systemFont(ofSize: 14, weight: .semibold)
@@ -271,7 +272,7 @@ class VisitScreenViewController: UIViewController {
         ])
 
         button.addTarget(self, action: action, for: .touchUpInside)
-        
+
         return button
     }
     
@@ -286,13 +287,17 @@ class VisitScreenViewController: UIViewController {
     private lazy var tipsStack: UIView = {
         let container = UIView()
         container.backgroundColor = UIColor(named: "White")
-        container.layer.cornerRadius = 20
-        container.layer.masksToBounds = true
+           container.layer.cornerRadius = 20
+           container.layer.masksToBounds = true
+           container.layer.shadowColor = UIColor.black.cgColor
+           container.layer.shadowOffset = CGSize(width: 0, height: 4)
+           container.layer.shadowOpacity = 0.1
+           container.layer.shadowRadius = 6
 
-        let foodButton = createTipButton(title: "Alimentação", imageName: "doc.text", action: #selector(openFood))
+        let foodButton = createTipButton(title: "Alimentação", imageName: "Fruits", isSystemImage: false, action: #selector(openFood))
         foodButton.backgroundColor = UIColor(named: "YellowLight2")
-        let hygieneButton = createTipButton(title: "Higiene", imageName: "checkmark.shield", action: #selector(openHygiene))
-        hygieneButton.backgroundColor = UIColor(named: "BlueDark1")
+        let hygieneButton = createTipButton(title: "Higiene", imageName: "Higiene", isSystemImage: false, action: #selector(openHygiene))
+        hygieneButton.backgroundColor = UIColor(named: "BlueMid")
 
         let buttonStack = UIStackView(arrangedSubviews: [foodButton, hygieneButton])
         buttonStack.axis = .horizontal
@@ -326,8 +331,7 @@ class VisitScreenViewController: UIViewController {
         locationManager.requestLocation()
         
         dateText = getFormattedShortDate()
-        
-        
+
     }
     
     private func setupUI() {
@@ -348,7 +352,7 @@ class VisitScreenViewController: UIViewController {
         tipsStack.translatesAutoresizingMaskIntoConstraints = false
         
         NSLayoutConstraint.activate([
-            greetingLabel.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 0),
+            greetingLabel.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 20),
             greetingLabel.centerXAnchor.constraint(equalTo: view.centerXAnchor),
             
             textLabel.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant:75),
@@ -378,6 +382,7 @@ class VisitScreenViewController: UIViewController {
             
         ])
     }
+    
     
     @objc func openAddVisit() {
         let addVC = AddVisitViewController()
