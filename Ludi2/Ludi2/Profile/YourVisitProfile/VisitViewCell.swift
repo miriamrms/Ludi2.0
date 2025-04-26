@@ -85,6 +85,33 @@ class VisitCell: UITableViewCell {
         dottedLine.path = path.cgPath
         dottedLine.frame = cardView.bounds
     }
+    
+    func configureFavorite(placeName: String, activityName: String, color: UIColor, isFirst: Bool, isLast: Bool) {
+        titleLabel.text = placeName
+        subtitleLabel.text = activityName
+        iconView.backgroundColor = color
+        titleLabel.textColor = .black
+        subtitleLabel.textColor = .lightGray
+
+        // Corner radius logic
+        if isFirst && isLast {
+            cardView.layer.cornerRadius = 12
+            cardView.layer.maskedCorners = [.layerMinXMinYCorner, .layerMaxXMinYCorner,
+                                            .layerMinXMaxYCorner, .layerMaxXMaxYCorner]
+        } else if isFirst {
+            cardView.layer.cornerRadius = 12
+            cardView.layer.maskedCorners = [.layerMinXMinYCorner, .layerMaxXMinYCorner]
+        } else if isLast {
+            cardView.layer.cornerRadius = 12
+            cardView.layer.maskedCorners = [.layerMinXMaxYCorner, .layerMaxXMaxYCorner]
+        } else {
+            cardView.layer.cornerRadius = 0
+        }
+
+        // Hide dotted line if it's the last cell
+        dottedLine.isHidden = isLast
+    }
+
 
     func configure(day: String, date: String, month: String, color: UIColor, isPast: Bool, isFirst: Bool, isLast: Bool) {
         titleLabel.text = "\(day), \(date) de \(month.lowercased())"

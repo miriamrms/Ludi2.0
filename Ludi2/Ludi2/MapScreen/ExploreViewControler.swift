@@ -11,6 +11,8 @@ import MapKit
 class ExploreViewController: UIViewController {
     
     var locationManager: CLLocationManager = CLLocationManager()
+    var focusedActivityName: String? // <-- Aqui definimos corretamente!
+
     
     lazy var mapView: MKMapView = {
         let map = MKMapView()
@@ -52,7 +54,25 @@ class ExploreViewController: UIViewController {
             let pin = MapPin(place: place)
             mapView.addAnnotation(pin)
         }
+        
+        if let name = focusedActivityName {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
+                    self.focusOnPin(named: name)
+                }
+            }
     }
+    
+    private func focusOnPin(named name: String) {
+            for annotation in mapView.annotations {
+                if annotation.title == name {
+                    mapView.selectAnnotation(annotation, animated: true)
+                    let region = MKCoordinateRegion(center: annotation.coordinate, latitudinalMeters: 500, longitudinalMeters: 500)
+                    mapView.setRegion(region, animated: true)
+                    break
+                }
+            }
+        }
+
     
     private func checkLocationAuthorization() {
         guard let location = locationManager.location else { return }
