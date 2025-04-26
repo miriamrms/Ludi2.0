@@ -8,21 +8,11 @@
 import Foundation
 import UIKit
 
-class TipsView: UIView{
-    
-    let tipsViewModel = TipsViewModel()
-//    
-//    var tipTag: String = "Alimentação"
-    
+class TipsView: UIView {
+
+    let tipsViewModel: TipsViewModel
     lazy var arr: [Tip] = tipsViewModel.tips
-    
-    
-    private lazy var tipButton: TipButtonView = {
-        let variable = TipButtonView(tip: arr[0])
-        variable.translatesAutoresizingMaskIntoConstraints = false
-        return variable
-    }()
-    
+
     private var vStack: UIStackView = {
         let variable = UIStackView()
         variable.axis = .vertical
@@ -31,31 +21,30 @@ class TipsView: UIView{
         variable.translatesAutoresizingMaskIntoConstraints = false
         return variable
     }()
-    
-    init() {
+
+    init(type: TipType) {
+        self.tipsViewModel = TipsViewModel(type: type)
         super.init(frame: .zero)
         backgroundColor = UIColor(named: "GreenLight1")
         addSubview(vStack)
         setButtonsList()
         setConstrains()
     }
-    
+
     required init?(coder: NSCoder) {
         fatalError("init(coder:) has not been implemented")
     }
-    
-    private func setConstrains(){
-        
+
+    private func setConstrains() {
         vStack.topAnchor.constraint(equalTo: self.topAnchor, constant: 24).isActive = true
         vStack.leadingAnchor.constraint(equalTo: self.leadingAnchor, constant: 36).isActive = true
         vStack.trailingAnchor.constraint(equalTo: self.trailingAnchor, constant: -36).isActive = true
         vStack.bottomAnchor.constraint(equalTo: self.bottomAnchor, constant: -24).isActive = true
-        
     }
-    
-    private func setButtonsList(){
-        for tip in arr{
-            tipButton = TipButtonView(tip: tip)
+
+    private func setButtonsList() {
+        for tip in arr {
+            let tipButton = TipButtonView(tip: tip)
             tipButton.translatesAutoresizingMaskIntoConstraints = false
             vStack.addArrangedSubview(tipButton)
         }

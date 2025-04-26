@@ -12,8 +12,12 @@ class TipsViewModel: ObservableObject{
     
     @Published var tips: [Tip]
     
-    init() {
-        let tips = TipsDataService.food
-        self.tips = tips
+    init(type: TipType) {
+           switch type {
+           case .food:
+               self.tips = TipsDataService.food
+           case .hygiene:
+               self.tips = TipsDataService.hygiene
+           }
     }
 }
