@@ -29,10 +29,10 @@ enum TipType: String{
     var bgColor: String{
         switch self{
         case .food:
-            return ""
+            return "YellowLight2"
             
         case .hygiene:
-            return ""
+            return "BlueLight2"
         }
     }
     

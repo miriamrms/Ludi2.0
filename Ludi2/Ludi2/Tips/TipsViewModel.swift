@@ -12,12 +12,23 @@ class TipsViewModel: ObservableObject{
     
     @Published var tips: [Tip]
     
+    @Published var bgColor: String
+    
+    var didTapTip: ((String) -> Void)?
+    
     init(type: TipType) {
-           switch type {
-           case .food:
-               self.tips = TipsDataService.food
-           case .hygiene:
-               self.tips = TipsDataService.hygiene
-           }
+        self.bgColor = type.bgColor
+        switch type {
+        case .food:
+            self.tips = TipsDataService.food
+            
+        case .hygiene:
+            self.tips = TipsDataService.hygiene
+            
+        }
+    }
+    
+    func tipButtonTapped(name: String) {
+        didTapTip?(name) // Notifica quem estiver observando
     }
 }
