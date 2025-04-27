@@ -23,15 +23,7 @@ class TipsView: UIView {
         variable.translatesAutoresizingMaskIntoConstraints = false
         return variable
     }()
-    
-    private var vStack: UIStackView = {
-        let variable = UIStackView()
-        variable.axis = .vertical
-        variable.spacing = 18
-        variable.distribution = .fillProportionally
-        variable.translatesAutoresizingMaskIntoConstraints = false
-        return variable
-    }()
+
     
     init(type: TipType) {
         self.tipsViewModel = TipsViewModel(type: type)
@@ -62,6 +54,57 @@ class TipsView: UIView {
         addSubview(tableView)
         
         setConstrains()
+    }
+}
+
+
+extension TipsView:  UITableViewDelegate, UITableViewDataSource{
+    
+    func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+        guard let cell = tableView.dequeueReusableCell(withIdentifier: TipButtonView.identifier , for: indexPath) as? TipButtonView  else{
+            fatalError("The table View could not dequeue a Custom CELL.")
+        }
+        
+        let imageName = self.arr[indexPath.section].image
+        let name = self.arr[indexPath.section].name
+        let bgColor = self.bgColor
+        cell.configure(with: imageName, and: name, and: bgColor)
+        cell.backgroundColor = .clear
+        cell.selectedBackgroundView = createSelectedBackgroundView()
+        
+        return cell
+    }
+    
+    func numberOfSections(in tableView: UITableView) -> Int {
+        return self.arr.count
+    }
+    
+    func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
+        return 1
+    }
+    
+    func tableView(_ tableView: UITableView, heightForFooterInSection section: Int) -> CGFloat {
+        // your spacing
+        return 18
+    }
+    
+    func tableView(_ tableView: UITableView, viewForFooterInSection section: Int) -> UIView? {
+        let footer = UIView()
+        footer.backgroundColor = .clear
+        footer.isOpaque = false
+        return footer
+    }
+    
+    func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        
+        // implementa aqui comportamento para seleção da linha
+        print(arr[indexPath.section].name)
+    }
+    
+    func createSelectedBackgroundView() -> UIView {
+        let selectedView = UIView()
+        selectedView.backgroundColor = UIColor.clear
+        return selectedView
     }
 }
 
