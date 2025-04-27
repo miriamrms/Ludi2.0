@@ -26,32 +26,51 @@ enum TipType: String{
     case food = "Food"
     case hygiene = "Higiene"
     
+    var tipViewBgColor: String{
+        switch self{
+        case .food:
+            return "Yellow1"
+            
+        case .hygiene:
+            return "Blue1"
+        }
+    }
+    
     var bgColor: String{
         switch self{
         case .food:
-            return "YellowLight2"
+            return "Yellow2"
             
         case .hygiene:
-            return "BlueLight2"
+            return "Blue2"
         }
     }
     
     var headerColor: String{
         switch self{
         case .food:
-            return ""
+            return "Yellow3"
             
         case .hygiene:
-            return ""
+            return "Blue3"
         }
     }
     
     var numberColor: String{
         switch self{
         case .food:
-            return ""
+            return "Yellow4"
         case .hygiene:
-            return ""
+            return "Blue4"
+        }
+    }
+    
+    var borderColor: String{
+        switch self{
+        case .food:
+            return "Yellow5"
+        case .hygiene:
+            return "Blue5"
         }
     }
 }
