@@ -64,9 +64,10 @@ class DetailedTipViewController: UIViewController {
     }
     
     private func setConstrains() {
-        
+        headerBg.translatesAutoresizingMaskIntoConstraints = false
+        view.keyboardLayoutGuide.usesBottomSafeArea = false
         NSLayoutConstraint.activate([
-            headerBg.topAnchor.constraint(equalTo: view.topAnchor),
+            headerBg.topAnchor.constraint(equalTo: view.topAnchor, constant: 0),
             headerBg.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor),
             headerBg.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor),
             headerBg.heightAnchor.constraint(equalToConstant: 187),

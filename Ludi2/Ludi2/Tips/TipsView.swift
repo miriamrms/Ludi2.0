@@ -23,10 +23,10 @@ class TipsView: UIView {
         variable.translatesAutoresizingMaskIntoConstraints = false
         return variable
     }()
-
     
-    init(type: TipType) {
-        self.tipsViewModel = TipsViewModel(type: type)
+    
+    init(type: TipType, tipsViewModel: TipsViewModel) {
+        self.tipsViewModel = tipsViewModel
         super.init(frame: .zero)
         backgroundColor = UIColor(named: "GreenLight1")
         setupTableView()
@@ -42,7 +42,6 @@ class TipsView: UIView {
     //MARK: Setup UI
     
     private func setConstrains() {
-        
         tableView.topAnchor.constraint(equalTo: self.topAnchor, constant: 24).isActive = true
         tableView.leadingAnchor.constraint(equalTo: self.leadingAnchor, constant: 20).isActive = true
         tableView.trailingAnchor.constraint(equalTo: self.trailingAnchor, constant: -20).isActive = true
@@ -99,6 +98,8 @@ extension TipsView:  UITableViewDelegate, UITableViewDataSource{
         
         // implementa aqui comportamento para seleção da linha
         print(arr[indexPath.section].name)
+        
+        tipsViewModel.selectTip(at: indexPath)
     }
     
     func createSelectedBackgroundView() -> UIView {

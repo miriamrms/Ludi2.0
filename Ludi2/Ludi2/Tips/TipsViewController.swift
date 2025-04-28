@@ -13,10 +13,11 @@ class TipsViewController: UIViewController {
     let tipsViewModel: TipsViewModel
     private var contentView: TipsView
     
+    lazy var type = tipsViewModel.type
     
     init(type: TipType) {
-        self.contentView = TipsView(type: type)
         self.tipsViewModel = TipsViewModel(type: type)
+        self.contentView = TipsView(type: type, tipsViewModel: tipsViewModel)
         super.init(nibName: nil, bundle: nil)
     }
     
@@ -29,6 +30,9 @@ class TipsViewController: UIViewController {
         view = contentView
         setConstrains()
         print("to abrindo")
+        tipsViewModel.didSelectTip = { [weak self] selectedTip in
+            self?.openDetailedTip(for: selectedTip, and: self?.type)
+        }
     }
     
     private func setConstrains() {
@@ -38,9 +42,11 @@ class TipsViewController: UIViewController {
         contentView.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor).isActive = true
     }
     
-    @objc private func openDetailedTip() {
-        //            let vc = DetailedTipViewController(type: type, tip: tip)
-        //            navigationController?.pushViewController(vc, animated: true)
+    private func openDetailedTip(for tip: Tip, and type: TipType?) {
+        if let tipType = type{
+            let vc = DetailedTipViewController(type: tipType, tip: tip)
+            navigationController?.pushViewController(vc, animated: true)
+        }
     }
 }
 
