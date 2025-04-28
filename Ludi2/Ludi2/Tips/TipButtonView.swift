@@ -20,11 +20,11 @@ public class TipButtonView: UITableViewCell  {
         variable.isUserInteractionEnabled = false
         variable.translatesAutoresizingMaskIntoConstraints = false
         
-        variable.backgroundColor = .white
+        variable.backgroundColor = UIColor(named: "Green1")
         
         //border
         variable.layer.borderWidth = 1
-        variable.layer.borderColor = UIColor.greenLight2.cgColor
+        variable.layer.borderColor = UIColor.green3.cgColor
         variable.layer.cornerRadius = 8
         
         return variable
