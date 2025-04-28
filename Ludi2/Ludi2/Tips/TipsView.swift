@@ -28,7 +28,6 @@ class TipsView: UIView {
     init(type: TipType, tipsViewModel: TipsViewModel) {
         self.tipsViewModel = tipsViewModel
         super.init(frame: .zero)
-        backgroundColor = UIColor(named: "GreenLight1")
         setupTableView()
         tableView.delegate = self
         tableView.dataSource = self
@@ -49,7 +48,7 @@ class TipsView: UIView {
     }
     
     private func setupTableView(){
-        backgroundColor = UIColor(named: "GreenLight1")
+        backgroundColor = UIColor(named: "Green2")
         addSubview(tableView)
         
         setConstrains()

@@ -29,7 +29,6 @@ class TipsViewController: UIViewController {
         super.viewDidLoad()
         view = contentView
         setConstrains()
-        print("to abrindo")
         tipsViewModel.didSelectTip = { [weak self] selectedTip in
             self?.openDetailedTip(for: selectedTip, and: self?.type)
         }
