@@ -83,6 +83,7 @@ class DetailedTipViewController: UIViewController {
         view.addSubview(tableViewTitle)
         view.addSubview(tableView)
         setConstrains()
+        setupNavigationBar()
     }
     
     private func setConstrains() {
@@ -99,7 +100,7 @@ class DetailedTipViewController: UIViewController {
             image.centerXAnchor.constraint(equalTo: headerBg.centerXAnchor),
             image.topAnchor.constraint(equalTo: headerBg.bottomAnchor, constant: -60),
             
-            tableViewTitle.topAnchor.constraint(equalTo: image.bottomAnchor, constant: 26),
+            tableViewTitle.topAnchor.constraint(equalTo: image.bottomAnchor, constant: 18),
             tableViewTitle.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor, constant: 20),
             tableViewTitle.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor, constant: -20),
             
@@ -109,6 +110,20 @@ class DetailedTipViewController: UIViewController {
             tableView.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor)
         ])
     }
+    
+    private func setupNavigationBar() {
+        
+        let appearance = UINavigationBarAppearance()
+        appearance.configureWithOpaqueBackground()
+        appearance.titleTextAttributes = [
+          .foregroundColor: UIColor(named: "Black") ?? .black
+        ]
+        navigationItem.title = tip.name
+        navigationController?.navigationBar.tintColor = UIColor(named: "Black")
+        navigationItem.titleView?.accessibilityLabel = ""
+        navigationItem.rightBarButtonItem?.accessibilityLabel = ""
+      }
+    
 }
 
 #Preview{

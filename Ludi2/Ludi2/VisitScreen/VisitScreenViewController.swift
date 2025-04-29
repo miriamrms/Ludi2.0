@@ -60,11 +60,13 @@ class VisitScreenViewController: UIViewController {
     
     @objc private func openFood() {
         let vc = TipsViewController(type: .food)
+        navigationItem.backButtonDisplayMode = .minimal
         navigationController?.pushViewController(vc, animated: true)
     }
 
     @objc private func openHygiene() {
         let vc = TipsViewController(type: .hygiene)
+        navigationItem.backButtonDisplayMode = .minimal
         navigationController?.pushViewController(vc, animated: true)
     }
     
