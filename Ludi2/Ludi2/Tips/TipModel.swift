@@ -23,7 +23,7 @@ class Tip{
 
 
 enum TipType: String{
-    case food = "Food"
+    case food = "Alimentação"
     case hygiene = "Higiene"
     
     var tipViewBgColor: String{

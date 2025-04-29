@@ -28,6 +28,7 @@ class TipsViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         view = contentView
+        setupNavigationBar()
         setConstrains()
         tipsViewModel.didSelectTip = { [weak self] selectedTip in
             self?.openDetailedTip(for: selectedTip, and: self?.type)
@@ -44,9 +45,24 @@ class TipsViewController: UIViewController {
     private func openDetailedTip(for tip: Tip, and type: TipType?) {
         if let tipType = type{
             let vc = DetailedTipViewController(type: tipType, tip: tip)
+            navigationItem.backButtonDisplayMode = .minimal
             navigationController?.pushViewController(vc, animated: true)
         }
     }
+    
+    private func setupNavigationBar() {
+        
+        let appearance = UINavigationBarAppearance()
+        appearance.configureWithOpaqueBackground()
+        appearance.titleTextAttributes = [
+          .foregroundColor: UIColor(named: "Black") ?? .black
+        ]
+        navigationItem.title = type.rawValue
+        navigationController?.navigationBar.tintColor = UIColor(named: "Black")
+        navigationItem.titleView?.accessibilityLabel = "Título da tela: Perfil"
+        navigationItem.rightBarButtonItem?.accessibilityLabel = ""
+      }
+    
 }
 
 

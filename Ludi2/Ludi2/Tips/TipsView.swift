@@ -31,7 +31,6 @@ class TipsView: UIView {
         setupTableView()
         tableView.delegate = self
         tableView.dataSource = self
-        
     }
     
     required init?(coder: NSCoder) {
