@@ -12,8 +12,11 @@ import UIKit
 class YourVisitsViewController: UIViewController, UITableViewDataSource, UITableViewDelegate {
 
     private let fixedColors: [UIColor] = [
-        .systemBlue, .systemRed, .systemYellow,
-        .systemOrange, .systemGreen
+        UIColor(named: "Blue3") ?? .systemBlue,
+        UIColor(named: "Red3") ?? .systemRed,
+        UIColor(named: "Yellow3") ?? .systemYellow,
+        UIColor(named: "Orange3") ?? .systemOrange,
+        UIColor(named: "Green3") ?? .systemGreen
     ]
 
     private let tableView = UITableView()
@@ -31,9 +34,20 @@ class YourVisitsViewController: UIViewController, UITableViewDataSource, UITable
             target: self,
             action: #selector(backToProfile)
         )
+        
+        navigationItem.rightBarButtonItem?.tintColor = UIColor(named: "Black") ?? .black
+        navigationItem.leftBarButtonItem?.tintColor = UIColor(named: "Black") ?? .black
+        
+        navigationItem.leftBarButtonItem?.accessibilityLabel = "Voltar para o perfil"
+        navigationItem.leftBarButtonItem?.isAccessibilityElement = true
+
+        navigationItem.title = "Suas Visitas"
+        navigationController?.navigationBar.accessibilityLabel = "Barra de navegação com título Suas Visitas"
+        navigationController?.navigationBar.isAccessibilityElement = true
 
         setupTableView()
     }
+
 
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
@@ -43,14 +57,17 @@ class YourVisitsViewController: UIViewController, UITableViewDataSource, UITable
     private func setupNavigationBarAppearance() {
         let appearance = UINavigationBarAppearance()
         appearance.configureWithOpaqueBackground()
-        appearance.backgroundColor = UIColor(named: "GreenLight1") ?? .systemGreen
-        appearance.titleTextAttributes = [.foregroundColor: UIColor.black]
+        appearance.backgroundColor = UIColor(named: "Green1") ?? .systemGreen
+        appearance.titleTextAttributes = [
+            .foregroundColor: UIColor(named: "Black") ?? .black
+        ]
+        navigationItem.leftBarButtonItem?.tintColor = UIColor(named: "Black") ?? .black
 
         navigationController?.navigationBar.prefersLargeTitles = false
         navigationController?.navigationBar.standardAppearance = appearance
         navigationController?.navigationBar.scrollEdgeAppearance = appearance
         navigationController?.navigationBar.compactAppearance = appearance
-        navigationController?.navigationBar.tintColor = .black
+        navigationController?.navigationBar.tintColor = UIColor(named: "Black") ?? .black
     }
 
     @objc private func backToProfile() {
@@ -60,6 +77,9 @@ class YourVisitsViewController: UIViewController, UITableViewDataSource, UITable
     private func setupTableView() {
         view.addSubview(tableView)
         tableView.translatesAutoresizingMaskIntoConstraints = false
+        tableView.accessibilityLabel = "Lista de visitas do usuário"
+        tableView.isAccessibilityElement = true
+
 
         let screenHeight = UIScreen.main.bounds.height
         let height: CGFloat = {
@@ -126,6 +146,10 @@ class YourVisitsViewController: UIViewController, UITableViewDataSource, UITable
         let color = isPast ? .gray : fixedColors[indexPath.row % fixedColors.count]
         let isFirst = indexPath.row == 0
         let isLast = indexPath.row == viewModel.numberOfVisits() - 1
+        
+        cell.accessibilityLabel = "\(formatted.day), \(formatted.date) de \(formatted.month). \(isPast ? "Visita passada." : "Visita futura.")"
+        cell.isAccessibilityElement = true
+
 
         cell.configure(
             day: formatted.day,
