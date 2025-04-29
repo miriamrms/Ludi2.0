@@ -23,7 +23,6 @@ class DetailedTipListComponent: UITableViewCell{
         
         //border
         variable.layer.borderWidth = 0.5
-        variable.layer.borderColor = UIColor.yellow3.cgColor
         variable.layer.cornerRadius = 8
         
         return variable
@@ -31,11 +30,9 @@ class DetailedTipListComponent: UITableViewCell{
     
     private var number: UILabel = {
         let variable = UILabel()
-//        variable.numberOfLines = 0
         variable.translatesAutoresizingMaskIntoConstraints = false
-        variable.font = UIFont(name: "SFProRounded-Bold", size: 32)
+        variable.font = .rounded(ofSize: 32, weight: .bold)
         variable.font = UIFont.boldSystemFont(ofSize: 32)
-//        variable.backgroundColor = UIColor.black
         variable.setContentCompressionResistancePriority(.defaultHigh, for: .horizontal)
 //        variable.setContentHuggingPriority(.defaultHigh, for: .horizontal)
         return variable
@@ -45,11 +42,9 @@ class DetailedTipListComponent: UITableViewCell{
         let variable = UILabel()
         variable.numberOfLines = 2
         variable.translatesAutoresizingMaskIntoConstraints = false
-        variable.font = UIFont(name: "SFProRounded-Bold", size: 17)
+        variable.font = .rounded(ofSize: 17, weight: .bold)
         variable.font = UIFont.boldSystemFont(ofSize: 17)
         variable.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
-
-//        variable.backgroundColor = UIColor.black
         return variable
     }()
     

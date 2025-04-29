@@ -41,7 +41,7 @@ class DetailedTipViewController: UIViewController {
         variable.numberOfLines = 0
         variable.text = "O que precisa:"
         variable.translatesAutoresizingMaskIntoConstraints = false
-        variable.font = UIFont.boldSystemFont(ofSize: 20)
+        variable.font = .rounded(ofSize: 20, weight: .bold)
         return variable
     }()
     
@@ -49,50 +49,12 @@ class DetailedTipViewController: UIViewController {
         let variable = UITableView()
         variable.allowsSelection = true
         variable.register(DetailedTipListComponent.self, forCellReuseIdentifier: DetailedTipListComponent.identifier )
+        variable.register(DescriptionCell.self, forCellReuseIdentifier: DescriptionCell.identifier )
         variable.backgroundColor = .clear
         variable.separatorStyle = .none
         variable.translatesAutoresizingMaskIntoConstraints = false
         return variable
     }()
-    
-    //Description
-    
-    private var vStack: UIStackView = {
-        let variable = UIStackView()
-        variable.axis = .vertical
-        variable.spacing = 12
-        variable.alignment = .leading
-        variable.isUserInteractionEnabled = false
-        variable.translatesAutoresizingMaskIntoConstraints = false
-        
-        variable.backgroundColor = UIColor(named: "White")
-        
-        //border
-        variable.layer.borderWidth = 0.5
-        variable.layer.borderColor = UIColor.yellow3.cgColor
-        variable.layer.cornerRadius = 8
-        
-        return variable
-    }()
-    
-    private var descriptionTitle: UILabel = {
-        let variable = UILabel()
-        variable.numberOfLines = 0
-        variable.text = "O que fazer?"
-        variable.translatesAutoresizingMaskIntoConstraints = false
-        variable.font = UIFont.boldSystemFont(ofSize: 20)
-        return variable
-    }()
-    
-    lazy var descriptionText: UILabel = {
-        let variable = UILabel()
-        variable.numberOfLines = 0
-        variable.text = tip.description
-        variable.translatesAutoresizingMaskIntoConstraints = false
-        variable.font = UIFont.boldSystemFont(ofSize: 20)
-        return variable
-    }()
-    
     
     //MARK: Initializers
     init(type: TipType, tip: Tip) {
@@ -120,9 +82,6 @@ class DetailedTipViewController: UIViewController {
         view.addSubview(headerBg)
         view.addSubview(tableViewTitle)
         view.addSubview(tableView)
-        vStack.addArrangedSubview(descriptionTitle)
-        vStack.addArrangedSubview(descriptionText)
-        view.addSubview(vStack)
         setConstrains()
     }
     
@@ -147,11 +106,7 @@ class DetailedTipViewController: UIViewController {
             tableView.topAnchor.constraint(equalTo: tableViewTitle.bottomAnchor, constant: 20),
             tableView.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor, constant: 20),
             tableView.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor, constant: -20),
-            
-            vStack.topAnchor.constraint(equalTo: tableView.bottomAnchor, constant: 25),
-            vStack.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor, constant: 20),
-            vStack.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor, constant: -20),
-            vStack.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor)
+            tableView.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor)
         ])
     }
 }
@@ -163,6 +118,25 @@ class DetailedTipViewController: UIViewController {
 extension DetailedTipViewController:  UITableViewDelegate, UITableViewDataSource{
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+        
+        let borderColor = self.type.borderColor
+        let numberColor = self.type.numberColor
+        
+        if indexPath.section >= self.tip.needs.count {
+            guard let descriptionCell = tableView.dequeueReusableCell(withIdentifier: DescriptionCell.identifier, for: indexPath) as? DescriptionCell  else{
+                fatalError("The table View could not dequeue a Custom CELL.")
+            }
+            descriptionCell.backgroundColor = .clear
+            descriptionCell.selectedBackgroundView = createSelectedBackgroundView()
+            
+            let description = self.tip.description
+            descriptionCell.configure(with: description, and: borderColor)
+            return descriptionCell
+        }
+        
+        let number = String(indexPath.section)
+        let text = self.tip.needs[indexPath.section]
+        
         guard let cell = tableView.dequeueReusableCell(withIdentifier: DetailedTipListComponent.identifier , for: indexPath) as? DetailedTipListComponent  else{
             fatalError("The table View could not dequeue a Custom CELL.")
         }
@@ -170,16 +144,15 @@ extension DetailedTipViewController:  UITableViewDelegate, UITableViewDataSource
         cell.backgroundColor = .clear
         cell.selectedBackgroundView = createSelectedBackgroundView()
         
-        let number = String(indexPath.section + 1)
-        let text = self.tip.needs[indexPath.section]
-        let borderColor = self.type.borderColor
-        let numberColor = self.type.numberColor
+        
         cell.configure(with: number, and: text, and: borderColor, and: numberColor)
+        
         return cell
+        
     }
     
     func numberOfSections(in tableView: UITableView) -> Int {
-        return self.tip.needs.count
+        return (self.tip.needs.count + 1)
     }
     
     
