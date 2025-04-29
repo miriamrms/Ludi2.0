@@ -13,6 +13,7 @@ class YourFavoritesViewController: UIViewController, UITableViewDataSource, UITa
     
     private let tableView = UITableView()
     private let viewModel = FavoriteViewModel()
+
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -33,6 +34,19 @@ class YourFavoritesViewController: UIViewController, UITableViewDataSource, UITa
             target: self,
             action: #selector(editButtonTapped)
         )
+        
+        navigationItem.rightBarButtonItem?.tintColor = UIColor(named: "Black") ?? .black
+        navigationItem.leftBarButtonItem?.tintColor = UIColor(named: "Black") ?? .black
+        
+        navigationItem.leftBarButtonItem?.accessibilityLabel = "Voltar para o perfil"
+        navigationItem.leftBarButtonItem?.isAccessibilityElement = true
+
+        navigationItem.rightBarButtonItem?.accessibilityLabel = "Botão para editar ou excluir atividades favoritas"
+        navigationItem.rightBarButtonItem?.isAccessibilityElement = true
+
+        navigationController?.navigationBar.accessibilityLabel = "Barra de navegação com o título Suas Atividades Favoritas"
+        navigationController?.navigationBar.isAccessibilityElement = true
+
 
         
         setupTableView()
@@ -48,9 +62,12 @@ class YourFavoritesViewController: UIViewController, UITableViewDataSource, UITa
     private func setupNavigationBarAppearance() {
         let appearance = UINavigationBarAppearance()
         appearance.configureWithOpaqueBackground()
-        appearance.backgroundColor = UIColor(named: "GreenLight1") ?? .systemGreen
-        appearance.titleTextAttributes = [.foregroundColor: UIColor.black]
-        
+        appearance.backgroundColor = UIColor(named: "Green1") ?? .systemGreen
+        appearance.titleTextAttributes = [
+            .foregroundColor: UIColor(named: "Black") ?? .black
+        ]
+        navigationItem.leftBarButtonItem?.tintColor = UIColor(named: "Black") ?? .black
+
         navigationController?.navigationBar.prefersLargeTitles = false
         navigationController?.navigationBar.standardAppearance = appearance
         navigationController?.navigationBar.scrollEdgeAppearance = appearance
@@ -65,8 +82,7 @@ class YourFavoritesViewController: UIViewController, UITableViewDataSource, UITa
     private func setupTableView() {
         view.addSubview(tableView)
         tableView.translatesAutoresizingMaskIntoConstraints = false
-        tableView.allowsMultipleSelectionDuringEditing = true
-        
+
         let screenHeight = UIScreen.main.bounds.height
         let height: CGFloat = {
             if screenHeight < 700 { return 400 }
@@ -81,11 +97,15 @@ class YourFavoritesViewController: UIViewController, UITableViewDataSource, UITa
             tableView.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -16)
         ])
 
-        tableView.register(VisitCell.self, forCellReuseIdentifier: "VisitCell") 
+        tableView.register(VisitCell.self, forCellReuseIdentifier: "VisitCell")
         tableView.dataSource = self
         tableView.delegate = self
-        tableView.separatorStyle = .singleLine
+        tableView.separatorStyle = .none
         tableView.backgroundColor = .clear
+        
+        tableView.accessibilityLabel = "Lista de atividades favoritas do usuário"
+        tableView.isAccessibilityElement = true
+
     }
     
     @objc private func editButtonTapped() {
@@ -124,8 +144,17 @@ class YourFavoritesViewController: UIViewController, UITableViewDataSource, UITa
     }
     
     func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
-        return 70
+        
+        let height = UIScreen.main.bounds.height
+        if height < 700 {
+            return 40
+        } else if height < 800 {
+            return 80
+        } else {
+            return 60
+        }
     }
+
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         guard let cell = tableView.dequeueReusableCell(withIdentifier: "VisitCell", for: indexPath) as? VisitCell,
@@ -133,10 +162,20 @@ class YourFavoritesViewController: UIViewController, UITableViewDataSource, UITa
             return UITableViewCell()
         }
 
-        let colors: [UIColor] = [.systemBlue, .systemRed, .systemYellow, .systemOrange, .systemGreen]
+        let colors: [UIColor] = [
+            UIColor(named: "Blue3") ?? .systemBlue,
+            UIColor(named: "Red3") ?? .systemRed,
+            UIColor(named: "Yellow3") ?? .systemYellow,
+            UIColor(named: "Orange3") ?? .systemOrange,
+            UIColor(named: "Green3") ?? .systemGreen
+        ]
         let color = colors[indexPath.row % colors.count]
         let isFirst = indexPath.row == 0
         let isLast = indexPath.row == viewModel.numberOfFavorites() - 1
+        
+        cell.accessibilityLabel = "Atividade favorita: \(favorite.name ?? "Atividade desconhecida") no local \(favorite.placeName ?? "Local desconhecido")"
+        cell.isAccessibilityElement = true
+
 
         cell.configureFavorite(
             placeName: favorite.placeName ?? "Local desconhecido",
@@ -150,6 +189,7 @@ class YourFavoritesViewController: UIViewController, UITableViewDataSource, UITa
 
         return cell
     }
+    
 
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         if tableView.isEditing {

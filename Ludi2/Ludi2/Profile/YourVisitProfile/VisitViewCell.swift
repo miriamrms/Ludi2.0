@@ -15,6 +15,7 @@ class VisitCell: UITableViewCell {
     private let subtitleLabel = UILabel()
     private let dottedLine = CAShapeLayer()
 
+
     override init(style: UITableViewCell.CellStyle, reuseIdentifier: String?) {
         super.init(style: style, reuseIdentifier: reuseIdentifier)
         backgroundColor = .clear
@@ -27,7 +28,7 @@ class VisitCell: UITableViewCell {
     }
 
     private func setupViews() {
-        cardView.backgroundColor = .white
+        cardView.backgroundColor = UIColor(named: "White") ?? .white
         cardView.layer.cornerRadius = 8
         cardView.layer.borderWidth = 0.5
         cardView.layer.borderColor = UIColor.systemGray4.cgColor
@@ -49,6 +50,7 @@ class VisitCell: UITableViewCell {
         iconView.heightAnchor.constraint(equalToConstant: 24).isActive = true
 
         titleLabel.font = UIFont.boldSystemFont(ofSize: 16)
+        titleLabel.textColor = UIColor(named: "Black") ?? .black
         subtitleLabel.font = UIFont.systemFont(ofSize: 14)
         subtitleLabel.textColor = .lightGray
 
@@ -70,27 +72,15 @@ class VisitCell: UITableViewCell {
             hStack.bottomAnchor.constraint(equalTo: cardView.bottomAnchor, constant: -16)
         ])
 
-        // Dotted line
-        dottedLine.strokeColor = UIColor.systemGray3.cgColor
-        dottedLine.lineWidth = 1
-        cardView.layer.addSublayer(dottedLine)
     }
 
-    override func layoutSubviews() {
-        super.layoutSubviews()
-        let path = UIBezierPath()
-        let y = cardView.bounds.maxY - 1
-        path.move(to: CGPoint(x: 0, y: y))
-        path.addLine(to: CGPoint(x: cardView.bounds.width, y: y))
-        dottedLine.path = path.cgPath
-        dottedLine.frame = cardView.bounds
-    }
     
     func configureFavorite(placeName: String, activityName: String, color: UIColor, isFirst: Bool, isLast: Bool) {
         titleLabel.text = placeName
+        titleLabel.textColor = UIColor(named: "Black") ?? .black
         subtitleLabel.text = activityName
         iconView.backgroundColor = color
-        titleLabel.textColor = .black
+        titleLabel.textColor = UIColor(named: "Black") ?? .black
         subtitleLabel.textColor = .lightGray
 
         // Corner radius logic
@@ -107,18 +97,15 @@ class VisitCell: UITableViewCell {
         } else {
             cardView.layer.cornerRadius = 0
         }
-
-        // Hide dotted line if it's the last cell
-        dottedLine.isHidden = isLast
     }
 
 
     func configure(day: String, date: String, month: String, color: UIColor, isPast: Bool, isFirst: Bool, isLast: Bool) {
         titleLabel.text = "\(day), \(date) de \(month.lowercased())"
+        titleLabel.textColor = isPast ? .gray : UIColor(named: "Black") ?? .black
         subtitleLabel.text = "Parque da Jaqueira"
         iconView.backgroundColor = isPast ? .gray : color
-        titleLabel.textColor = isPast ? .gray : .black
-        subtitleLabel.textColor = isPast ? .gray : .lightGray
+        subtitleLabel.textColor = isPast ? .gray : UIColor(named: "Gray") ?? .lightGray
 
         // Corner radius logic
         if isFirst && isLast {
@@ -134,9 +121,6 @@ class VisitCell: UITableViewCell {
         } else {
             cardView.layer.cornerRadius = 0
         }
-
-        // Hide line if it's the last cell
-        dottedLine.isHidden = isLast
     }
 
 

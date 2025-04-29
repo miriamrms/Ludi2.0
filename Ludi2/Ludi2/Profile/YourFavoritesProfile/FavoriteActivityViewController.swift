@@ -26,7 +26,7 @@ class FavoriteActivityViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
 
-        view.backgroundColor = UIColor(named: "GreenLight2") ?? .systemGroupedBackground
+        view.backgroundColor = UIColor(named: "Green2") ?? .systemGroupedBackground
         setupNavigationBar()
         setupViews()
         populateData()
@@ -38,37 +38,47 @@ class FavoriteActivityViewController: UIViewController {
     }
 
     private func setupViews() {
-        greenSquareView.backgroundColor = UIColor(named: "GreenLight3") ?? .systemGreen
+        greenSquareView.backgroundColor = UIColor(named: "Green3") ?? .systemGreen
+        greenSquareView.isAccessibilityElement = false
         view.addSubview(greenSquareView)
 
         activityImageView.contentMode = .scaleAspectFit
         activityImageView.clipsToBounds = true
+        activityImageView.isAccessibilityElement = true
+        activityImageView.accessibilityLabel = "Imagem ilustrativa da atividade \(activityName)"
         view.addSubview(activityImageView)
 
         titleLabel.font = FontHelper.roundedFont(weight: .semibold, size: 20)
         titleLabel.textAlignment = .center
         titleLabel.numberOfLines = 0
+        titleLabel.isAccessibilityElement = true
+        titleLabel.accessibilityLabel = "Título da seção: Como brincar"
         view.addSubview(titleLabel)
 
         descriptionView.layer.cornerRadius = 12
-        descriptionView.backgroundColor = .white
+        descriptionView.backgroundColor = UIColor(named: "White") ?? .white
         descriptionView.layer.shadowColor = UIColor.black.cgColor
         descriptionView.layer.shadowOpacity = 0.1
         descriptionView.layer.shadowOffset = CGSize(width: 0, height: 2)
         descriptionView.layer.shadowRadius = 4
+        descriptionView.isAccessibilityElement = false
         view.addSubview(descriptionView)
 
         descriptionLabel.font = FontHelper.roundedFont(textStyle: .body)
         descriptionLabel.numberOfLines = 0
-        descriptionLabel.textColor = .black
+        descriptionLabel.textColor = UIColor(named: "Black") ?? .black
+        descriptionLabel.isAccessibilityElement = true
+        descriptionLabel.accessibilityLabel = "Descrição da atividade: \(outline)"
         descriptionView.addSubview(descriptionLabel)
 
         mapButton.setTitle("Ver no Mapa", for: .normal)
-        mapButton.setTitleColor(.white, for: .normal)
-        mapButton.backgroundColor = UIColor(named: "GreenLight3") ?? .systemGreen
+        mapButton.setTitleColor(UIColor(named: "White") ?? .white, for: .normal)
+        mapButton.backgroundColor = UIColor(named: "Green3") ?? .systemGreen
         mapButton.titleLabel?.font = FontHelper.roundedFont(weight: .semibold, size: 18)
         mapButton.layer.cornerRadius = 10
         mapButton.addTarget(self, action: #selector(mapButtonTapped), for: .touchUpInside)
+        mapButton.isAccessibilityElement = true
+        mapButton.accessibilityLabel = "Botão Ver no Mapa. Toca para voltar ao mapa principal"
         view.addSubview(mapButton)
     }
 
@@ -83,20 +93,23 @@ class FavoriteActivityViewController: UIViewController {
 
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
-        setNavigationBarColor(named: "GreenLight3")
+        setNavigationBarColor(named: "Green3")
     }
 
     override func viewWillDisappear(_ animated: Bool) {
         super.viewWillDisappear(animated)
-        setNavigationBarColor(named: "GreenLight2")
+        setNavigationBarColor(named: "Green2")
     }
 
     private func setNavigationBarColor(named colorName: String) {
         let appearance = UINavigationBarAppearance()
         appearance.configureWithOpaqueBackground()
         appearance.backgroundColor = UIColor(named: colorName) ?? .systemGreen
-        appearance.titleTextAttributes = [.foregroundColor: UIColor.black]
-
+        appearance.titleTextAttributes = [
+            .foregroundColor: UIColor(named: "Black") ?? .black
+        ]
+        navigationItem.leftBarButtonItem?.tintColor = UIColor(named: "Black") ?? .black
+        
         navigationController?.navigationBar.standardAppearance = appearance
         navigationController?.navigationBar.scrollEdgeAppearance = appearance
         navigationController?.navigationBar.compactAppearance = appearance
