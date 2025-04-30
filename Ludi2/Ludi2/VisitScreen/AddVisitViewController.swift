@@ -64,7 +64,7 @@ class AddVisitViewController: UIViewController {
     private let cancelButton: UIButton = {
         let button = UIButton(type: .system)
         button.setTitle("Cancelar", for: .normal)
-        button.setTitleColor(UIColor(named: "GreenDark1"), for: .normal)
+        button.setTitleColor(UIColor(named: "Green4"), for: .normal)
         button.addTarget(self, action: #selector(cancelAction), for: .touchUpInside)
         button.translatesAutoresizingMaskIntoConstraints = false
         return button
@@ -93,7 +93,7 @@ class AddVisitViewController: UIViewController {
         label.text = "Como estará o dia"
         label.font = UIFont.systemFont(ofSize: 22, weight: .semibold)
         label.textAlignment = .center
-        label.textColor = UIColor(named: "GreenDark2")
+        label.textColor = UIColor(named: "Green5")
         label.translatesAutoresizingMaskIntoConstraints = false
         return label
     }()
@@ -135,14 +135,14 @@ class AddVisitViewController: UIViewController {
         label.text = "O que levar"
         label.font = UIFont.systemFont(ofSize: 22, weight: .semibold)
         label.textAlignment = .center
-        label.textColor = UIColor(named: "GreenDark2")
+        label.textColor = UIColor(named: "Green5")
         label.translatesAutoresizingMaskIntoConstraints = false
         return label
     }()
     
     override func viewDidLoad() {
         super.viewDidLoad()
-        view.backgroundColor = UIColor(named: "GreenLight2")
+        view.backgroundColor = UIColor(named: "Green2")
         setupUI()
         
         locationLabel.text = locationText ?? "Recife, PE"
@@ -284,6 +284,7 @@ class AddVisitViewController: UIViewController {
             }
             
         }
+        self.dismiss(animated: true, completion: nil)
     }
     
     @objc private func cancelAction() {
