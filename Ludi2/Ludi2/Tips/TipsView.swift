@@ -95,7 +95,6 @@ extension TipsView:  UITableViewDelegate, UITableViewDataSource{
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         
         // implementa aqui comportamento para seleção da linha
-        print(arr[indexPath.section].name)
         
         tipsViewModel.selectTip(at: indexPath)
     }

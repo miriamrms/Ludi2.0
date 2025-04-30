@@ -34,6 +34,7 @@ public class TipButtonView: UITableViewCell  {
         variable.translatesAutoresizingMaskIntoConstraints = false
         variable.layer.cornerRadius = 8
         variable.clipsToBounds = true
+        variable.overrideUserInterfaceStyle = .light
         return variable
     }()
     
