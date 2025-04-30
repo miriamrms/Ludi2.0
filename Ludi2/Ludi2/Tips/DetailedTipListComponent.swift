@@ -32,7 +32,6 @@ class DetailedTipListComponent: UITableViewCell{
         let variable = UILabel()
         variable.translatesAutoresizingMaskIntoConstraints = false
         variable.font = .rounded(ofSize: 32, weight: .bold)
-        variable.font = UIFont.boldSystemFont(ofSize: 32)
         variable.setContentCompressionResistancePriority(.defaultHigh, for: .horizontal)
 //        variable.setContentHuggingPriority(.defaultHigh, for: .horizontal)
         return variable
@@ -40,7 +39,7 @@ class DetailedTipListComponent: UITableViewCell{
     
     private var text: UILabel = {
         let variable = UILabel()
-        variable.numberOfLines = 2
+        variable.numberOfLines = 0
         variable.translatesAutoresizingMaskIntoConstraints = false
         variable.font = .rounded(ofSize: 17, weight: .bold)
         variable.font = UIFont.boldSystemFont(ofSize: 17)
@@ -61,6 +60,7 @@ class DetailedTipListComponent: UITableViewCell{
         self.hStack.layer.borderColor = UIColor(named: borderColor)?.cgColor
         self.number.text = number
         self.text.text = label
+        self.text.textColor = UIColor(named: borderColor)
         self.number.textColor = UIColor(named: numberColor)
     }
     

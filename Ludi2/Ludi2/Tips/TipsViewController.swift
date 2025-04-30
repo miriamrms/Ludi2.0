@@ -27,7 +27,10 @@ class TipsViewController: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
-        view = contentView
+//        view = contentView
+        view.backgroundColor = UIColor(named: "Green2")
+        view.addSubview(contentView)
+        contentView.translatesAutoresizingMaskIntoConstraints = false
         setupNavigationBar()
         setConstrains()
         tipsViewModel.didSelectTip = { [weak self] selectedTip in
@@ -36,7 +39,7 @@ class TipsViewController: UIViewController {
     }
     
     private func setConstrains() {
-        contentView.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor).isActive = true
+        contentView.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor,constant: 20).isActive = true
         contentView.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor).isActive = true
         contentView.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor).isActive = true
         contentView.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor).isActive = true
@@ -67,7 +70,7 @@ class TipsViewController: UIViewController {
 
 
 
-//#Preview {
-//    TipsViewController(type: .hygiene)
-//}
+#Preview {
+    TipsViewController(type: .hygiene)
+}
 

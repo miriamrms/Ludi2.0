@@ -36,12 +36,13 @@ class DetailedTipViewController: UIViewController {
     }()
     
     //TableView
-    private var tableViewTitle: UILabel = {
+    lazy var tableViewTitle: UILabel = {
         let variable = UILabel()
+        variable.translatesAutoresizingMaskIntoConstraints = false
         variable.numberOfLines = 0
         variable.text = "O que precisa:"
-        variable.translatesAutoresizingMaskIntoConstraints = false
         variable.font = .rounded(ofSize: 20, weight: .bold)
+        variable.textColor = UIColor(named: type.borderColor)
         return variable
     }()
     
@@ -149,7 +150,7 @@ extension DetailedTipViewController:  UITableViewDelegate, UITableViewDataSource
             return descriptionCell
         }
         
-        let number = String(indexPath.section)
+        let number = String(indexPath.section + 1)
         let text = self.tip.needs[indexPath.section]
         
         guard let cell = tableView.dequeueReusableCell(withIdentifier: DetailedTipListComponent.identifier , for: indexPath) as? DetailedTipListComponent  else{

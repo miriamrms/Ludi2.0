@@ -61,6 +61,8 @@ class DescriptionCell: UITableViewCell{
     public func configure(with description: String, and borderColor: String){
         self.descriptionText.text = description
         self.vStack.layer.borderColor = UIColor(named: borderColor)?.cgColor
+        self.descriptionText.textColor = UIColor(named: borderColor)
+        self.descriptionTitle.textColor = UIColor(named: borderColor)
     }
     
     private func setupView(){
