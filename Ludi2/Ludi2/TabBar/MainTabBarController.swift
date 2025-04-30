@@ -11,8 +11,8 @@ class MainTabBarController: UITabBarController {
     override func viewDidLoad() {
         super.viewDidLoad()
         
-        self.tabBar.backgroundColor = .white
-        self.tabBar.tintColor = .black
+        self.tabBar.backgroundColor =  UIColor(named: "Green1") ?? .white
+        self.tabBar.tintColor =  UIColor(named: "Green5") ?? .black
 
 
         let exploreVC = ExploreViewController()
