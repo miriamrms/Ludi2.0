@@ -29,6 +29,7 @@ public class TipButtonView: UITableViewCell  {
         
         return variable
     }()
+    
     private var backgroundImageView: UIView = {
         let variable = UIView()
         variable.translatesAutoresizingMaskIntoConstraints = false
