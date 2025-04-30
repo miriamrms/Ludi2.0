@@ -506,6 +506,9 @@ class ProfileViewController: UIViewController {
             }
         }
         
+        container.layer.borderWidth = 1
+        container.layer.borderColor = UIColor(named: "Green3")?.cgColor ?? UIColor.darkGray.cgColor
+        container.layer.cornerRadius = 12
         return container
     }
     
@@ -555,7 +558,10 @@ class ProfileViewController: UIViewController {
             }
         }
         
-        
+        container.layer.borderWidth = 1
+        container.layer.borderColor = UIColor(named: "Green3")?.cgColor ?? UIColor.darkGray.cgColor
+        container.layer.cornerRadius = 12
+
         return container
     }
     

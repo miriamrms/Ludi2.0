@@ -239,30 +239,56 @@ class AddVisitViewController: UIViewController {
         ])
     }
     
-    private func scheduleLocalNotification(at date: Date, date visitDate: Date) {
+//    private func scheduleLocalNotification(at date: Date, date visitDate: Date) {
+//        let content = UNMutableNotificationContent()
+//        content.title = "Sua visita é hoje!"
+//        
+//        let formatter = DateFormatter()
+//        formatter.dateFormat = "HH:mm"
+//        let timeString = formatter.string(from: visitDate)
+//        
+//        content.body = "Hoje às \(timeString)"
+//        content.sound = .default
+//        
+//        let triggerDate = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute], from: date)
+//        let trigger = UNCalendarNotificationTrigger(dateMatching: triggerDate, repeats: false)
+//        
+//        let request = UNNotificationRequest(identifier: UUID().uuidString, content: content, trigger: trigger)
+//        
+//        UNUserNotificationCenter.current().add(request) { error in
+//            if let error = error {
+//                print("Erro ao agendar notificação: \(error)")
+//            } else {
+//                print("✅ Notificação agendada para \(date)")
+//            }
+//        }
+//    }
+    
+    private func scheduleLocalNotification(triggerDate: Date, visitDate: Date) {
         let content = UNMutableNotificationContent()
         content.title = "Sua visita é hoje!"
-        
+
         let formatter = DateFormatter()
         formatter.dateFormat = "HH:mm"
         let timeString = formatter.string(from: visitDate)
-        
+
         content.body = "Hoje às \(timeString)"
         content.sound = .default
-        
-        let triggerDate = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute], from: date)
-        let trigger = UNCalendarNotificationTrigger(dateMatching: triggerDate, repeats: false)
-        
+
+        let components = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute], from: triggerDate)
+        let trigger = UNCalendarNotificationTrigger(dateMatching: components, repeats: false)
+
         let request = UNNotificationRequest(identifier: UUID().uuidString, content: content, trigger: trigger)
-        
+
         UNUserNotificationCenter.current().add(request) { error in
             if let error = error {
                 print("Erro ao agendar notificação: \(error)")
             } else {
-                print("✅ Notificação agendada para \(date)")
+                print("✅ Notificação agendada para \(triggerDate)")
             }
         }
     }
+
     
     @objc private func saveVisit() {
         let selectedDate = datePicker.date
@@ -275,13 +301,23 @@ class AddVisitViewController: UIViewController {
 
         if let finalDate = combinedDate {
             self.selectedDateAndTime = finalDate
-            
-            // Cria a visita
-            visitViewModel.createVisit(date: finalDate)
-            
-            // Agendar a notificação para esse horário
-            scheduleLocalNotification(at: finalDate, date: finalDate)
+
+            if let date = selectedDateAndTime {
+                visitViewModel.createVisit(date: date)
+
+                if let offset = selectedNotificationOffset {
+                    let notifyAt = date.addingTimeInterval(-offset)
+
+                    if notifyAt > Date() {
+                        scheduleLocalNotification(triggerDate: notifyAt, visitDate: date)
+
+                    } else {
+                        print("⛔️ Data da notificação já passou. Nada será agendado.")
+                    }
+                }
+            }
         }
+
         self.dismiss(animated: true, completion: nil)
     }
 
