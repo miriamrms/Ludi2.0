@@ -8,7 +8,7 @@
 
 import UIKit
 
-class SceneDelegate: UIResponder, UIWindowSceneDelegate {
+class SceneDelegate: UIResponder, UIWindowSceneDelegate, UNUserNotificationCenterDelegate {
 
     var window: UIWindow?
     var onboardingPages: [OnboardingPage] = [
@@ -23,6 +23,8 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
                options connectionOptions: UIScene.ConnectionOptions) {
         
         guard let windowScene = (scene as? UIWindowScene) else { return }
+        
+        UNUserNotificationCenter.current().delegate = self
 
         window = UIWindow(windowScene: windowScene)
 
@@ -50,6 +52,19 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         }
         
         window?.makeKeyAndVisible()
+        
+        UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound, .badge]) { granted, error in
+            if granted {
+                print("Permissão para notificações concedida")
+            } else {
+                print("Permissão para notificações negada")
+            }
+
+            if let error = error {
+                print("Erro ao solicitar permissão: \(error.localizedDescription)")
+            }
+        }
+
 
         // Handle navigation between onboarding pages
         firstVC.onNext = { [weak self] identifier in
@@ -77,4 +92,10 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
             }
         }
     }
+    
+    func userNotificationCenter(_ center: UNUserNotificationCenter,
+                                   willPresent notification: UNNotification,
+                                   withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void) {
+           completionHandler([.banner, .sound])
+       }
 }
