@@ -264,28 +264,6 @@ class AddVisitViewController: UIViewController {
         }
     }
     
-    
-//    @objc private func saveVisit() {
-//        // Combina a data e hora selecionadas
-//        
-//        
-//        let selectedDate = datePicker.date
-//        let selectedTime = timePicker.date
-//        
-//        let calendar = Calendar.current
-//        let combinedDate = calendar.date(bySettingHour: calendar.component(.hour, from: selectedTime),
-//                                         minute: calendar.component(.minute, from: selectedTime),
-//                                         second: 0, of: selectedDate)
-//        
-//        if let finalDate = combinedDate {
-//            self.selectedDateAndTime = finalDate  // Armazena a data e hora combinadas
-//            if let date = selectedDateAndTime{
-//                visitViewModel.createVisit(date: date)
-//            }
-//            
-//        }
-//    }
-    
     @objc private func saveVisit() {
         let selectedDate = datePicker.date
         let selectedTime = timePicker.date
