@@ -18,14 +18,16 @@ class VisitScreenViewController: UIViewController {
     private var temperatureText: String?
     private let visitViewModel = VisitViewModel()
     private let cardColors: [UIColor] = [.systemBlue, .systemRed, .systemPink, .systemOrange]
-
+    private let stackView = UIStackView()
+    private let RushImage = UIImageView()
+    var dayButtons: [UIButton] = []
     
     private let greetingLabel: UILabel = {
         let label = UILabel()
         label.text = "Olá!"
-        label.font = UIFont.systemFont(ofSize: 32, weight: .bold)
-        label.textAlignment = .center
-        label.textColor = UIColor(named: "GreenDark2")
+        label.font = UIFont.systemFont(ofSize: 34, weight: .bold)
+        label.textAlignment = .left
+        label.textColor = UIColor(named: "Green5")
         return label
     }()
     
@@ -33,19 +35,34 @@ class VisitScreenViewController: UIViewController {
         let label = UILabel()
         label.text = "Vamos organizar sua visita?"
         label.font = UIFont.systemFont(ofSize: 20, weight: .semibold)
-        label.textAlignment = .center
-        label.textColor = UIColor(named: "GreenDark1")
+        label.textAlignment = .left
+        label.textColor = UIColor(named: "Green4")
         return label
+    }()
+    
+    private let infoContainerView: UIView = {
+        let view = UIView()
+        view.backgroundColor = .white
+        view.layer.cornerRadius = 12
+        view.layer.masksToBounds = true
+        return view
     }()
     
     private let infoLabel: UILabel = {
         let label = UILabel()
         label.text = "Carregando..."
-        label.font = UIFont.systemFont(ofSize: 18, weight: .medium)
+        label.font = UIFont.systemFont(ofSize: 18, weight: .semibold)
         label.textAlignment = .center
-        label.textColor = UIColor(named: "GreenDark2")
+        label.textColor = UIColor(named: "Green4")
         label.numberOfLines = 1
         return label
+    }()
+    
+    private let imageView: UIImageView = {
+        let imageView = UIImageView()
+        imageView.contentMode = .scaleAspectFit
+        imageView.clipsToBounds = true
+        return imageView
     }()
     
     @objc private func openAddVisitSheet() {
@@ -54,6 +71,8 @@ class VisitScreenViewController: UIViewController {
         if let sheet = addVisitVC.sheetPresentationController {
             sheet.detents = [.large(), .large()]
             sheet.prefersGrabberVisible = true
+            sheet.prefersScrollingExpandsWhenScrolledToEdge = false
+            sheet.largestUndimmedDetentIdentifier = .medium
         }
         present(addVisitVC, animated: true, completion: nil)
     }
@@ -62,7 +81,7 @@ class VisitScreenViewController: UIViewController {
         let vc = TipsViewController(type: .food)
         navigationController?.pushViewController(vc, animated: true)
     }
-
+    
     @objc private func openHygiene() {
         let vc = TipsViewController(type: .hygiene)
         navigationController?.pushViewController(vc, animated: true)
@@ -75,7 +94,7 @@ class VisitScreenViewController: UIViewController {
         let config = UIImage.SymbolConfiguration(pointSize: 21, weight: .bold)
         let image = UIImage(systemName: "plus", withConfiguration: config)
         button.setImage(image, for: .normal)
-        button.tintColor = UIColor(named: "GreenDark2")
+        button.tintColor = UIColor(named: "Green5")
         button.addTarget(self, action: #selector(openAddVisitSheet), for: .touchUpInside)
         return button
     }()
@@ -84,7 +103,7 @@ class VisitScreenViewController: UIViewController {
         let label = UILabel()
         label.text = "Próximas visitas"
         label.font = UIFont.systemFont(ofSize: 22, weight: .semibold)
-        label.textColor = UIColor(named: "GreenDark2")
+        label.textColor = UIColor(named: "Green5")
         
         let stack = UIStackView(arrangedSubviews: [label, addVisitButton])
         stack.axis = .horizontal
@@ -104,13 +123,13 @@ class VisitScreenViewController: UIViewController {
     private func renderVisitCards() {
         // Limpa os subviews antigos
         nextVisitStack.subviews.forEach { $0.removeFromSuperview() }
-
+        
         if visitViewModel.numberOfVisits() == 0 {
             let label = UILabel()
             label.text = "Você ainda não tem visitas agendadas"
             label.font = UIFont.systemFont(ofSize: 16, weight: .medium)
             label.textAlignment = .center
-            label.textColor = UIColor(named: "GreenDark1")
+            label.textColor = UIColor(named: "Green4")
             nextVisitStack.addSubview(label)
             label.translatesAutoresizingMaskIntoConstraints = false
             NSLayoutConstraint.activate([
@@ -124,10 +143,10 @@ class VisitScreenViewController: UIViewController {
             stack.alignment = .center
             stack.distribution = .equalSpacing
             stack.translatesAutoresizingMaskIntoConstraints = false
-
+            
             let visitCount = min(4, visitViewModel.numberOfVisits())
             let now = Date()
-
+            
             for index in 0..<visitCount {
                 if let (day, date, month) = visitViewModel.formattedVisitAbbreviated(at: index),
                    let visit = visitViewModel.visit(at: index),
@@ -138,7 +157,7 @@ class VisitScreenViewController: UIViewController {
                     stack.addArrangedSubview(card)
                 }
             }
-
+            
             nextVisitStack.addSubview(stack)
             NSLayoutConstraint.activate([
                 stack.centerXAnchor.constraint(equalTo: nextVisitStack.centerXAnchor),
@@ -146,7 +165,7 @@ class VisitScreenViewController: UIViewController {
             ])
         }
     }
-
+    
     private func makeVisitCard(day: String, date: String, month: String, color: UIColor, index: Int) -> UIView {
         let card = UIView()
         card.translatesAutoresizingMaskIntoConstraints = false
@@ -174,37 +193,37 @@ class VisitScreenViewController: UIViewController {
         card.addSubview(dateLabel)
         card.addSubview(monthLabel)
         NSLayoutConstraint.activate([
-          card.widthAnchor.constraint(equalToConstant: 73),
-          card.heightAnchor.constraint(equalToConstant: 92),
-          dateLabel.centerYAnchor.constraint(equalTo: card.centerYAnchor),
-          dateLabel.centerXAnchor.constraint(equalTo: card.centerXAnchor),
-          dayLabel.bottomAnchor.constraint(equalTo: dateLabel.topAnchor, constant: -6),
-          dayLabel.centerXAnchor.constraint(equalTo: card.centerXAnchor),
-          monthLabel.topAnchor.constraint(equalTo: dateLabel.bottomAnchor, constant: 6),
-          monthLabel.centerXAnchor.constraint(equalTo: card.centerXAnchor)
+            card.widthAnchor.constraint(equalToConstant: 73),
+            card.heightAnchor.constraint(equalToConstant: 92),
+            dateLabel.centerYAnchor.constraint(equalTo: card.centerYAnchor),
+            dateLabel.centerXAnchor.constraint(equalTo: card.centerXAnchor),
+            dayLabel.bottomAnchor.constraint(equalTo: dateLabel.topAnchor, constant: -6),
+            dayLabel.centerXAnchor.constraint(equalTo: card.centerXAnchor),
+            monthLabel.topAnchor.constraint(equalTo: dateLabel.bottomAnchor, constant: 6),
+            monthLabel.centerXAnchor.constraint(equalTo: card.centerXAnchor)
         ])
         let tapGesture = UITapGestureRecognizer(target: self, action: #selector(visitCardTapped(_:)))
-          card.addGestureRecognizer(tapGesture)
-          card.isUserInteractionEnabled = true
-          card.tag = index
+        card.addGestureRecognizer(tapGesture)
+        card.isUserInteractionEnabled = true
+        card.tag = index
         return card
-      }
-      @objc private func visitCardTapped(_ gesture: UITapGestureRecognizer) {
+    }
+    @objc private func visitCardTapped(_ gesture: UITapGestureRecognizer) {
         guard let cardView = gesture.view else { return }
         let index = cardView.tag
         guard let visit = visitViewModel.visit(at: index) else { return }
         let editVC = EditVisitViewController()
         editVC.visit = visit // :marca_de_verificação_branca: Passe a visita para a próxima tela
         navigationController?.pushViewController(editVC, animated: true)
-      }
-
-
+    }
+    
+    
     
     private func createNextVisitHeader() -> UIStackView {
         let label = UILabel()
         label.text = "Próximas visitas"
         label.font = UIFont.systemFont(ofSize: 22, weight: .semibold)
-        label.textColor = UIColor(named: "GreenDark2")
+        label.textColor = UIColor(named: "Green5")
         
         let stack = UIStackView(arrangedSubviews: [label, addVisitButton])
         stack.axis = .horizontal
@@ -217,14 +236,14 @@ class VisitScreenViewController: UIViewController {
     
     private let nextVisitStack: UIView = {
         let container = UIView()
-        container.backgroundColor = UIColor(named: "GreenLight1")
+        container.backgroundColor = UIColor(named: "Green1")
         container.layer.cornerRadius = 20
         container.layer.masksToBounds = true
         
         let titleLabel = UILabel()
         titleLabel.text = "Agende sua primeira visita"
         titleLabel.font = UIFont.systemFont(ofSize: 20, weight: .semibold)
-        titleLabel.textColor = UIColor(named: "GreenDark1")
+        titleLabel.textColor = UIColor(named: "Green4")
         titleLabel.textAlignment = .center
         
         container.addSubview(titleLabel)
@@ -239,87 +258,88 @@ class VisitScreenViewController: UIViewController {
     
     private func createTipButton(title: String, imageName: String, isSystemImage: Bool = true, action: Selector) -> UIButton {
         let button = UIButton(type: .system)
-        button.backgroundColor = UIColor(named: "GreenLight1")
+        button.backgroundColor = UIColor(named: "Green1")
         button.layer.cornerRadius = 16
         button.translatesAutoresizingMaskIntoConstraints = false
         button.widthAnchor.constraint(equalToConstant: 150).isActive = true
         button.heightAnchor.constraint(equalToConstant: 131).isActive = true
-
+        
         let image = isSystemImage ? UIImage(systemName: imageName) : UIImage(named: imageName)
         let imageView = UIImageView(image: image)
-        imageView.tintColor = UIColor(named: "GreenDark2")
+        imageView.tintColor = UIColor(named: "Yellow5")
         imageView.contentMode = .scaleAspectFit
         imageView.translatesAutoresizingMaskIntoConstraints = false
         imageView.heightAnchor.constraint(equalToConstant: 70).isActive = true
-
+        
+        
         let titleLabel = UILabel()
         titleLabel.text = title
         titleLabel.font = UIFont.systemFont(ofSize: 14, weight: .semibold)
-        titleLabel.textColor = UIColor(named: "GreenDark2")
+        titleLabel.textColor = UIColor(named: "Yellow5")
         titleLabel.textAlignment = .center
         titleLabel.numberOfLines = 2
-
+        
         let stack = UIStackView(arrangedSubviews: [imageView, titleLabel])
         stack.axis = .vertical
         stack.alignment = .center
         stack.spacing = 8
         stack.translatesAutoresizingMaskIntoConstraints = false
-
+        
         button.addSubview(stack)
         NSLayoutConstraint.activate([
             stack.centerXAnchor.constraint(equalTo: button.centerXAnchor),
             stack.centerYAnchor.constraint(equalTo: button.centerYAnchor)
         ])
-
+        
         button.addTarget(self, action: action, for: .touchUpInside)
-
+        
         return button
     }
     
     private let tipsLabel: UILabel = {
         let label = UILabel()
-            label.text = "Dicas para uma visita tranquila"
-            label.font = UIFont.systemFont(ofSize: 22, weight: .semibold)
-            label.textColor = UIColor(named: "GreenDark2")
-            return label
-        }()
+        label.text = "Dicas para uma visita tranquila"
+        label.font = UIFont.systemFont(ofSize: 22, weight: .semibold)
+        label.textColor = UIColor(named: "Green5")
+        return label
+    }()
     
     private lazy var tipsStack: UIView = {
         let container = UIView()
         container.backgroundColor = UIColor(named: "White")
-           container.layer.cornerRadius = 20
-           container.layer.masksToBounds = true
-           container.layer.shadowColor = UIColor.black.cgColor
-           container.layer.shadowOffset = CGSize(width: 0, height: 4)
-           container.layer.shadowOpacity = 0.1
-           container.layer.shadowRadius = 6
-
+        container.layer.cornerRadius = 20
+        container.layer.masksToBounds = true
+        container.layer.shadowColor = UIColor.black.cgColor
+        container.layer.shadowOffset = CGSize(width: 0, height: 4)
+        container.layer.shadowOpacity = 0.1
+        container.layer.shadowRadius = 6
+        
         let foodButton = createTipButton(title: "Alimentação", imageName: "Fruits", isSystemImage: false, action: #selector(openFood))
-        foodButton.backgroundColor = UIColor(named: "YellowLight2")
+        foodButton.backgroundColor = UIColor(named: "Yellow2")
         let hygieneButton = createTipButton(title: "Higiene", imageName: "Higiene", isSystemImage: false, action: #selector(openHygiene))
-        hygieneButton.backgroundColor = UIColor(named: "BlueMid")
-
+        hygieneButton.backgroundColor = UIColor(named: "Blue3")
+        
         let buttonStack = UIStackView(arrangedSubviews: [foodButton, hygieneButton])
         buttonStack.axis = .horizontal
         buttonStack.spacing = 20
         buttonStack.distribution = .fillEqually
         buttonStack.alignment = .center
         
-
+        
         container.addSubview(buttonStack)
         buttonStack.translatesAutoresizingMaskIntoConstraints = false
-
+        
         NSLayoutConstraint.activate([
             buttonStack.centerXAnchor.constraint(equalTo: container.centerXAnchor),
             buttonStack.centerYAnchor.constraint(equalTo: container.centerYAnchor)
         ])
-
+        
         return container
     }()
     
     override func viewDidLoad() {
         super.viewDidLoad()
-        view.backgroundColor = UIColor(named: "GreenLight2")
+        view.backgroundColor = UIColor(named: "Green2")
         setupUI()
         
         let storedName = UserDefaults.standard.string(forKey: "userName") ?? ""
@@ -331,6 +351,33 @@ class VisitScreenViewController: UIViewController {
         locationManager.requestLocation()
         
         dateText = getFormattedShortDate()
+        
+        stackView.axis = .horizontal
+        stackView.spacing = 10
+        stackView.distribution = .fillEqually
+        
+        let daysOfWeek = ["S", "T", "Q", "Q", "S", "S", "D"]
+        
+        for (index, day) in daysOfWeek.enumerated() {
+            let button = UIButton(type: .system)
+            button.setTitle(day, for: .normal)
+            button.tag = index
+            button.addTarget(self, action: #selector(dayButtonTapped(_:)), for: .touchUpInside)
+            
+            // Personalização visual
+            button.backgroundColor = UIColor(named: "Green4")
+            button.setTitleColor(.white, for: .normal)
+            button.layer.cornerRadius = 8
+            button.clipsToBounds = true
+            
+            // ✅ Adiciona o botão ao array dayButtons
+            dayButtons.append(button)
+            
+            // ✅ Adiciona o botão ao stackView
+            stackView.addArrangedSubview(button)
+        }
+        
+        dayButtonTapped(dayButtons[0])
 
     }
     
@@ -342,6 +389,8 @@ class VisitScreenViewController: UIViewController {
         view.addSubview(nextVisitStack)
         view.addSubview(tipsLabel)
         view.addSubview(tipsStack)
+        view.addSubview(stackView)
+        view.addSubview(imageView)
         
         greetingLabel.translatesAutoresizingMaskIntoConstraints = false
         textLabel.translatesAutoresizingMaskIntoConstraints = false
@@ -350,18 +399,32 @@ class VisitScreenViewController: UIViewController {
         nextVisitLabel.translatesAutoresizingMaskIntoConstraints = false
         tipsLabel.translatesAutoresizingMaskIntoConstraints = false
         tipsStack.translatesAutoresizingMaskIntoConstraints = false
+        imageView.translatesAutoresizingMaskIntoConstraints = false
+        stackView.translatesAutoresizingMaskIntoConstraints = false
         
         NSLayoutConstraint.activate([
-            greetingLabel.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 20),
-            greetingLabel.centerXAnchor.constraint(equalTo: view.centerXAnchor),
+            greetingLabel.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 10),
+            greetingLabel.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 20),
+            greetingLabel.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -20),
             
-            textLabel.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant:75),
-            textLabel.centerXAnchor.constraint(equalTo: view.centerXAnchor),
+            textLabel.topAnchor.constraint(equalTo: greetingLabel.bottomAnchor, constant:5),
+            textLabel.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 20),
+            textLabel.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -20),
             
-            infoLabel.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 120),
-            infoLabel.centerXAnchor.constraint(equalTo: view.centerXAnchor),
+            infoLabel.topAnchor.constraint(equalTo: textLabel.bottomAnchor, constant: 10),
+            infoLabel.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 20),
+            infoLabel.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -20),
             
-            nextVisitLabel.topAnchor.constraint(equalTo: infoLabel.bottomAnchor, constant: 30),
+            imageView.topAnchor.constraint(equalTo: infoLabel.bottomAnchor, constant: 10),
+            imageView.centerXAnchor.constraint(equalTo: view.centerXAnchor),
+            imageView.widthAnchor.constraint(equalToConstant: 350),  // Definir tamanho da imagem
+            imageView.heightAnchor.constraint(equalToConstant: 150),
+            
+            stackView.topAnchor.constraint(equalTo: imageView.bottomAnchor, constant: 20),
+            stackView.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 20),
+            stackView.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -20),
+            
+            nextVisitLabel.topAnchor.constraint(equalTo: stackView.bottomAnchor, constant: 30),
             nextVisitLabel.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 20),
             nextVisitLabel.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -20),
             
@@ -383,16 +446,40 @@ class VisitScreenViewController: UIViewController {
         ])
     }
     
+    @objc func dayButtonTapped(_ sender: UIButton) {
+        // Array com as imagens para cada dia da semana
+        let images = [
+            UIImage(named: "RushTime1"),   // Domingo
+            UIImage(named: "RushTime2"),   // Segunda-feira
+            UIImage(named: "RushTime3"),   // Terça-feira
+            UIImage(named: "RushTime4"),  // Quarta-feira
+            UIImage(named: "RushTime5"),  // Quinta-feira
+            UIImage(named: "RushTime6"),  // Sexta-feira
+            UIImage(named: "RushTime7")    // Sábado
+        ]
+        
+        // Usar o índice do botão (tag) para acessar a imagem correspondente
+        
+        imageView.image = images[sender.tag]
+        
+        for button in dayButtons {
+            button.backgroundColor = UIColor(named: "Green4")
+                button.setTitleColor(.white, for: .normal)
+            }
+            
+            sender.backgroundColor = .white
+            sender.setTitleColor(.black, for: .normal)
+    }
     
     @objc func openAddVisit() {
         let addVC = AddVisitViewController()
         addVC.modalPresentationStyle = .fullScreen
-
+        
         // Passa os dados da tela atual para a nova tela
         addVC.locationText = self.locationText
         addVC.dateText = self.dateText
         addVC.temperatureText = self.temperatureText
-
+        
         present(addVC, animated: true)
     }
     
@@ -447,7 +534,7 @@ class VisitScreenViewController: UIViewController {
     private func updateInfoLabel() {
         if let loc = locationText, let date = dateText, let temp = temperatureText {
             infoLabel.text = "\(loc) \(date) | \(temp)"
-            infoLabel.textColor = UIColor(named: "GreenDark2")
+            infoLabel.textColor = UIColor(named: "Green5")
         }
     }
 }
@@ -462,7 +549,7 @@ extension VisitScreenViewController: CLLocationManagerDelegate {
     func locationManager(_ manager: CLLocationManager, didFailWithError error: Error) {
         print("Erro de localização:", error)
         infoLabel.text = "Erro ao obter localização"
-        infoLabel.textColor = UIColor(named: "GreenDark2")
+        infoLabel.textColor = UIColor(named: "Green5")
     }
 }
 

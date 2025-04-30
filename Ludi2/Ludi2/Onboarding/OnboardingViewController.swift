@@ -31,11 +31,11 @@ class OnboardingViewController: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        view.backgroundColor = UIColor(named: "GreenLight1") ?? .systemGreen
+        view.backgroundColor = UIColor(named: "Green2") ?? .systemGreen
         setupUI()
         setupConstraints()
         navigationItem.backBarButtonItem = UIBarButtonItem(title: "Voltar", style: .plain, target: nil, action: nil)
-        navigationController?.navigationBar.tintColor = UIColor(named: "GreenDark2")
+        navigationController?.navigationBar.tintColor = UIColor(named: "Green5")
         
     }
     
@@ -43,7 +43,7 @@ class OnboardingViewController: UIViewController {
         titleLabel.numberOfLines = 0
         titleLabel.textAlignment = .center
         titleLabel.font = FontHelper.roundedFont(weight: .bold, size: 34)
-        titleLabel.textColor = UIColor(named: "GreenDark2") ?? .white
+        titleLabel.textColor = UIColor(named: "Green5") ?? .white
         titleLabel.text = viewModel.titleLines.joined(separator: "\n")
 
         imageView.image = viewModel.image
@@ -51,21 +51,21 @@ class OnboardingViewController: UIViewController {
 
         messageLabel.text = viewModel.message
         messageLabel.font = FontHelper.roundedFont(textStyle: .body, weight: .medium, size: 15)
-        messageLabel.textColor = UIColor(named: "GreenDark2") ?? .white
+        messageLabel.textColor = UIColor(named: "Green5") ?? .white
         messageLabel.numberOfLines = 0
         messageLabel.textAlignment = .left
 
         nextButton.setTitle("Próximo", for: .normal)
-        nextButton.setTitleColor(UIColor(named: "GreenLight1"), for: .normal)
+        nextButton.setTitleColor(UIColor(named: "Green2"), for: .normal)
         nextButton.titleLabel?.font = FontHelper.roundedFont(textStyle: .body, weight: .semibold, size: 17)
-        nextButton.backgroundColor = UIColor(named: "GreenDark2")
+        nextButton.backgroundColor = UIColor(named: "Green5")
         nextButton.layer.cornerRadius = 10
         nextButton.addTarget(self, action: #selector(nextTapped), for: .touchUpInside)
 
         pageControl.numberOfPages = viewModel.totalPages
         pageControl.currentPage = viewModel.currentPage
-        pageControl.pageIndicatorTintColor = UIColor(named: "GreenDark2")?.withAlphaComponent(0.3)
-        pageControl.currentPageIndicatorTintColor = UIColor(named: "GreenDark2") ?? .white
+        pageControl.pageIndicatorTintColor = UIColor(named: "Green5")?.withAlphaComponent(0.3)
+        pageControl.currentPageIndicatorTintColor = UIColor(named: "Green5") ?? .white
         pageControl.isUserInteractionEnabled = false
 
         [titleLabel, imageView, messageLabel, pageControl, nextButton].forEach { view.addSubview($0) }

@@ -11,14 +11,14 @@ import UserNotifications
 
 class EditVisitViewController: UIViewController {
     
-    var visit: Visit? // ✅ Recebe a visita passada
+    var visit: Visit? 
     
     let visitViewModel = VisitScreenViewModel()
     var locationText: String?
     var dateText: String?
     var temperatureText: String?
     var selectedNotificationOffset: TimeInterval?
-    var selectedDateAndTime: Date?  // Variável para armazenar a data e hora combinadas
+    var selectedDateAndTime: Date?
     
     private let infoLabel: UILabel = {
         let label = UILabel()
@@ -50,14 +50,14 @@ class EditVisitViewController: UIViewController {
     }()
     
     
-//    private let editButton: UIButton = {
-//        let button = UIButton(type: .system)
-//        button.setTitle("Editar", for: .normal)
-//        button.setTitleColor(UIColor(named: "Black"), for: .normal)
-//        button.addTarget(self, action: #selector(saveVisit), for: .touchUpInside)
-//        button.translatesAutoresizingMaskIntoConstraints = false
-//        return button
-//    }()
+    private let editButton: UIButton = {
+        let button = UIButton(type: .system)
+        button.setTitle("Editar", for: .normal)
+        button.setTitleColor(UIColor(named: "Black"), for: .normal)
+        button.addTarget(self, action: #selector(saveVisit), for: .touchUpInside)
+        button.translatesAutoresizingMaskIntoConstraints = false
+        return button
+    }()
     
     private let locationLabel: UILabel = {
         let label = UILabel()
@@ -96,7 +96,7 @@ class EditVisitViewController: UIViewController {
         label.text = "O que levar"
         label.font = UIFont.systemFont(ofSize: 22, weight: .semibold)
         label.textAlignment = .center
-        label.textColor = UIColor(named: "GreenDark2")
+        label.textColor = UIColor(named: "Green5")
         label.translatesAutoresizingMaskIntoConstraints = false
         return label
     }()
@@ -105,8 +105,8 @@ class EditVisitViewController: UIViewController {
         let button = UIButton(type: .system)
         button.setTitle("Excluir visita", for: .normal)
         button.setTitleColor(.white, for: .normal)
-        button.backgroundColor = UIColor(named: "GreenDark1")
-        button.layer.cornerRadius = 12
+        button.backgroundColor = UIColor(named: "Green5")
+        button.layer.cornerRadius = 10
         button.titleLabel?.font = UIFont.boldSystemFont(ofSize: 16)
         button.translatesAutoresizingMaskIntoConstraints = false
         button.addTarget(self, action: #selector(deleteVisit), for: .touchUpInside)
@@ -116,7 +116,7 @@ class EditVisitViewController: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
-        view.backgroundColor = UIColor(named: "GreenLight2")
+        view.backgroundColor = UIColor(named: "Green2")
         setupUI()
         
         locationLabel.text = locationText ?? "Recife, PE"
