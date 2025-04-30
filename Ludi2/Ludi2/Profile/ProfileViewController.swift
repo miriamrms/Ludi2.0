@@ -44,17 +44,14 @@ class ProfileViewController: UIViewController {
     private let favoritesHeaderView = UIView()
     private let favoritesTitleLabelWithArrow = UILabel()
     private let favoritesArrowImageView = UIImageView()
-    
+
     private let cardColors: [UIColor] = [
-        UIColor(named: "Blue3") ?? .systemBlue,
-        UIColor(named: "Yellow2") ?? .systemYellow,
-        UIColor(named: "Red2") ?? .systemRed,
-        UIColor(named: "Orange3") ?? .systemOrange
+        UIColor(named: "Blue3")?.resolvedColor(with: UITraitCollection(userInterfaceStyle: .light)) ?? .systemBlue,
+        UIColor(named: "Yellow2")?.resolvedColor(with: UITraitCollection(userInterfaceStyle: .light)) ?? .systemYellow,
+        UIColor(named: "Red2")?.resolvedColor(with: UITraitCollection(userInterfaceStyle: .light)) ?? .systemRed,
+        UIColor(named: "Orange3")?.resolvedColor(with: UITraitCollection(userInterfaceStyle: .light)) ?? .systemOrange
     ]
-    
-    
-    
-    
+
     // Loading my view and calling some functions that will compose my profile
     override func viewDidLoad() {
         
@@ -576,19 +573,19 @@ class ProfileViewController: UIViewController {
         let dayLabel = UILabel()
         dayLabel.text = day
         dayLabel.font = UIFont.systemFont(ofSize: 14, weight: .semibold)
-        dayLabel.textColor = UIColor(named: "Black") ?? .black
+        dayLabel.textColor = UIColor(named: "Black")?.resolvedColor(with: UITraitCollection(userInterfaceStyle: .light)) ?? .black
         dayLabel.translatesAutoresizingMaskIntoConstraints = false
         
         let dateLabel = UILabel()
         dateLabel.text = date
         dateLabel.font = UIFont.boldSystemFont(ofSize: 22)
-        dateLabel.textColor = UIColor(named: "Black") ?? .black
+        dateLabel.textColor = UIColor(named: "Black")?.resolvedColor(with: UITraitCollection(userInterfaceStyle: .light)) ?? .black
         dateLabel.translatesAutoresizingMaskIntoConstraints = false
         
         let monthLabel = UILabel()
         monthLabel.text = month
         monthLabel.font = UIFont.systemFont(ofSize: 13)
-        monthLabel.textColor = UIColor(named: "Black") ?? .black
+        monthLabel.textColor = UIColor(named: "Black")?.resolvedColor(with: UITraitCollection(userInterfaceStyle: .light)) ?? .black
         monthLabel.translatesAutoresizingMaskIntoConstraints = false
         
         // Add to card
@@ -637,7 +634,7 @@ class ProfileViewController: UIViewController {
         let titleLabel = UILabel()
         titleLabel.text = title
         titleLabel.font = FontHelper.roundedFont(weight: .bold, size: 14)
-        titleLabel.textColor = UIColor(named: "Black") ?? .black
+        titleLabel.textColor = UIColor(named: "Black")?.resolvedColor(with: UITraitCollection(userInterfaceStyle: .light)) ?? .black
         titleLabel.textAlignment = .center
         titleLabel.numberOfLines = 2
         titleLabel.lineBreakMode = .byWordWrapping
@@ -645,7 +642,7 @@ class ProfileViewController: UIViewController {
         let subtitleLabel = UILabel()
         subtitleLabel.text = subtitle
         subtitleLabel.font = FontHelper.roundedFont(size: 13)
-        subtitleLabel.textColor = UIColor(named: "Black") ?? .black
+        subtitleLabel.textColor = UIColor(named: "Black")?.resolvedColor(with: UITraitCollection(userInterfaceStyle: .light)) ?? .black
         subtitleLabel.textAlignment = .center
         subtitleLabel.numberOfLines = 2
         subtitleLabel.lineBreakMode = .byWordWrapping
@@ -657,7 +654,7 @@ class ProfileViewController: UIViewController {
         stack.translatesAutoresizingMaskIntoConstraints = false
         
         let card = UIView()
-        card.backgroundColor = UIColor(named: "Red2") ?? .systemRed
+        card.backgroundColor =  UIColor(named: "Red2")?.resolvedColor(with: UITraitCollection(userInterfaceStyle: .light)) ?? .red
         card.layer.cornerRadius = 12
         card.translatesAutoresizingMaskIntoConstraints = false
         
