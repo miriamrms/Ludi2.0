@@ -92,7 +92,7 @@ class OnboardingViewController: UIViewController {
             messageLabel.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 20),
             messageLabel.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -20),
 
-            pageControl.topAnchor.constraint(equalTo: messageLabel.bottomAnchor, constant: 30),
+            pageControl.topAnchor.constraint(equalTo: nextButton.bottomAnchor, constant: -110),
             pageControl.centerXAnchor.constraint(equalTo: view.centerXAnchor),
 
             nextButton.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor, constant: -30),

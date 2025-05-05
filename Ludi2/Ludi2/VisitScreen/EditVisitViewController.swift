@@ -134,13 +134,12 @@ class EditVisitViewController: UIViewController {
     private func setupUI() {
         
         view.addSubview(topBar)
-//        topBar.addSubview(editButton)
+        topBar.addSubview(editButton)
         
         // Card central
         view.addSubview(backgroundCard)
         view.addSubview(deleteButton)
         
-        // Coloca as labels de localização, data e temperatura lado a lado
         let weatherStackView = UIStackView(arrangedSubviews: [locationLabel, dateLabel, temperatureLabel])
         weatherStackView.axis = .horizontal
         weatherStackView.spacing = 20
@@ -168,8 +167,9 @@ class EditVisitViewController: UIViewController {
             topBar.trailingAnchor.constraint(equalTo: view.trailingAnchor),
             topBar.heightAnchor.constraint(equalToConstant: 120),
             
-//            editButton.trailingAnchor.constraint(equalTo: topBar.trailingAnchor, constant: -15),
-//            editButton.centerYAnchor.constraint(equalTo: topBar.centerYAnchor),
+//            editButton.topAnchor.constraint(equalTo: topBar.topAnchor, constant: 40),
+            editButton.centerYAnchor.constraint(equalTo: topBar.centerYAnchor, constant: 15),
+            editButton.trailingAnchor.constraint(equalTo: topBar.trailingAnchor, constant: -25),
             
             
             backgroundCard.topAnchor.constraint(equalTo: topBar.bottomAnchor, constant: -20),
