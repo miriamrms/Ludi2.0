@@ -17,10 +17,19 @@ class VisitScreenViewController: UIViewController {
     private var dateText: String?
     private var temperatureText: String?
     private let visitViewModel = VisitViewModel()
-    private let cardColors: [UIColor] = [.systemBlue, .systemRed, .systemPink, .systemOrange]
+    private let cardColors: [UIColor] = [
+        UIColor(named: "Blue3") ?? .systemBlue,
+        UIColor(named: "Yellow2") ?? .systemYellow,
+        UIColor(named: "Red2") ?? .systemRed,
+        UIColor(named: "Orange3") ?? .systemOrange
+    ]
     private let stackView = UIStackView()
     private let RushImage = UIImageView()
     var dayButtons: [UIButton] = []
+    let scrollView = UIScrollView()
+    let contentView = UIView()
+
+    
     
     private let greetingLabel: UILabel = {
         let label = UILabel()
@@ -174,22 +183,25 @@ class VisitScreenViewController: UIViewController {
         card.backgroundColor = color
         card.layer.cornerRadius = 12
         card.layer.masksToBounds = true
-        // Labels
-        let dayLabel = UILabel()
+        
+        let dayLabel = UILabel() //ajeita as cores do card
         dayLabel.text = day
         dayLabel.font = UIFont.systemFont(ofSize: 14, weight: .semibold)
-        dayLabel.textColor = .white
+        dayLabel.textColor = UIColor(named: "Black") ?? .black
         dayLabel.translatesAutoresizingMaskIntoConstraints = false
+        
         let dateLabel = UILabel()
         dateLabel.text = date
         dateLabel.font = UIFont.boldSystemFont(ofSize: 22)
-        dateLabel.textColor = .white
+        dateLabel.textColor = UIColor(named: "Black") ?? .black
         dateLabel.translatesAutoresizingMaskIntoConstraints = false
+        
         let monthLabel = UILabel()
         monthLabel.text = month
         monthLabel.font = UIFont.systemFont(ofSize: 13)
-        monthLabel.textColor = .white
+        monthLabel.textColor = UIColor(named: "Black") ?? .black
         monthLabel.translatesAutoresizingMaskIntoConstraints = false
+        
         // Add to card
         card.addSubview(dayLabel)
         card.addSubview(dateLabel)
@@ -197,10 +209,13 @@ class VisitScreenViewController: UIViewController {
         NSLayoutConstraint.activate([
             card.widthAnchor.constraint(equalToConstant: 73),
             card.heightAnchor.constraint(equalToConstant: 92),
+            
             dateLabel.centerYAnchor.constraint(equalTo: card.centerYAnchor),
             dateLabel.centerXAnchor.constraint(equalTo: card.centerXAnchor),
+            
             dayLabel.bottomAnchor.constraint(equalTo: dateLabel.topAnchor, constant: -6),
             dayLabel.centerXAnchor.constraint(equalTo: card.centerXAnchor),
+            
             monthLabel.topAnchor.constraint(equalTo: dateLabel.bottomAnchor, constant: 6),
             monthLabel.centerXAnchor.constraint(equalTo: card.centerXAnchor)
         ])
@@ -338,6 +353,67 @@ class VisitScreenViewController: UIViewController {
         
         return container
     }()
+    
+    private func makeVisitsSection() -> UIView {
+        let container = RoundedGreenSquareView()
+        container.translatesAutoresizingMaskIntoConstraints = false
+        container.heightAnchor.constraint(equalToConstant: 110).isActive = true
+        
+        // Scroll View
+        let scrollView = UIScrollView() // scroll dos cards
+        scrollView.translatesAutoresizingMaskIntoConstraints = false
+        scrollView.showsHorizontalScrollIndicator = false
+        scrollView.showsVerticalScrollIndicator = false
+        scrollView.alwaysBounceHorizontal = true
+        scrollView.alwaysBounceVertical = false
+        scrollView.isScrollEnabled = true
+        scrollView.isDirectionalLockEnabled = true
+        
+        container.addSubview(scrollView)
+        
+        NSLayoutConstraint.activate([
+            scrollView.topAnchor.constraint(equalTo: container.topAnchor),
+            scrollView.leadingAnchor.constraint(equalTo: container.leadingAnchor),
+            scrollView.trailingAnchor.constraint(equalTo: container.trailingAnchor),
+            scrollView.bottomAnchor.constraint(equalTo: container.bottomAnchor)
+        ])
+        
+        // Stack View dentro do ScrollView
+        let cardsStack = UIStackView()
+        cardsStack.axis = .horizontal
+        cardsStack.alignment = .center
+        cardsStack.distribution = .equalSpacing
+        cardsStack.spacing = 12
+        cardsStack.translatesAutoresizingMaskIntoConstraints = false
+        
+        scrollView.addSubview(cardsStack)
+        
+        NSLayoutConstraint.activate([
+            cardsStack.centerYAnchor.constraint(equalTo: scrollView.centerYAnchor),
+            cardsStack.leadingAnchor.constraint(equalTo: scrollView.leadingAnchor, constant: 12),
+            cardsStack.trailingAnchor.constraint(equalTo: scrollView.trailingAnchor, constant: -12),
+            cardsStack.heightAnchor.constraint(equalTo: scrollView.heightAnchor)
+        ])
+        
+        let visitCount = visitViewModel.numberOfVisits()
+        let now = Date()
+        
+        for index in 0..<visitCount {
+            if let (day, date, month) = visitViewModel.formattedVisitAbbreviated(at: index),
+               let visit = visitViewModel.visit(at: index),
+               let visitDate = visit.date {
+                
+                let isPast = visitDate < Calendar.current.startOfDay(for: now)
+                let color: UIColor = isPast ? .systemGray : cardColors[index % cardColors.count]
+                
+                let card = makeVisitCard(day: day, date: date, month: month, color: color, index: index)
+                cardsStack.addArrangedSubview(card)
+            }
+        }
+        
+        return container
+    }
+
     
     override func viewDidLoad() {
         super.viewDidLoad()
