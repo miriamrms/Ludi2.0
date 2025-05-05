@@ -46,6 +46,7 @@ class PlaceDetailViewController: UIViewController, UIPageViewControllerDataSourc
             UIFontDescriptor.AttributeName.traits: traits
         ])
         titlelbl.font = UIFont(descriptor: roundedWithWeight, size: 15)
+        titlelbl.textColor = .green5
         titlelbl.numberOfLines = 0
         titlelbl.translatesAutoresizingMaskIntoConstraints = false
         return titlelbl
@@ -63,7 +64,7 @@ class PlaceDetailViewController: UIViewController, UIPageViewControllerDataSourc
             UIFontDescriptor.AttributeName.traits: traits
         ])
         desclbl.font = UIFont(descriptor: descWithWeight, size: 13)
-        desclbl.textColor = .gray
+        desclbl.textColor = .green5
         desclbl.numberOfLines = 3
         desclbl.translatesAutoresizingMaskIntoConstraints = false
         return desclbl
@@ -79,11 +80,11 @@ class PlaceDetailViewController: UIViewController, UIPageViewControllerDataSourc
     // MARK: – Page Container
     private let pageContainerView: UIView = {
         let rect = UIView()
-        rect.backgroundColor = .white
+        rect.backgroundColor = .green1
         rect.layer.cornerRadius = 10
         rect.layer.masksToBounds = true
         rect.layer.borderWidth = 1.0 / UIScreen.main.scale
-        rect.layer.borderColor = UIColor.greenLight3.cgColor
+        rect.layer.borderColor = UIColor.green3.cgColor
         rect.translatesAutoresizingMaskIntoConstraints = false
         return rect
     }()
@@ -118,7 +119,7 @@ class PlaceDetailViewController: UIViewController, UIPageViewControllerDataSourc
     // MARK: - Lifecycle
     override func viewDidLoad() {
         super.viewDidLoad()
-        view.backgroundColor = .systemBackground
+        view.backgroundColor = .green2
         
         navigationItem.rightBarButtonItem = UIBarButtonItem(
             barButtonSystemItem: .done,
@@ -202,7 +203,7 @@ class PlaceDetailViewController: UIViewController, UIPageViewControllerDataSourc
     private func makePage(for activity: Activity) -> UIViewController {
         let placeName = self.place.name
         let vc = UIViewController()
-        vc.view.backgroundColor = .white
+        vc.view.backgroundColor = .green1
         
         let heartButton: CustomButton = {
             let heart = CustomButton(type: .custom)
