@@ -101,7 +101,7 @@ class ExploreViewController: UIViewController {
         let detailVC = PlaceDetailViewController()
         detailVC.place = place
         
-        detailVC.view.backgroundColor = .greenLight2
+        detailVC.view.backgroundColor = .green2
         
         if let sheet = detailVC.sheetPresentationController {
                 // identificador unico para a altura pequena da sheet

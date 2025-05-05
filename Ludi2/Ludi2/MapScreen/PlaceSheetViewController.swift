@@ -209,8 +209,8 @@ class PlaceDetailViewController: UIViewController, UIPageViewControllerDataSourc
             let heart = CustomButton(type: .custom)
             //            let config = UIImage.SymbolConfiguration(pointSize: 29, weight: .semibold)
             //
-            let outline = UIImage(systemName: "heart")?.withTintColor(.greenDark2, renderingMode: .alwaysOriginal)
-            let filled  = UIImage(systemName: "heart.fill")?.withTintColor(.greenDark2, renderingMode: .alwaysOriginal)
+            let outline = UIImage(systemName: "heart")?.withTintColor(.green5, renderingMode: .alwaysOriginal)
+            let filled  = UIImage(systemName: "heart.fill")?.withTintColor(.green5, renderingMode: .alwaysOriginal)
             
             heart.setImage(outline, for: .normal)
             heart.setImage(filled,  for: .selected)
