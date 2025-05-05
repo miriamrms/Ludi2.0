@@ -46,7 +46,6 @@ class PlaceDetailViewController: UIViewController, UIPageViewControllerDataSourc
             UIFontDescriptor.AttributeName.traits: traits
         ])
         titlelbl.font = UIFont(descriptor: roundedWithWeight, size: 15)
-        
         titlelbl.numberOfLines = 0
         titlelbl.translatesAutoresizingMaskIntoConstraints = false
         return titlelbl
