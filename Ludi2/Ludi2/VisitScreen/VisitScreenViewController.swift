@@ -28,7 +28,7 @@ class VisitScreenViewController: UIViewController {
     var dayButtons: [UIButton] = []
     let scrollView = UIScrollView()
     let contentView = UIView()
-
+    
     
     
     private let greetingLabel: UILabel = {
@@ -413,7 +413,7 @@ class VisitScreenViewController: UIViewController {
         
         return container
     }
-
+    
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -456,74 +456,93 @@ class VisitScreenViewController: UIViewController {
         }
         
         dayButtonTapped(dayButtons[0])
-
+        
     }
     
     private func setupUI() {
-        view.addSubview(greetingLabel)
-        view.addSubview(infoLabel)
-        view.addSubview(textLabel)
-        view.addSubview(nextVisitLabel)
-        view.addSubview(nextVisitStack)
-        view.addSubview(tipsLabel)
-        view.addSubview(tipsStack)
-        view.addSubview(stackView)
-        view.addSubview(imageView)
+        view.addSubview(scrollView)
+        scrollView.addSubview(contentView)
+        contentView.addSubview(greetingLabel)
+        contentView.addSubview(textLabel)
+        contentView.addSubview(infoLabel)
+        contentView.addSubview(imageView)
+        contentView.addSubview(stackView)
+        contentView.addSubview(nextVisitLabel)
+        contentView.addSubview(nextVisitStack)
+        contentView.addSubview(tipsLabel)
+        contentView.addSubview(tipsStack)
         
         greetingLabel.translatesAutoresizingMaskIntoConstraints = false
         textLabel.translatesAutoresizingMaskIntoConstraints = false
         infoLabel.translatesAutoresizingMaskIntoConstraints = false
-        nextVisitStack.translatesAutoresizingMaskIntoConstraints = false
-        nextVisitLabel.translatesAutoresizingMaskIntoConstraints = false
-        tipsLabel.translatesAutoresizingMaskIntoConstraints = false
-        tipsStack.translatesAutoresizingMaskIntoConstraints = false
         imageView.translatesAutoresizingMaskIntoConstraints = false
         stackView.translatesAutoresizingMaskIntoConstraints = false
+        nextVisitLabel.translatesAutoresizingMaskIntoConstraints = false
+        nextVisitStack.translatesAutoresizingMaskIntoConstraints = false
+        tipsLabel.translatesAutoresizingMaskIntoConstraints = false
+        tipsStack.translatesAutoresizingMaskIntoConstraints = false
+        scrollView.translatesAutoresizingMaskIntoConstraints = false
+        contentView.translatesAutoresizingMaskIntoConstraints = false
+        
         
         NSLayoutConstraint.activate([
-            greetingLabel.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 10),
-            greetingLabel.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 20),
-            greetingLabel.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -20),
+            // scrollView constraints
+            scrollView.topAnchor.constraint(equalTo: view.topAnchor),
+            scrollView.bottomAnchor.constraint(equalTo: view.bottomAnchor),
+            scrollView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            scrollView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
             
-            textLabel.topAnchor.constraint(equalTo: greetingLabel.bottomAnchor, constant:5),
-            textLabel.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 20),
-            textLabel.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -20),
+            // contentView constraints
+            contentView.topAnchor.constraint(equalTo: scrollView.topAnchor),
+            contentView.bottomAnchor.constraint(equalTo: scrollView.bottomAnchor),
+            contentView.leadingAnchor.constraint(equalTo: scrollView.leadingAnchor),
+            contentView.trailingAnchor.constraint(equalTo: scrollView.trailingAnchor),
+            contentView.widthAnchor.constraint(equalTo: scrollView.widthAnchor), // Importante para scroll vertical
+            
+            // Element constraints
+            greetingLabel.topAnchor.constraint(equalTo: contentView.safeAreaLayoutGuide.topAnchor, constant: 10),
+            greetingLabel.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 20),
+            greetingLabel.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -20),
+            
+            textLabel.topAnchor.constraint(equalTo: greetingLabel.bottomAnchor, constant: 5),
+            textLabel.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 20),
+            textLabel.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -20),
             
             infoLabel.topAnchor.constraint(equalTo: textLabel.bottomAnchor, constant: 10),
-            infoLabel.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 20),
-            infoLabel.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -20),
+            infoLabel.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 20),
+            infoLabel.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -20),
             
             imageView.topAnchor.constraint(equalTo: infoLabel.bottomAnchor, constant: 10),
-            imageView.centerXAnchor.constraint(equalTo: view.centerXAnchor),
-            imageView.widthAnchor.constraint(equalToConstant: 350),  // Definir tamanho da imagem
+            imageView.centerXAnchor.constraint(equalTo: contentView.centerXAnchor),
+            imageView.widthAnchor.constraint(equalToConstant: 350),
             imageView.heightAnchor.constraint(equalToConstant: 150),
             
             stackView.topAnchor.constraint(equalTo: imageView.bottomAnchor, constant: 20),
-            stackView.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 20),
-            stackView.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -20),
+            stackView.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 20),
+            stackView.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -20),
             
             nextVisitLabel.topAnchor.constraint(equalTo: stackView.bottomAnchor, constant: 30),
-            nextVisitLabel.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 20),
-            nextVisitLabel.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -20),
-            
+            nextVisitLabel.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 20),
+            nextVisitLabel.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -20),
             
             nextVisitStack.topAnchor.constraint(equalTo: nextVisitLabel.bottomAnchor, constant: 30),
-            nextVisitStack.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 20),
-            nextVisitStack.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -20),
+            nextVisitStack.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 20),
+            nextVisitStack.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -20),
             nextVisitStack.heightAnchor.constraint(equalToConstant: 130),
             
             tipsLabel.topAnchor.constraint(equalTo: nextVisitStack.bottomAnchor, constant: 30),
-            tipsLabel.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 20),
-            tipsLabel.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -20),
+            tipsLabel.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 20),
+            tipsLabel.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -20),
             
             tipsStack.topAnchor.constraint(equalTo: tipsLabel.bottomAnchor, constant: 12),
-            tipsStack.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 20),
-            tipsStack.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -20),
+            tipsStack.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 20),
+            tipsStack.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -20),
             tipsStack.heightAnchor.constraint(equalToConstant: 172),
             
+            // Esta constraint é essencial para que o contentView saiba até onde se estender
+            tipsStack.bottomAnchor.constraint(equalTo: contentView.bottomAnchor, constant: -20)
         ])
     }
-    
     @objc func dayButtonTapped(_ sender: UIButton) {
         // Array com as imagens para cada dia da semana
         let images = [
@@ -542,11 +561,11 @@ class VisitScreenViewController: UIViewController {
         
         for button in dayButtons {
             button.backgroundColor = UIColor(named: "Green4")
-                button.setTitleColor(.white, for: .normal)
-            }
-            
-            sender.backgroundColor = .white
-            sender.setTitleColor(.black, for: .normal)
+            button.setTitleColor(.white, for: .normal)
+        }
+        
+        sender.backgroundColor = .white
+        sender.setTitleColor(.black, for: .normal)
     }
     
     @objc func openAddVisit() {
