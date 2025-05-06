@@ -6,27 +6,8 @@
 	objectVersion = 77;
 	objects = {
 
-/* Begin PBXContainerItemProxy section */
-		4FA577CB2D957E0C00456E12 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 4FA577AC2D957E0B00456E12 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 4FA577B32D957E0B00456E12;
-			remoteInfo = Ludi2;
-		};
-		4FA577D52D957E0C00456E12 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 4FA577AC2D957E0B00456E12 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 4FA577B32D957E0B00456E12;
-			remoteInfo = Ludi2;
-		};
-/* End PBXContainerItemProxy section */
-
 /* Begin PBXFileReference section */
 		4FA577B42D957E0B00456E12 /* Ludi2.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Ludi2.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		4FA577CA2D957E0C00456E12 /* Ludi2Tests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = Ludi2Tests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		4FA577D42D957E0C00456E12 /* Ludi2UITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = Ludi2UITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -68,20 +49,6 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		4FA577C72D957E0C00456E12 /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		4FA577D12D957E0C00456E12 /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -99,8 +66,6 @@
 			isa = PBXGroup;
 			children = (
 				4FA577B42D957E0B00456E12 /* Ludi2.app */,
-				4FA577CA2D957E0C00456E12 /* Ludi2Tests.xctest */,
-				4FA577D42D957E0C00456E12 /* Ludi2UITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -130,52 +95,6 @@
 			productReference = 4FA577B42D957E0B00456E12 /* Ludi2.app */;
 			productType = "com.apple.product-type.application";
 		};
-		4FA577C92D957E0C00456E12 /* Ludi2Tests */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = 4FA577E22D957E0C00456E12 /* Build configuration list for PBXNativeTarget "Ludi2Tests" */;
-			buildPhases = (
-				4FA577C62D957E0C00456E12 /* Sources */,
-				4FA577C72D957E0C00456E12 /* Frameworks */,
-				4FA577C82D957E0C00456E12 /* Resources */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-				4FA577CC2D957E0C00456E12 /* PBXTargetDependency */,
-			);
-			fileSystemSynchronizedGroups = (
-				4FA577CD2D957E0C00456E12 /* Ludi2Tests */,
-			);
-			name = Ludi2Tests;
-			packageProductDependencies = (
-			);
-			productName = Ludi2Tests;
-			productReference = 4FA577CA2D957E0C00456E12 /* Ludi2Tests.xctest */;
-			productType = "com.apple.product-type.bundle.unit-test";
-		};
-		4FA577D32D957E0C00456E12 /* Ludi2UITests */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = 4FA577E52D957E0C00456E12 /* Build configuration list for PBXNativeTarget "Ludi2UITests" */;
-			buildPhases = (
-				4FA577D02D957E0C00456E12 /* Sources */,
-				4FA577D12D957E0C00456E12 /* Frameworks */,
-				4FA577D22D957E0C00456E12 /* Resources */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-				4FA577D62D957E0C00456E12 /* PBXTargetDependency */,
-			);
-			fileSystemSynchronizedGroups = (
-				4FA577D72D957E0C00456E12 /* Ludi2UITests */,
-			);
-			name = Ludi2UITests;
-			packageProductDependencies = (
-			);
-			productName = Ludi2UITests;
-			productReference = 4FA577D42D957E0C00456E12 /* Ludi2UITests.xctest */;
-			productType = "com.apple.product-type.bundle.ui-testing";
-		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -188,14 +107,6 @@
 				TargetAttributes = {
 					4FA577B32D957E0B00456E12 = {
 						CreatedOnToolsVersion = 16.0;
-					};
-					4FA577C92D957E0C00456E12 = {
-						CreatedOnToolsVersion = 16.0;
-						TestTargetID = 4FA577B32D957E0B00456E12;
-					};
-					4FA577D32D957E0C00456E12 = {
-						CreatedOnToolsVersion = 16.0;
-						TestTargetID = 4FA577B32D957E0B00456E12;
 					};
 				};
 			};
@@ -214,28 +125,12 @@
 			projectRoot = "";
 			targets = (
 				4FA577B32D957E0B00456E12 /* Ludi2 */,
-				4FA577C92D957E0C00456E12 /* Ludi2Tests */,
-				4FA577D32D957E0C00456E12 /* Ludi2UITests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
 		4FA577B22D957E0B00456E12 /* Resources */ = {
-			isa = PBXResourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		4FA577C82D957E0C00456E12 /* Resources */ = {
-			isa = PBXResourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		4FA577D22D957E0C00456E12 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -252,34 +147,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		4FA577C62D957E0C00456E12 /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		4FA577D02D957E0C00456E12 /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 /* End PBXSourcesBuildPhase section */
-
-/* Begin PBXTargetDependency section */
-		4FA577CC2D957E0C00456E12 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = 4FA577B32D957E0B00456E12 /* Ludi2 */;
-			targetProxy = 4FA577CB2D957E0C00456E12 /* PBXContainerItemProxy */;
-		};
-		4FA577D62D957E0C00456E12 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = 4FA577B32D957E0B00456E12 /* Ludi2 */;
-			targetProxy = 4FA577D52D957E0C00456E12 /* PBXContainerItemProxy */;
-		};
-/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		4FA577DE2D957E0C00456E12 /* Debug */ = {
@@ -289,10 +157,12 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = Ludi2/Ludi2.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = LVN5VFR7TN;
+				CURRENT_PROJECT_VERSION = 4;
+				DEVELOPMENT_TEAM = X35RQYRHA4;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Ludi2/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Ludi;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_NSCameraUsageDescription = "Precisamos acessar suas fotos para que você possa escolher uma imagem e personalizar seu perfil.";
 				INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription = "Nós precisamos da sua localização para mostrar os locais indicados do parque e acompanhar suas visitas marcadas";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Precisamos da sua localização para mostrar a previsão do tempo.";
@@ -300,15 +170,15 @@
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UIStatusBarStyle = "";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = metah.Ludi21;
+				PRODUCT_BUNDLE_IDENTIFIER = com.blll.ludi.app;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
@@ -327,10 +197,12 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = Ludi2/Ludi2.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 4;
 				DEVELOPMENT_TEAM = LVN5VFR7TN;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Ludi2/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Ludi;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_NSCameraUsageDescription = "Precisamos acessar suas fotos para que você possa escolher uma imagem e personalizar seu perfil.";
 				INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription = "Nós precisamos da sua localização para mostrar os locais indicados do parque e acompanhar suas visitas marcadas";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Precisamos da sua localização para mostrar a previsão do tempo.";
@@ -338,8 +210,8 @@
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UIStatusBarStyle = "";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -477,78 +349,6 @@
 			};
 			name = Release;
 		};
-		4FA577E32D957E0C00456E12 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				BUNDLE_LOADER = "$(TEST_HOST)";
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 749GUA3P8M;
-				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "Keine-Santana.Ludi2Tests";
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_EMIT_LOC_STRINGS = NO;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Ludi2.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Ludi2";
-			};
-			name = Debug;
-		};
-		4FA577E42D957E0C00456E12 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				BUNDLE_LOADER = "$(TEST_HOST)";
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 749GUA3P8M;
-				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "Keine-Santana.Ludi2Tests";
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_EMIT_LOC_STRINGS = NO;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Ludi2.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Ludi2";
-			};
-			name = Release;
-		};
-		4FA577E62D957E0C00456E12 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 749GUA3P8M;
-				GENERATE_INFOPLIST_FILE = YES;
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "Keine-Santana.Ludi2UITests";
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_EMIT_LOC_STRINGS = NO;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_TARGET_NAME = Ludi2;
-			};
-			name = Debug;
-		};
-		4FA577E72D957E0C00456E12 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 749GUA3P8M;
-				GENERATE_INFOPLIST_FILE = YES;
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "Keine-Santana.Ludi2UITests";
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_EMIT_LOC_STRINGS = NO;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_TARGET_NAME = Ludi2;
-			};
-			name = Release;
-		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -566,24 +366,6 @@
 			buildConfigurations = (
 				4FA577DE2D957E0C00456E12 /* Debug */,
 				4FA577DF2D957E0C00456E12 /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
-		4FA577E22D957E0C00456E12 /* Build configuration list for PBXNativeTarget "Ludi2Tests" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				4FA577E32D957E0C00456E12 /* Debug */,
-				4FA577E42D957E0C00456E12 /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
-		4FA577E52D957E0C00456E12 /* Build configuration list for PBXNativeTarget "Ludi2UITests" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				4FA577E62D957E0C00456E12 /* Debug */,
-				4FA577E72D957E0C00456E12 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
