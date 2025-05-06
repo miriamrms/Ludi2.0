@@ -99,10 +99,10 @@
 				};
 			};
 			buildConfigurationList = 4FA577AF2D957E0B00456E12 /* Build configuration list for PBXProject "Ludi2" */;
-			developmentRegion = en;
+			developmentRegion = pt-BR;
 			hasScannedForEncodings = 0;
 			knownRegions = (
-				en,
+                pt-BR,
 				Base,
 			);
 			mainGroup = 4FA577AB2D957E0B00456E12;
