@@ -138,8 +138,8 @@ class UsernameViewController: UIViewController {
 
         var config = UIButton.Configuration.filled()
         config.title = "Comece a Explorar"
-        config.baseBackgroundColor = .lightGray
-        config.baseForegroundColor = .white
+        config.baseBackgroundColor = UIColor(named: "Green5") ?? .systemGray4
+        config.baseForegroundColor =  UIColor(named: "White") ?? .white
         config.cornerStyle = .medium
         config.contentInsets = NSDirectionalEdgeInsets(top: 12, leading: 24, bottom: 12, trailing: 24)
         exploreButton.configuration = config
@@ -155,8 +155,8 @@ class UsernameViewController: UIViewController {
     func createSelectableButton(title: String, action: Selector) -> UIButton {
         var config = UIButton.Configuration.filled()
         config.title = title
-        config.baseBackgroundColor = UIColor(named: "OrangeLight1") ?? .systemGray4
-        config.baseForegroundColor = .black
+        config.baseBackgroundColor =  UIColor(named: "Orange1") ?? .systemGray4
+        config.baseForegroundColor =  UIColor(named: "Black") ?? .black
         config.cornerStyle = .capsule
         config.contentInsets = NSDirectionalEdgeInsets(top: 10, leading: 16, bottom: 10, trailing: 16)
 
@@ -180,13 +180,23 @@ class UsernameViewController: UIViewController {
     func updateExploreButtonState() {
         let valid = isFormValid()
         var config = exploreButton.configuration
-        config?.baseBackgroundColor = valid ? .black : .lightGray
+
+        config?.baseBackgroundColor = valid
+            ? UIColor.black
+            : (UIColor(named: "Green5") ?? .systemGray4)
+
+        config?.baseForegroundColor = UIColor(named: "White") ?? .white
+
         exploreButton.configuration = config
+
+        // Controla se o botão responde ao toque
+        exploreButton.isUserInteractionEnabled = valid
 
         if valid {
             nameErrorLabel.isHidden = true
         }
     }
+
 
     // MARK: - Actions
 
@@ -215,7 +225,7 @@ class UsernameViewController: UIViewController {
         // Limpa visualmente todos os botões
         for button in discoveryButtons {
             var config = button.configuration
-            config?.baseBackgroundColor = UIColor(named: "OrangeLight1") ?? .systemGray4
+            config?.baseBackgroundColor = UIColor(named: "Orange1") ?? .systemGray4
             button.configuration = config
         }
 
@@ -224,40 +234,41 @@ class UsernameViewController: UIViewController {
 
         // Marca visualmente o botão selecionado
         var config = sender.configuration
-        config?.baseBackgroundColor = UIColor(named: "OrangeLight2") ?? .systemOrange
+        config?.baseBackgroundColor = UIColor(named: "Orange2") ?? .systemOrange
         sender.configuration = config
         updateExploreButtonState()
     }
 
 
     @objc func exploreTapped() {
-        let nameFilled = !(nameTextField.text?.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ?? true)
-        let hasDiscovery = !viewModel.model.discoverySources.isEmpty
+        guard isFormValid() else {
+            let nameFilled = !(nameTextField.text?.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ?? true)
+            let hasDiscovery = !viewModel.model.discoverySources.isEmpty
 
-        nameErrorLabel.isHidden = nameFilled
+            nameErrorLabel.isHidden = nameFilled
 
-        if nameFilled {
-            nameTextField.layer.borderColor = UIColor.black.cgColor
-            setPlaceholderColor(.placeholderText)
-        } else {
-            nameTextField.layer.borderColor = UIColor.systemRed.cgColor
-            setPlaceholderColor(.systemRed)
-        }
+            if nameFilled {
+                nameTextField.layer.borderColor = UIColor.black.cgColor
+                setPlaceholderColor(.placeholderText)
+            } else {
+                nameTextField.layer.borderColor = UIColor.systemRed.cgColor
+                setPlaceholderColor(.systemRed)
+            }
 
-
-
-        if isFormValid() {
-            viewModel.updateUserName(nameTextField.text ?? "")
-            viewModel.createUser()
-            onFinish?()
-        } else {
             if !nameFilled {
                 UIAccessibility.post(notification: .announcement, argument: "Por favor, preencha seu nome.")
             } else if !hasDiscovery {
                 UIAccessibility.post(notification: .announcement, argument: "Selecione ao menos uma forma de como conheceu o Ludi.")
             }
+            return
         }
+
+        // Se tudo estiver válido, segue o fluxo
+        viewModel.updateUserName(nameTextField.text ?? "")
+        viewModel.createUser()
+        onFinish?()
     }
+
 }
 
 extension UIViewController {
