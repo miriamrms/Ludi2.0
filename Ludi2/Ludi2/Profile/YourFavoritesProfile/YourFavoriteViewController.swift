@@ -80,6 +80,8 @@ class YourFavoritesViewController: UIViewController, UITableViewDataSource, UITa
     }
     
     private func setupTableView() {
+        
+        tableView.allowsMultipleSelectionDuringEditing = true
         view.addSubview(tableView)
         tableView.translatesAutoresizingMaskIntoConstraints = false
 
@@ -112,10 +114,9 @@ class YourFavoritesViewController: UIViewController, UITableViewDataSource, UITa
         let isEditing = tableView.isEditing
         tableView.setEditing(!isEditing, animated: true)
         navigationItem.rightBarButtonItem?.title = isEditing ? "Editar" : "Excluir"
-        
-        // Se o usuário clicar em "Excluir" (terminar edição), processar a exclusão
+
         if isEditing {
-            if !viewModel.selectedFavorites.isEmpty {
+            if !viewModel.selectedIndexes.isEmpty {
                 let alert = UIAlertController(
                     title: "Excluir Favoritos",
                     message: "Deseja excluir as atividades selecionadas?",
@@ -161,6 +162,17 @@ class YourFavoritesViewController: UIViewController, UITableViewDataSource, UITa
               let favorite = viewModel.favorite(at: indexPath.row) else {
             return UITableViewCell()
         }
+        
+        if tableView.isEditing {
+            if viewModel.isSelected(at: indexPath.row) {
+                cell.accessoryType = .checkmark
+            } else {
+                cell.accessoryType = .none
+            }
+        } else {
+            cell.accessoryType = .none
+        }
+
 
         let colors: [UIColor] = [
             UIColor(named: "Blue3") ?? .systemBlue,
@@ -194,6 +206,7 @@ class YourFavoritesViewController: UIViewController, UITableViewDataSource, UITa
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         if tableView.isEditing {
             viewModel.toggleSelection(at: indexPath.row)
+            tableView.cellForRow(at: indexPath)?.accessoryType = .checkmark
         } else {
             tableView.deselectRow(at: indexPath, animated: true)
             guard let favorite = viewModel.favorite(at: indexPath.row) else { return }
@@ -211,6 +224,8 @@ class YourFavoritesViewController: UIViewController, UITableViewDataSource, UITa
     func tableView(_ tableView: UITableView, didDeselectRowAt indexPath: IndexPath) {
         if tableView.isEditing {
             viewModel.toggleSelection(at: indexPath.row)
+            tableView.cellForRow(at: indexPath)?.accessoryType = .none
         }
     }
 }
+
