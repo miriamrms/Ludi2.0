@@ -8,11 +8,7 @@
 import UIKit
 import MapKit
 
-class ExploreViewController: UIViewController {
-    
-    var locationManager: CLLocationManager = CLLocationManager()
-    var focusedActivityName: String? // <-- Aqui definimos corretamente!
-
+class ExploreViewController: UIViewController, UISearchResultsUpdating {
     
     lazy var mapView: MKMapView = {
         let map = MKMapView()
@@ -22,11 +18,78 @@ class ExploreViewController: UIViewController {
         return map
     }()
     
-    // adicionar search depois (utilizar uisearchcontroller)
+    private let headerView: UIView = {
+        let hdr = UIView()
+        hdr.backgroundColor = .green2
+        hdr.translatesAutoresizingMaskIntoConstraints = false
+        hdr.layer.cornerRadius = 20
+        hdr.layer.masksToBounds = false
+        hdr.layer.shadowColor = UIColor.black.cgColor
+        hdr.layer.shadowOpacity = 0.2  // ajuste entre 0 e 1
+        hdr.layer.shadowOffset = CGSize(width: 0, height: 2)
+        hdr.layer.shadowRadius = 12
+        return hdr
+    }()
+    
+    private let filterButton: UIButton = {
+        var config = UIButton.Configuration.plain()
+        config.title = "Filtrar"
+        config.image = UIImage(systemName: "chevron.right")
+
+        config.titleTextAttributesTransformer = UIConfigurationTextAttributesTransformer { incoming in
+            var titlefilter = incoming
+            
+            let baseDesc = UIFontDescriptor
+                .preferredFontDescriptor(withTextStyle: .body)
+            let roundedDesc = baseDesc.withDesign(.rounded) ?? baseDesc
+            let traits: [UIFontDescriptor.TraitKey: Any] = [
+                .weight: UIFont.Weight.medium
+            ]
+            let descWithWeight = roundedDesc.addingAttributes([
+                UIFontDescriptor.AttributeName.traits: traits
+            ])
+            titlefilter.font = UIFont(descriptor: descWithWeight, size: 17)
+            return titlefilter
+        }
+        
+        config.background.backgroundColor = .green1
+        config.imagePadding = 8
+        config.imagePlacement = .trailing
+        config.background.strokeColor = .green3
+        config.background.strokeWidth = 1
+        config.baseForegroundColor = .green5
+        config.cornerStyle = .capsule
+        config.contentInsets = NSDirectionalEdgeInsets(
+            top: 0, leading: 12,
+            bottom: 0, trailing: 12
+        )
+
+        let btn = UIButton(configuration: config, primaryAction: nil)
+        btn.translatesAutoresizingMaskIntoConstraints = false
+        return btn
+    }()
+    
+    var locationManager: CLLocationManager = CLLocationManager()
+    var focusedActivityName: String?
+    
+    //MARK: - Lifecycle
     
     override func viewDidLoad() {
         super.viewDidLoad()
+        
+        // fazer com que o search fique dentro dos limites dessa view
+        definesPresentationContext = true
+        
         title = "Mapa"
+        let searchController = UISearchController(searchResultsController: nil)
+        searchController.searchResultsUpdater = self
+        searchController.obscuresBackgroundDuringPresentation = false
+        searchController.searchBar.placeholder = "Busque por locais ou atividades"
+        
+        navigationItem.searchController = searchController
+        
+        // Deixa a nav bar translúcida para sobrepor a headerView
+        navigationController?.navigationBar.isTranslucent = true
         
         // inicia location manager
         locationManager.delegate = self
@@ -39,16 +102,43 @@ class ExploreViewController: UIViewController {
     }
     
     private func setupUI() {
-        view.addSubview(mapView)
         
-        //constraints to mapview
+        view.addSubview(mapView)
+        //constraints da mapview
         NSLayoutConstraint.activate([
             mapView.topAnchor.constraint(equalTo: view.topAnchor),
             mapView.bottomAnchor.constraint(equalTo: view.bottomAnchor),
             mapView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
             mapView.trailingAnchor.constraint(equalTo: view.trailingAnchor)
         ])
+        
+        // constraints da header
+        view.addSubview(headerView)
+        NSLayoutConstraint.activate([
+            headerView.topAnchor.constraint(equalTo: view.topAnchor),
+            headerView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            headerView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+            headerView.heightAnchor.constraint(equalToConstant: 210)
+        ])
+        // deixar a header na frente do mapa
+        view.bringSubviewToFront(headerView)
+        
+        //constraints do botao de filtrar
+        headerView.addSubview(filterButton)
+        NSLayoutConstraint.activate([
+            filterButton.topAnchor.constraint(
+              equalTo: headerView.safeAreaLayoutGuide.topAnchor,
+              constant: 3
+            ),
+            filterButton.leadingAnchor.constraint(
+              equalTo: headerView.leadingAnchor,
+              constant: 16
+            ),
+            filterButton.widthAnchor.constraint(equalToConstant: 108),
+            filterButton.heightAnchor.constraint(equalToConstant: 44)
+        ])
     }
+    
     private func addPlacePins() {
         ActivitiesManager.shared.places.forEach { place in
             let pin = MapPin(place: place)
@@ -56,26 +146,27 @@ class ExploreViewController: UIViewController {
         }
         
         if let name = focusedActivityName {
-                DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
-                    self.focusOnPin(named: name)
-                }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
+                self.focusOnPin(named: name)
             }
+        }
     }
     
     private func focusOnPin(named name: String) {
-            for annotation in mapView.annotations {
-                if annotation.title == name {
-                    mapView.selectAnnotation(annotation, animated: true)
-                    let region = MKCoordinateRegion(center: annotation.coordinate, latitudinalMeters: 500, longitudinalMeters: 500)
-                    mapView.setRegion(region, animated: true)
-                    break
-                }
+        for annotation in mapView.annotations {
+            if annotation.title == name {
+                mapView.selectAnnotation(annotation, animated: true)
+                let region = MKCoordinateRegion(center: annotation.coordinate, latitudinalMeters: 500, longitudinalMeters: 500)
+                mapView.setRegion(region, animated: true)
+                break
             }
         }
-
+    }
+    
     
     private func checkLocationAuthorization() {
-        guard let location = locationManager.location else { return }
+        // mudei a forma que tava escrito aqui pq tava dando attention
+        guard locationManager.location != nil else { return }
         
         switch locationManager.authorizationStatus {
         case .authorizedWhenInUse, .authorizedAlways:
@@ -104,34 +195,39 @@ class ExploreViewController: UIViewController {
         detailVC.view.backgroundColor = .green2
         
         if let sheet = detailVC.sheetPresentationController {
-                // identificador unico para a altura pequena da sheet
-                let smallId = UISheetPresentationController.Detent.Identifier("small")
-
-                // fixa uma altura da sheet pra iniciar
+            // identificador unico para a altura pequena da sheet
+            let smallId = UISheetPresentationController.Detent.Identifier("small")
+            
+            // fixa uma altura da sheet pra iniciar
             let smallDetent = UISheetPresentationController.Detent.custom(identifier: smallId) { context in
-              return context.maximumDetentValue * 0.23
+                return context.maximumDetentValue * 0.23
             }
-
-                sheet.detents = [
-                    smallDetent,
-                    .medium()
-                ]
-
-                // pra sheet “começar no detent small
-                sheet.selectedDetentIdentifier = smallId
-
-                sheet.prefersGrabberVisible = true
-                sheet.preferredCornerRadius = 16
-            }
-
-            present(detailVC, animated: true)
+            
+            sheet.detents = [
+                smallDetent,
+                .medium()
+            ]
+            
+            // pra sheet “começar no detent small
+            sheet.selectedDetentIdentifier = smallId
+            
+            sheet.prefersGrabberVisible = true
+            sheet.preferredCornerRadius = 16
         }
+        
+        present(detailVC, animated: true)
+    }
+    
+    // nao ta sendo usada no momento, mas vai servir para ir atualizando os resultados enquanto o usuario pesquisa
+    func updateSearchResults(for searchController: UISearchController) {
+        let query = searchController.searchBar.text ?? ""
+    }
 }
 
 extension ExploreViewController: CLLocationManagerDelegate {
     
     func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
-//        print("to aqui")
+        //        print("to aqui")
         checkLocationAuthorization()
     }
     
