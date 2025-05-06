@@ -10,14 +10,14 @@ import Foundation
 class FavoriteViewModel {
     
     private(set) var favorites: [FavoriteActivity] = []
-    private(set) var selectedFavorites: Set<FavoriteActivity> = []
+    private(set) var selectedIndexes: Set<Int> = []
     var isEditingMode: Bool = false
     
     init() {
         fetchFavorites()
     }
     
-    // Busca atividades favoritas do Core Data
+    // Fetch my favorites from CoreData
     func fetchFavorites() {
         let allFavorites = CoreDataManager.shared.fetchFavoriteActivities()
         self.favorites = allFavorites.sorted {
@@ -25,47 +25,52 @@ class FavoriteViewModel {
         }
     }
     
-    // Retorna a quantidade de atividades favoritas
+    // Return the amount of favorites
     func numberOfFavorites() -> Int {
         return favorites.count
     }
     
-    // Retorna uma atividade favorita formatada para exibição
+    // returns the favorite actitvity in the right format
     func formattedFavorite(at index: Int) -> (placeName: String, activityName: String)? {
         guard index < favorites.count else { return nil }
         let favorite = favorites[index]
         return (favorite.placeName ?? "Local desconhecido", favorite.name ?? "Atividade desconhecida")
     }
     
-    // Retorna uma atividade favorita bruta
+    // returns the favorite activity itself
     func favorite(at index: Int) -> FavoriteActivity? {
         guard index < favorites.count else { return nil }
         return favorites[index]
     }
     
-    // Marca/desmarca atividade selecionada
+    // verifies if the activity is selected in the table
+    func isSelected(at index: Int) -> Bool {
+        return selectedIndexes.contains(index)
+    }
+    
+    // marks and unmarks thge activity selected by the indice
     func toggleSelection(at index: Int) {
-        guard index < favorites.count else { return }
-        let favorite = favorites[index]
-        
-        if selectedFavorites.contains(favorite) {
-            selectedFavorites.remove(favorite)
+        if selectedIndexes.contains(index) {
+            selectedIndexes.remove(index)
         } else {
-            selectedFavorites.insert(favorite)
+            selectedIndexes.insert(index)
         }
     }
     
-    // Deleta atividades selecionadas
+    // deletes favorites activities
     func deleteSelectedFavorites() {
-        for favorite in selectedFavorites {
+        // maked the array start from bigger to smaller to avoid errors
+        let sortedIndexes = selectedIndexes.sorted(by: >)
+        for index in sortedIndexes {
+            let favorite = favorites[index]
             CoreDataManager.shared.deleteFavoriteActivity(activity: favorite)
+            favorites.remove(at: index)
         }
-        selectedFavorites.removeAll()
-        fetchFavorites()
+        selectedIndexes.removeAll()
     }
     
-    // Limpa seleção
+    // clears the selection
     func clearSelection() {
-        selectedFavorites.removeAll()
+        selectedIndexes.removeAll()
     }
 }
