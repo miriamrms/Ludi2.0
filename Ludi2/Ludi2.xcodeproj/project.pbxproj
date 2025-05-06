@@ -29,16 +29,6 @@
 			path = Ludi2;
 			sourceTree = "<group>";
 		};
-		4FA577CD2D957E0C00456E12 /* Ludi2Tests */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = Ludi2Tests;
-			sourceTree = "<group>";
-		};
-		4FA577D72D957E0C00456E12 /* Ludi2UITests */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = Ludi2UITests;
-			sourceTree = "<group>";
-		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -56,8 +46,6 @@
 			isa = PBXGroup;
 			children = (
 				4FA577B62D957E0B00456E12 /* Ludi2 */,
-				4FA577CD2D957E0C00456E12 /* Ludi2Tests */,
-				4FA577D72D957E0C00456E12 /* Ludi2UITests */,
 				4FA577B52D957E0B00456E12 /* Products */,
 			);
 			sourceTree = "<group>";
