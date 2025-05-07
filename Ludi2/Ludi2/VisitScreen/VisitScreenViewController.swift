@@ -29,8 +29,6 @@ class VisitScreenViewController: UIViewController {
     let scrollView = UIScrollView()
     let contentView = UIView()
     
-    
-    
     private let greetingLabel: UILabel = {
         let label = UILabel()
         label.text = "Olá!"
@@ -51,9 +49,13 @@ class VisitScreenViewController: UIViewController {
     
     private let infoContainerView: UIView = {
         let view = UIView()
-        view.backgroundColor = .white
+        view.backgroundColor = UIColor(named: "Green1")
         view.layer.cornerRadius = 12
-        view.layer.masksToBounds = true
+        view.layer.shadowColor = UIColor.shadow.cgColor
+        view.layer.shadowOpacity = 0.12
+        view.layer.shadowOffset = CGSize(width: 0, height: 4)
+        view.layer.shadowRadius = 12
+        view.layer.masksToBounds = false
         return view
     }()
     
@@ -61,7 +63,46 @@ class VisitScreenViewController: UIViewController {
         let label = UILabel()
         label.text = "Carregando..."
         label.font = UIFont.systemFont(ofSize: 18, weight: .semibold)
-        label.textAlignment = .center
+        label.textAlignment = .left
+        label.textColor = UIColor(named: "Green4")
+        label.numberOfLines = 1
+        return label
+    }()
+    
+    private lazy var infoButton: UIButton = {
+        let button = UIButton(type: .system)
+        let config = UIImage.SymbolConfiguration(pointSize: 18, weight: .semibold)
+        let image = UIImage(systemName: "info.circle.fill", withConfiguration: config)
+        button.setImage(image, for: .normal)
+        button.tintColor = UIColor(named: "Green4")
+        button.addTarget(self, action: #selector(showInfoAlert), for: .touchUpInside)
+        button.translatesAutoresizingMaskIntoConstraints = false
+        return button
+    }()
+    
+    private lazy var infoStack: UIStackView = {
+        let stackView = UIStackView(arrangedSubviews: [infoLabel, infoButton])
+        stackView.axis = .horizontal
+        stackView.spacing = 8
+        stackView.alignment = .center
+        stackView.distribution = .fill
+        stackView.translatesAutoresizingMaskIntoConstraints = false
+        return stackView
+    }()
+
+    private let markWeather: UIImageView = {
+        let imageView = UIImageView()
+        imageView.image = UIImage(named: "Weather")
+        imageView.tintColor = UIColor(named: "Green4")
+        imageView.contentMode = .scaleAspectFit
+        return imageView
+    }()
+    
+    private let rushTimeLabel: UILabel = {
+        let label = UILabel()
+        label.text = "Horário de pico:"
+        label.font = UIFont.systemFont(ofSize: 14)
+        label.textAlignment = .left
         label.textColor = UIColor(named: "Green4")
         label.numberOfLines = 1
         return label
@@ -234,8 +275,6 @@ class VisitScreenViewController: UIViewController {
         navigationController?.pushViewController(editVC, animated: true)
     }
     
-    
-    
     private func createNextVisitHeader() -> UIStackView {
         let label = UILabel()
         label.text = "Próximas visitas"
@@ -254,8 +293,12 @@ class VisitScreenViewController: UIViewController {
     private let nextVisitStack: UIView = {
         let container = UIView()
         container.backgroundColor = UIColor(named: "Green1")
-        container.layer.cornerRadius = 20
-        container.layer.masksToBounds = true
+        container.layer.cornerRadius = 12
+        container.layer.shadowColor = UIColor.shadow.cgColor
+        container.layer.shadowOpacity = 0.12
+        container.layer.shadowOffset = CGSize(width: 0, height: 4)
+        container.layer.shadowRadius = 12
+        container.layer.masksToBounds = false
         
         let titleLabel = UILabel()
         titleLabel.text = "Agende sua primeira visita"
@@ -323,12 +366,12 @@ class VisitScreenViewController: UIViewController {
     
     private lazy var tipsStack: UIView = {
         let container = UIView()
-        container.backgroundColor = UIColor(named: "White")
+        container.backgroundColor = UIColor(named: "Green1")
         container.layer.cornerRadius = 20
-        container.layer.masksToBounds = true
+        container.layer.masksToBounds = false
         container.layer.shadowColor = UIColor.black.cgColor
         container.layer.shadowOffset = CGSize(width: 0, height: 4)
-        container.layer.shadowOpacity = 0.1
+        container.layer.shadowOpacity = 0.12
         container.layer.shadowRadius = 6
         
         let foodButton = createTipButton(title: "Alimentação", imageName: "Fruits", isSystemImage: false, action: #selector(openFood))
@@ -463,14 +506,19 @@ class VisitScreenViewController: UIViewController {
         view.addSubview(scrollView)
         scrollView.addSubview(contentView)
         contentView.addSubview(greetingLabel)
+        contentView.addSubview(infoContainerView)
         contentView.addSubview(textLabel)
         contentView.addSubview(infoLabel)
+        contentView.addSubview(infoButton)
+        contentView.addSubview(infoStack)
+        contentView.addSubview(rushTimeLabel)
         contentView.addSubview(imageView)
         contentView.addSubview(stackView)
         contentView.addSubview(nextVisitLabel)
         contentView.addSubview(nextVisitStack)
         contentView.addSubview(tipsLabel)
         contentView.addSubview(tipsStack)
+        contentView.addSubview(markWeather)
         
         greetingLabel.translatesAutoresizingMaskIntoConstraints = false
         textLabel.translatesAutoresizingMaskIntoConstraints = false
@@ -483,6 +531,11 @@ class VisitScreenViewController: UIViewController {
         tipsStack.translatesAutoresizingMaskIntoConstraints = false
         scrollView.translatesAutoresizingMaskIntoConstraints = false
         contentView.translatesAutoresizingMaskIntoConstraints = false
+        infoContainerView.translatesAutoresizingMaskIntoConstraints = false
+        rushTimeLabel.translatesAutoresizingMaskIntoConstraints = false
+        infoButton.translatesAutoresizingMaskIntoConstraints = false
+        markWeather.translatesAutoresizingMaskIntoConstraints = false
+        infoStack.translatesAutoresizingMaskIntoConstraints = false
         
         
         NSLayoutConstraint.activate([
@@ -499,33 +552,53 @@ class VisitScreenViewController: UIViewController {
             contentView.trailingAnchor.constraint(equalTo: scrollView.trailingAnchor),
             contentView.widthAnchor.constraint(equalTo: scrollView.widthAnchor), // Importante para scroll vertical
             
+            infoContainerView.topAnchor.constraint(equalTo: greetingLabel.bottomAnchor, constant: 50),
+            infoContainerView.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 15),
+            infoContainerView.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -15),
+            infoContainerView.bottomAnchor.constraint(equalTo: markWeather.bottomAnchor, constant: -5),
+            
             // Element constraints
             greetingLabel.topAnchor.constraint(equalTo: contentView.safeAreaLayoutGuide.topAnchor, constant: 10),
             greetingLabel.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 20),
             greetingLabel.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -20),
             
-            textLabel.topAnchor.constraint(equalTo: greetingLabel.bottomAnchor, constant: 5),
+            textLabel.topAnchor.constraint(equalTo: greetingLabel.bottomAnchor, constant: 10),
             textLabel.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 20),
             textLabel.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -20),
             
-            infoLabel.topAnchor.constraint(equalTo: textLabel.bottomAnchor, constant: 10),
-            infoLabel.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 20),
+            infoStack.topAnchor.constraint(equalTo: textLabel.bottomAnchor, constant: 30),
+               infoStack.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 30),
+            infoStack.trailingAnchor.constraint(lessThanOrEqualTo: contentView.trailingAnchor, constant: -20),
+            
+            infoLabel.topAnchor.constraint(equalTo: textLabel.bottomAnchor, constant: 30),
+            infoLabel.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 30),
             infoLabel.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -20),
             
-            imageView.topAnchor.constraint(equalTo: infoLabel.bottomAnchor, constant: 10),
+            infoButton.topAnchor.constraint(equalTo: infoLabel.topAnchor, constant: 0),
+            infoButton.leadingAnchor.constraint(equalTo: infoLabel.leadingAnchor, constant: 300),
+            infoButton.trailingAnchor.constraint(equalTo: infoLabel.trailingAnchor, constant: 0),
+            
+            rushTimeLabel.topAnchor.constraint(equalTo: infoLabel.bottomAnchor, constant: 15),
+            rushTimeLabel.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 30),
+            
+            imageView.topAnchor.constraint(equalTo: infoLabel.bottomAnchor, constant: 20),
+            imageView.leadingAnchor.constraint(equalTo: infoLabel.leadingAnchor, constant: -30),
             imageView.centerXAnchor.constraint(equalTo: contentView.centerXAnchor),
             imageView.widthAnchor.constraint(equalToConstant: 350),
             imageView.heightAnchor.constraint(equalToConstant: 150),
             
-            stackView.topAnchor.constraint(equalTo: imageView.bottomAnchor, constant: 20),
-            stackView.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 20),
-            stackView.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -20),
+            stackView.topAnchor.constraint(equalTo: imageView.bottomAnchor, constant: -10),
+            stackView.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 30),
+            stackView.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -30),
             
-            nextVisitLabel.topAnchor.constraint(equalTo: stackView.bottomAnchor, constant: 30),
+            markWeather.topAnchor.constraint(equalTo: stackView.topAnchor, constant: 30),
+            markWeather.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 20),
+            
+            nextVisitLabel.topAnchor.constraint(equalTo: stackView.bottomAnchor, constant: 50),
             nextVisitLabel.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 20),
             nextVisitLabel.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -20),
             
-            nextVisitStack.topAnchor.constraint(equalTo: nextVisitLabel.bottomAnchor, constant: 30),
+            nextVisitStack.topAnchor.constraint(equalTo: nextVisitLabel.bottomAnchor, constant: 10),
             nextVisitStack.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 20),
             nextVisitStack.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -20),
             nextVisitStack.heightAnchor.constraint(equalToConstant: 130),
@@ -546,13 +619,13 @@ class VisitScreenViewController: UIViewController {
     @objc func dayButtonTapped(_ sender: UIButton) {
         // Array com as imagens para cada dia da semana
         let images = [
-            UIImage(named: "RushTime1"),   // Domingo
-            UIImage(named: "RushTime2"),   // Segunda-feira
-            UIImage(named: "RushTime3"),   // Terça-feira
-            UIImage(named: "RushTime4"),  // Quarta-feira
-            UIImage(named: "RushTime5"),  // Quinta-feira
-            UIImage(named: "RushTime6"),  // Sexta-feira
-            UIImage(named: "RushTime7")    // Sábado
+            UIImage(named: "RushTime1"),   // Segunda-feira
+            UIImage(named: "RushTime2"),   // Terça-feira
+            UIImage(named: "RushTime3"),   // Quarta-feira
+            UIImage(named: "RushTime4"),  // Quinta-feira
+            UIImage(named: "RushTime5"),  // Sexta-feira
+            UIImage(named: "RushTime6"),  // Sábado
+            UIImage(named: "RushTime7")    // Domingo
         ]
         
         // Usar o índice do botão (tag) para acessar a imagem correspondente
@@ -564,7 +637,7 @@ class VisitScreenViewController: UIViewController {
             button.setTitleColor(.white, for: .normal)
         }
         
-        sender.backgroundColor = .white
+        sender.backgroundColor = UIColor(named: "Green2")
         sender.setTitleColor(.black, for: .normal)
     }
     
@@ -579,6 +652,27 @@ class VisitScreenViewController: UIViewController {
         
         present(addVC, animated: true)
     }
+    
+    @objc private func showInfoAlert() {
+        let alert = UIAlertController(
+            title: "Informações",
+            message: """
+            As informações dos gráficos de horário de pico não são atualizadas em tempo real e são baseadas em estimativas.
+            """,
+            preferredStyle: .alert
+        )
+
+        alert.addAction(UIAlertAction(title: "Ver recursos do  Weather", style: .default, handler: { _ in
+            if let url = URL(string: "https://weatherkit.apple.com/legal-attribution.html") {
+                UIApplication.shared.open(url)
+            }
+        }))
+
+        alert.addAction(UIAlertAction(title: "OK", style: .cancel, handler: nil))
+
+        present(alert, animated: true)
+    }
+
     
     private func fetchWeather(for location: CLLocation) {
         Task {
@@ -630,7 +724,7 @@ class VisitScreenViewController: UIViewController {
     
     private func updateInfoLabel() {
         if let loc = locationText, let date = dateText, let temp = temperatureText {
-            infoLabel.text = "\(loc) \(date) | \(temp)"
+            infoLabel.text = "\(loc)        \(date) | \(temp)"
             infoLabel.textColor = UIColor(named: "Green5")
         }
     }

@@ -8,6 +8,7 @@
 struct OnboardingPage {
     let title: String
     let imageName: String
+    let imageAltText: String
     let message: String
     let nextPageIdentifier: String
 }

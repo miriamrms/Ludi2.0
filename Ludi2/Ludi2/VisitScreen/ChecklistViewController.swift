@@ -43,6 +43,8 @@ class ChecklistViewController: UIViewController, UITableViewDataSource, UITableV
         super.viewDidLoad()
         //fetch item2
         setupTable()
+        tableView.keyboardDismissMode = .interactive
+        configureKeyboardObservers()
         
         UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) { granted, error in
             if granted {
@@ -51,6 +53,13 @@ class ChecklistViewController: UIViewController, UITableViewDataSource, UITableV
                 print("Permissão negada.")
             }
         }
+    }
+    
+    private func configureKeyboardObservers() {
+        NotificationCenter.default.addObserver(self, selector: #selector(adjustForKeyboard),
+                                               name: UIResponder.keyboardWillChangeFrameNotification, object: nil)
+        NotificationCenter.default.addObserver(self, selector: #selector(adjustForKeyboard),
+                                               name: UIResponder.keyboardWillHideNotification, object: nil)
     }
     
     private func setupTable() {
@@ -136,6 +145,22 @@ class ChecklistViewController: UIViewController, UITableViewDataSource, UITableV
         
         return cell
     }
+    
+    @objc private func adjustForKeyboard(notification: Notification) {
+        guard let keyboardValue = notification.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? NSValue else { return }
+
+        let keyboardScreenEndFrame = keyboardValue.cgRectValue
+        let keyboardViewEndFrame = view.convert(keyboardScreenEndFrame, from: view.window)
+
+        if notification.name == UIResponder.keyboardWillHideNotification {
+            tableView.contentInset = .zero
+        } else {
+            tableView.contentInset = UIEdgeInsets(top: 0, left: 0, bottom: keyboardViewEndFrame.height + 16, right: 0)
+        }
+
+        tableView.scrollIndicatorInsets = tableView.contentInset
+    }
+    
     @objc private func scheduleNotification() {
         let alert = UIAlertController(title: "Quando gostaria de ser notificado?", message: nil, preferredStyle: .actionSheet)
 

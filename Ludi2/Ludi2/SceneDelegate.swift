@@ -12,10 +12,10 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate, UNUserNotificationCente
 
     var window: UIWindow?
     var onboardingPages: [OnboardingPage] = [
-        OnboardingPage(title: "Ludi: Seu Guia no\nParque", imageName: "FamilyOnboarding", message: "O Ludi foi criado para tornar as visitas ao Parque da Jaqueira mais divertidas e tranquilas para crianças autistas.", nextPageIdentifier: "map"),
-        OnboardingPage(title: "Explore o Parque da Jaqueira com o Ludi", imageName: "ParkOnboarding", message: "Descubra os melhores locais para explorar, brincar e descansar através do nosso mapa interativo.", nextPageIdentifier: "visit"),
-        OnboardingPage(title: "Personalize a sua Visita", imageName: "PersonaliseOnboarding", message: "Crie uma visita personalizada para cada dia. É possível verificar a previsão do tempo, obter dicas de alimentação e higiene e montar um checklist personalizado.", nextPageIdentifier: "preferencias"),
-        OnboardingPage(title: "Comece a Explorar!", imageName: "KidsOnboarding", message: "Podemos começar a aventura? Siga em frente para organizar seus passeios.", nextPageIdentifier: "fim")
+        OnboardingPage(title: "Ludi: Seu Guia no\nParque", imageName: "FamilyOnboarding", imageAltText: "Ilustração de duas pessoas adultas e uma criança sorrindo sentadas no chão, abraçadas.", message: "O Ludi foi criado para tornar as visitas ao Parque da Jaqueira mais divertidas e tranquilas para crianças autistas.", nextPageIdentifier: "map"),
+        OnboardingPage(title: "Explore o Parque da Jaqueira com o Ludi", imageName: "ParkOnboarding", imageAltText: "Mapa colorido do Parque da Jaqueira com ícones interativos representando áreas de brincar, descansar e explorar.", message: "Descubra os melhores locais para explorar, brincar e descansar através do nosso mapa interativo.", nextPageIdentifier: "visit"),
+        OnboardingPage(title: "Personalize a sua Visita", imageName: "PersonaliseOnboarding", imageAltText: "Ilustração com calendário de visitas e ícones de sol, frutas e itens de higiene.", message: "Crie uma visita personalizada para cada dia. É possível verificar a previsão do tempo, obter dicas de alimentação e higiene e montar um checklist personalizado.", nextPageIdentifier: "preferencias"),
+        OnboardingPage(title: "Comece a Explorar!", imageName: "KidsOnboarding", imageAltText: "Ilustração de duas crianças brincando em um balanço, sorrindo.", message: "Podemos começar a aventura? Siga em frente para organizar seus passeios.", nextPageIdentifier: "fim")
     ]
 
     func scene(_ scene: UIScene,

@@ -99,10 +99,10 @@
 				};
 			};
 			buildConfigurationList = 4FA577AF2D957E0B00456E12 /* Build configuration list for PBXProject "Ludi2" */;
-			developmentRegion = pt-BR;
+			developmentRegion = "pt-BR";
 			hasScannedForEncodings = 0;
 			knownRegions = (
-                pt-BR,
+				"pt-BR",
 				Base,
 			);
 			mainGroup = 4FA577AB2D957E0B00456E12;
@@ -146,7 +146,7 @@
 				CODE_SIGN_ENTITLEMENTS = Ludi2/Ludi2.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 4;
-				DEVELOPMENT_TEAM = X35RQYRHA4;
+				DEVELOPMENT_TEAM = 4GMPQ867YW;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Ludi2/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = Ludi;
@@ -166,7 +166,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.blll.ludi.app;
+				PRODUCT_BUNDLE_IDENTIFIER = metah.Ludi2;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
@@ -186,7 +186,7 @@
 				CODE_SIGN_ENTITLEMENTS = Ludi2/Ludi2.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 4;
-				DEVELOPMENT_TEAM = LVN5VFR7TN;
+				DEVELOPMENT_TEAM = 4GMPQ867YW;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Ludi2/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = Ludi;
@@ -206,7 +206,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = metah.Ludi21;
+				PRODUCT_BUNDLE_IDENTIFIER = metah.Ludi2;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
