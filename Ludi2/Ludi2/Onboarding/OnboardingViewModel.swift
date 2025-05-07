@@ -12,11 +12,13 @@ class OnboardingViewModel {
 
     let currentPage: Int
     let totalPages: Int
+    let imageAltText: String
 
     init(page: OnboardingPage, currentPage: Int, totalPages: Int) {
         self.page = page
         self.currentPage = currentPage
         self.totalPages = totalPages
+        self.imageAltText = page.imageAltText
     }
 
     var titleLines: [String] {
