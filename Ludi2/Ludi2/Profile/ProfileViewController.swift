@@ -169,7 +169,7 @@ class ProfileViewController: UIViewController {
         greenSquareView.frame = CGRect(
             x: (screenWidth - 405) / 10,
             y: profileImageView.frame.minY - 60,
-            width: screenWidth + 3,
+            width: screenWidth + 5,
             height: profileImageView.frame.height + nameLabel.frame.height + 60
         )
         
@@ -633,7 +633,7 @@ class ProfileViewController: UIViewController {
     private func makeFavoriteCard(title: String, subtitle: String) -> UIView {
         let titleLabel = UILabel()
         titleLabel.text = title
-        titleLabel.font = FontHelper.roundedFont(weight: .bold, size: 14)
+        titleLabel.font = FontHelper.roundedFont(weight: .bold, size: 20)
         titleLabel.textColor = UIColor(named: "Black")?.resolvedColor(with: UITraitCollection(userInterfaceStyle: .light)) ?? .black
         titleLabel.textAlignment = .center
         titleLabel.numberOfLines = 2
@@ -641,7 +641,7 @@ class ProfileViewController: UIViewController {
         
         let subtitleLabel = UILabel()
         subtitleLabel.text = subtitle
-        subtitleLabel.font = FontHelper.roundedFont(size: 13)
+        subtitleLabel.font = FontHelper.roundedFont(weight: .semibold, size: 16)
         subtitleLabel.textColor = UIColor(named: "Black")?.resolvedColor(with: UITraitCollection(userInterfaceStyle: .light)) ?? .black
         subtitleLabel.textAlignment = .center
         subtitleLabel.numberOfLines = 2
