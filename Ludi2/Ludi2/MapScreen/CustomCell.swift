@@ -32,7 +32,6 @@ class FilterCells: UICollectionViewCell {
     private var buttonText: UILabel = {
         let variable = UILabel()
         variable.numberOfLines = 0
-        variable.text = "Filtrar"
         variable.translatesAutoresizingMaskIntoConstraints = false
         variable.font = .rounded(ofSize: 17, weight: .medium)
         return variable
@@ -64,9 +63,9 @@ class FilterCells: UICollectionViewCell {
         fatalError("init(coder:) has not been implemented")
     }
     
-//    public func configure(with text: String){
-//        self.buttonText.text = text
-//    }
+    public func configure(with text: String){
+        self.buttonText.text = text
+    }
     
     private func setupView(){
         hStack.isLayoutMarginsRelativeArrangement = true
@@ -125,7 +124,7 @@ class TypeCell: UICollectionViewCell {
     }
     
     private func setupView(){
-        buttonText.layoutMargins = UIEdgeInsets(top: 12, left: 25, bottom: 12, right: 25)
+//        buttonText.layoutMargins = UIEdgeInsets(top: 12, left: 25, bottom: 12, right: 25)
         contentView.addSubview(buttonText)
         setupConstraints()
     }

@@ -17,7 +17,7 @@ class ExploreViewController: UIViewController, UISearchResultsUpdating, UICollec
     var collectionView: UICollectionView = {
         let layout = UICollectionViewFlowLayout()
         layout.scrollDirection = .horizontal
-//        layout.estimatedItemSize = UICollectionViewFlowLayout.automaticSize
+        //        layout.estimatedItemSize = UICollectionViewFlowLayout.automaticSize
         let cv = UICollectionView(frame: .zero, collectionViewLayout: layout)
         cv.translatesAutoresizingMaskIntoConstraints = false
         cv.backgroundColor = .clear
@@ -192,20 +192,31 @@ class ExploreViewController: UIViewController, UISearchResultsUpdating, UICollec
         
         
         if exploreViewModel.filterTypes.isEmpty {
-            let cell = collectionView.dequeueReusableCell(withReuseIdentifier: FilterCells.identifier, for: indexPath)
+            guard let cell = collectionView.dequeueReusableCell(withReuseIdentifier: FilterCells.identifier , for: indexPath) as? FilterCells  else{
+                fatalError("The table View could not dequeue a Custom CELL.")
+            }
+            cell.configure(with: "Filtrar")
             return cell
         }
         
         else{
+            
+            if indexPath.row >= self.exploreViewModel.filterTypes.count{
+                guard let cell = collectionView.dequeueReusableCell(withReuseIdentifier: FilterCells.identifier , for: indexPath) as? FilterCells  else{
+                    fatalError("The table View could not dequeue a Custom CELL.")
+                }
+                cell.configure(with: "Mais")
+                return cell
+            }
+            
             guard let cell = collectionView.dequeueReusableCell(withReuseIdentifier: TypeCell.identifier , for: indexPath) as? TypeCell  else{
                 fatalError("The table View could not dequeue a Custom CELL.")
             }
             let textLabel = exploreViewModel.filterTypes[indexPath.item].rawValue
             cell.configure(with: textLabel)
-    
+            
             return cell
         }
-        
     }
     
     func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, sizeForItemAt indexPath: IndexPath) -> CGSize {
@@ -213,8 +224,17 @@ class ExploreViewController: UIViewController, UISearchResultsUpdating, UICollec
         if exploreViewModel.filterTypes.isEmpty {
             return CGSize(width: 120, height: 44)
         }
-    
-        return CGSize(width: 120, height: 44)
+        
+        let text = exploreViewModel.filterTypes[indexPath.item].rawValue
+        let label = UILabel()
+        label.font = .rounded(ofSize: 17, weight: .medium)
+        label.text = text
+        label.sizeToFit()
+        
+        let padding: CGFloat = 32 // 16 left + 16 right, ajuste se quiser
+        let width = label.frame.width + padding
+        
+        return CGSize(width: width, height: 44)
     }
     
     //MARK: Functions to add Pins
