@@ -49,7 +49,7 @@ class VisitViewModel {
     }
 
     /// Formata uma data para (Dia da semana, Dia, Mês)
-    private static func formatDateComponents(from date: Date, abbreviated: Bool) -> (String, String, String) {
+     static func formatDateComponents(from date: Date, abbreviated: Bool) -> (String, String, String) {
         let formatter = DateFormatter()
         formatter.locale = Locale(identifier: "pt_BR")
 
