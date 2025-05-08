@@ -12,12 +12,9 @@ class ExploreViewController: UIViewController, UISearchResultsUpdating, UICollec
     
     let exploreViewModel = ExploreViewModel()
     
-    let teste = ["alo", "terra", "mundo", "oioioi"]
-    
     var collectionView: UICollectionView = {
         let layout = UICollectionViewFlowLayout()
         layout.scrollDirection = .horizontal
-        //        layout.estimatedItemSize = UICollectionViewFlowLayout.automaticSize
         let cv = UICollectionView(frame: .zero, collectionViewLayout: layout)
         cv.translatesAutoresizingMaskIntoConstraints = false
         cv.backgroundColor = .clear
@@ -121,6 +118,8 @@ class ExploreViewController: UIViewController, UISearchResultsUpdating, UICollec
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         collectionView.reloadData()
+        mapView.removeAnnotations(mapView.annotations)
+        addPlacePins()
     }
 
     private func setupUI() {
@@ -245,15 +244,29 @@ class ExploreViewController: UIViewController, UISearchResultsUpdating, UICollec
         else{
             exploreViewModel.filterTypes.remove(at: indexPath.row)
             collectionView.reloadData()
+            mapView.removeAnnotations(mapView.annotations)
+            addPlacePins()
         }
         
     }
     
     //MARK: Functions to add Pins
     private func addPlacePins() {
+        
+        
         ActivitiesManager.shared.places.forEach { place in
-            let pin = MapPin(place: place)
-            mapView.addAnnotation(pin)
+            if exploreViewModel.filterTypes.isEmpty{
+                let pin = MapPin(place: place)
+                mapView.addAnnotation(pin)
+            }
+            else{
+                for activity in place.activities {
+                    if activity.types.contains(where: {exploreViewModel.filterTypes.contains($0)}){
+                        let pin = MapPin(place: place)
+                        mapView.addAnnotation(pin)
+                    }
+                }
+            }
         }
         
         if let name = focusedActivityName {
