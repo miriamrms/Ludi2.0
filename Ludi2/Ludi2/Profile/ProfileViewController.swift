@@ -167,9 +167,9 @@ class ProfileViewController: UIViewController {
         
         // greenSquareView deve vir depois da label
         greenSquareView.frame = CGRect(
-            x: (screenWidth - 405) / 10,
+            x: -2,
             y: profileImageView.frame.minY - 60,
-            width: screenWidth + 5,
+            width: screenWidth + 4,
             height: profileImageView.frame.height + nameLabel.frame.height + 60
         )
         
@@ -245,7 +245,10 @@ class ProfileViewController: UIViewController {
         profileImageView.clipsToBounds = true
         profileImageView.isUserInteractionEnabled = true
         profileImageView.tintColor = UIColor(named: "Green1") ?? .green
-        profileImageView.accessibilityLabel = "Imagem de perfil do usuário"
+        profileImageView.isAccessibilityElement = true
+        profileImageView.accessibilityTraits = [.button, .image]
+        profileImageView.accessibilityLabel = "Imagem de perfil do usuário. Toque duas vezes para alterar a foto"
+
 
         
         profileImageView.image = profileViewModel.getProfileImage()
@@ -438,15 +441,26 @@ class ProfileViewController: UIViewController {
     
     // Empty label for whern the user selected nothing yet
     private func makeEmptyLabel(text: String) -> UIView {
-        let label = UILabel()
-        label.text = text
-        label.font = FontHelper.roundedFont(textStyle: .body)
-        label.textAlignment = .center
-        label.numberOfLines = 0
-        label.backgroundColor = UIColor(named: "Green1") ?? .systemGreen
-        label.layer.cornerRadius = 8
-        label.clipsToBounds = true
-        return label
+        let container = RoundedGreenSquareView()
+            container.translatesAutoresizingMaskIntoConstraints = false
+            let label = UILabel()
+            label.text = text
+            label.font = FontHelper.roundedFont(textStyle: .body)
+            label.textAlignment = .center
+            label.textColor = UIColor(named: "Green4")
+            label.numberOfLines = 0
+            label.translatesAutoresizingMaskIntoConstraints = false
+
+            container.addSubview(label)
+
+            NSLayoutConstraint.activate([
+                label.centerXAnchor.constraint(equalTo: container.centerXAnchor),
+                label.centerYAnchor.constraint(equalTo: container.centerYAnchor),
+                label.leadingAnchor.constraint(greaterThanOrEqualTo: container.leadingAnchor, constant: 12),
+                label.trailingAnchor.constraint(lessThanOrEqualTo: container.trailingAnchor, constant: -12)
+            ])
+
+            return container
     }
     
     private func makeVisitsSection() -> UIView {
@@ -509,7 +523,7 @@ class ProfileViewController: UIViewController {
         return container
     }
     
-    
+    // Cria a secçao de favoritos
     private func makeFavoritesSection() -> UIView {
         let container = RoundedGreenSquareView()
         container.translatesAutoresizingMaskIntoConstraints = false
@@ -561,7 +575,7 @@ class ProfileViewController: UIViewController {
     
     
     
-    // Creating the set up of the visit card
+    // Cria o setup do card de visita
     private func makeVisitCard(day: String, date: String, month: String, color: UIColor, index: Int) -> UIView {
         let card = UIView()
         card.translatesAutoresizingMaskIntoConstraints = false
@@ -607,13 +621,24 @@ class ProfileViewController: UIViewController {
             monthLabel.centerXAnchor.constraint(equalTo: card.centerXAnchor)
         ])
         
+        // Gesture
         let tapGesture = UITapGestureRecognizer(target: self, action: #selector(visitCardTapped(_:)))
         card.addGestureRecognizer(tapGesture)
         card.isUserInteractionEnabled = true
         card.tag = index
+
+        // Label de leitura de Data comppleta
+        if let visit = visitViewModel.visit(at: index),
+           let visitDate = visit.date {
+            let (fullDay, fullDate, fullMonth) = VisitViewModel.formatDateComponents(from: visitDate, abbreviated: false)
+            card.isAccessibilityElement = true
+            card.accessibilityLabel = "Visita agendada para \(fullDay), dia \(fullDate) de \(fullMonth)"
+        }
+        
         return card
     }
     
+    // Açao ao clicar numa visita
     @objc private func visitCardTapped(_ gesture: UITapGestureRecognizer) {
         guard let cardView = gesture.view else { return }
         let index = cardView.tag
@@ -690,7 +715,7 @@ class ProfileViewController: UIViewController {
     }
     
     
-    
+    // Açao aoclicar num card favorito
     @objc private func favoriteCardTapped(_ gesture: UITapGestureRecognizer) {
         guard let cardView = gesture.view,
               let title = cardView.accessibilityLabel else { return }
@@ -708,9 +733,13 @@ class ProfileViewController: UIViewController {
                 detailVC.activityName = activity.name ?? "Atividade"
                 detailVC.outline = activity.outline ?? "Sem descrição disponível."
                 detailVC.imageName = activity.image ?? ""
-                
+                let backItem = UIBarButtonItem()
+                backItem.accessibilityLabel = "Voltar para o perfil"
+                navigationItem.backBarButtonItem = backItem
+
                 navigationController?.pushViewController(detailVC, animated: true)
             }
+
         } catch {
             print("Erro ao buscar atividade favorita: \(error.localizedDescription)")
         }
