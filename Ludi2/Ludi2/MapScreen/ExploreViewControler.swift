@@ -8,7 +8,21 @@
 import UIKit
 import MapKit
 
-class ExploreViewController: UIViewController, UISearchResultsUpdating {
+class ExploreViewController: UIViewController, UISearchResultsUpdating, UICollectionViewDataSource, UICollectionViewDelegateFlowLayout {
+    
+    let exploreViewModel = ExploreViewModel()
+    
+    var collectionView: UICollectionView = {
+        let layout = UICollectionViewFlowLayout()
+        layout.scrollDirection = .horizontal
+        let cv = UICollectionView(frame: .zero, collectionViewLayout: layout)
+        cv.translatesAutoresizingMaskIntoConstraints = false
+        cv.backgroundColor = .clear
+        cv.register(FilterCells.self, forCellWithReuseIdentifier: FilterCells.identifier)
+        cv.register(TypeCell.self, forCellWithReuseIdentifier: TypeCell.identifier)
+        cv.register(UICollectionViewCell.self, forCellWithReuseIdentifier: "cell")
+        return cv
+    }()
     
     lazy var mapView: MKMapView = {
         let map = MKMapView()
@@ -35,7 +49,7 @@ class ExploreViewController: UIViewController, UISearchResultsUpdating {
         var config = UIButton.Configuration.plain()
         config.title = "Filtrar"
         config.image = UIImage(systemName: "chevron.right")
-
+        
         config.titleTextAttributesTransformer = UIConfigurationTextAttributesTransformer { incoming in
             var titlefilter = incoming
             
@@ -63,7 +77,7 @@ class ExploreViewController: UIViewController, UISearchResultsUpdating {
             top: 0, leading: 12,
             bottom: 0, trailing: 12
         )
-
+        
         let btn = UIButton(configuration: config, primaryAction: nil)
         btn.translatesAutoresizingMaskIntoConstraints = false
         return btn
@@ -101,6 +115,13 @@ class ExploreViewController: UIViewController, UISearchResultsUpdating {
         addPlacePins()
     }
     
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        collectionView.reloadData()
+        mapView.removeAnnotations(mapView.annotations)
+        addPlacePins()
+    }
+
     private func setupUI() {
         
         view.addSubview(mapView)
@@ -124,25 +145,128 @@ class ExploreViewController: UIViewController, UISearchResultsUpdating {
         view.bringSubviewToFront(headerView)
         
         //constraints do botao de filtrar
-        headerView.addSubview(filterButton)
+        headerView.addSubview(collectionView)
         NSLayoutConstraint.activate([
-            filterButton.topAnchor.constraint(
-              equalTo: headerView.safeAreaLayoutGuide.topAnchor,
-              constant: 3
+            collectionView.topAnchor.constraint(
+                equalTo: headerView.safeAreaLayoutGuide.topAnchor,
+                constant: 3
             ),
-            filterButton.leadingAnchor.constraint(
-              equalTo: headerView.leadingAnchor,
-              constant: 16
+            collectionView.leadingAnchor.constraint(
+                equalTo: headerView.leadingAnchor,
+                constant: 16
             ),
-            filterButton.widthAnchor.constraint(equalToConstant: 108),
-            filterButton.heightAnchor.constraint(equalToConstant: 44)
+            collectionView.trailingAnchor.constraint(
+                equalTo: headerView.trailingAnchor,
+                constant: 16
+            ),
+            collectionView.heightAnchor.constraint(equalToConstant: 44)
         ])
+        
+        //collectionView
+        collectionView.dataSource = self
+        collectionView.delegate = self
     }
     
+    //MARK: Functions to Filter
+    
+    func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
+        
+        if exploreViewModel.filterTypes.isEmpty {
+            return 1
+        }
+        return exploreViewModel.filterTypes.count + 1
+    }
+    
+    func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
+        
+        
+        if exploreViewModel.filterTypes.isEmpty {
+            guard let cell = collectionView.dequeueReusableCell(withReuseIdentifier: FilterCells.identifier , for: indexPath) as? FilterCells  else{
+                fatalError("The table View could not dequeue a Custom CELL.")
+            }
+            cell.configure(with: "Filtrar")
+            return cell
+        }
+        
+        else{
+            
+            if indexPath.row >= self.exploreViewModel.filterTypes.count{
+                guard let cell = collectionView.dequeueReusableCell(withReuseIdentifier: FilterCells.identifier , for: indexPath) as? FilterCells  else{
+                    fatalError("The table View could not dequeue a Custom CELL.")
+                }
+                cell.configure(with: "Mais")
+                return cell
+            }
+            
+            guard let cell = collectionView.dequeueReusableCell(withReuseIdentifier: TypeCell.identifier , for: indexPath) as? TypeCell  else{
+                fatalError("The table View could not dequeue a Custom CELL.")
+            }
+            let textLabel = exploreViewModel.filterTypes[indexPath.item].rawValue
+            cell.configure(with: textLabel, and: "Orange2")
+            
+            return cell
+        }
+    }
+    
+    func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, sizeForItemAt indexPath: IndexPath) -> CGSize {
+        
+        if exploreViewModel.filterTypes.isEmpty {
+            return CGSize(width: 120, height: 44)
+        }
+        
+        else if indexPath.row >= self.exploreViewModel.filterTypes.count{
+            return CGSize(width: 120, height: 44)
+        }
+        let text = exploreViewModel.filterTypes[indexPath.item].rawValue
+        let label = UILabel()
+        label.font = .rounded(ofSize: 17, weight: .medium)
+        label.text = text
+        label.sizeToFit()
+        
+        let padding: CGFloat = 32 // 16 left + 16 right, ajuste se quiser
+        let width = label.frame.width + padding
+        
+        return CGSize(width: width, height: 44)
+    }
+    
+    func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
+        
+        let filterOptionsVC = FilterOptionsViewController()
+        filterOptionsVC.parentViewModel = self.exploreViewModel
+        if exploreViewModel.filterTypes.isEmpty{
+            navigationItem.backButtonDisplayMode = .minimal
+            navigationController?.pushViewController(filterOptionsVC, animated: true)
+        }
+        else if indexPath.row >= self.exploreViewModel.filterTypes.count{
+            navigationItem.backButtonDisplayMode = .minimal
+            navigationController?.pushViewController(filterOptionsVC, animated: true)
+        }
+        else{
+            exploreViewModel.filterTypes.remove(at: indexPath.row)
+            collectionView.reloadData()
+            mapView.removeAnnotations(mapView.annotations)
+            addPlacePins()
+        }
+        
+    }
+    
+    //MARK: Functions to add Pins
     private func addPlacePins() {
+        
+        
         ActivitiesManager.shared.places.forEach { place in
-            let pin = MapPin(place: place)
-            mapView.addAnnotation(pin)
+            if exploreViewModel.filterTypes.isEmpty{
+                let pin = MapPin(place: place)
+                mapView.addAnnotation(pin)
+            }
+            else{
+                for activity in place.activities {
+                    if activity.types.contains(where: {exploreViewModel.filterTypes.contains($0)}){
+                        let pin = MapPin(place: place)
+                        mapView.addAnnotation(pin)
+                    }
+                }
+            }
         }
         
         if let name = focusedActivityName {
@@ -292,3 +416,6 @@ extension ExploreViewController: MKMapViewDelegate {
 #Preview {
     ExploreViewController()
 }
+
+
+//

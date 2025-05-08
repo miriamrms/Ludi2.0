@@ -23,7 +23,7 @@ class Activity{
     }
 }
 
-enum ActivityTypes: String{
+enum ActivityTypes: String, CaseIterable{
     case aprendizagem = "Aprendizagem"
     case alimentacao = "Alimentação"
     case sensorial = "Atividades Sensorial"
