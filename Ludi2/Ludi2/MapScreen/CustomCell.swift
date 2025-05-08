@@ -43,7 +43,7 @@ class FilterCells: UICollectionViewCell {
         let variable = UIImageView(image: img)
         variable.translatesAutoresizingMaskIntoConstraints = false
         variable.contentMode = .scaleAspectFit
-        variable.tintColor = .black
+        variable.tintColor = UIColor(named: "Black")
         return variable
     }()
     
@@ -101,7 +101,7 @@ class TypeCell: UICollectionViewCell {
     var buttonText: UILabel = {
         let variable = UILabel()
         variable.numberOfLines = 0
-        variable.backgroundColor = UIColor(named: "Orange2")
+        variable.backgroundColor = UIColor(named: "Orange1")
         variable.textAlignment = .center
         variable.translatesAutoresizingMaskIntoConstraints = false
         variable.font = .rounded(ofSize: 17, weight: .medium)
@@ -119,8 +119,9 @@ class TypeCell: UICollectionViewCell {
         fatalError("init(coder:) has not been implemented")
     }
     
-    public func configure(with text: String){
+    public func configure(with text: String, and bgColor: String){
         self.buttonText.text = text
+        self.buttonText.backgroundColor = UIColor(named: bgColor)
     }
     
     private func setupView(){

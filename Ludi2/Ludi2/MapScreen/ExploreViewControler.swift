@@ -118,6 +118,11 @@ class ExploreViewController: UIViewController, UISearchResultsUpdating, UICollec
         addPlacePins()
     }
     
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        collectionView.reloadData()
+    }
+
     private func setupUI() {
         
         view.addSubview(mapView)
@@ -141,25 +146,10 @@ class ExploreViewController: UIViewController, UISearchResultsUpdating, UICollec
         view.bringSubviewToFront(headerView)
         
         //constraints do botao de filtrar
-        headerView.addSubview(filterButton)
-        NSLayoutConstraint.activate([
-            filterButton.topAnchor.constraint(
-                equalTo: headerView.safeAreaLayoutGuide.topAnchor,
-                constant: 3
-            ),
-            filterButton.leadingAnchor.constraint(
-                equalTo: headerView.leadingAnchor,
-                constant: 16
-            ),
-            filterButton.widthAnchor.constraint(equalToConstant: 108),
-            filterButton.heightAnchor.constraint(equalToConstant: 44)
-        ])
-        
-        //constraints do botao de filtrar
         headerView.addSubview(collectionView)
         NSLayoutConstraint.activate([
             collectionView.topAnchor.constraint(
-                equalTo: filterButton.bottomAnchor,
+                equalTo: headerView.safeAreaLayoutGuide.topAnchor,
                 constant: 3
             ),
             collectionView.leadingAnchor.constraint(
@@ -185,7 +175,7 @@ class ExploreViewController: UIViewController, UISearchResultsUpdating, UICollec
         if exploreViewModel.filterTypes.isEmpty {
             return 1
         }
-        return exploreViewModel.filterTypes.count
+        return exploreViewModel.filterTypes.count + 1
     }
     
     func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
@@ -213,7 +203,7 @@ class ExploreViewController: UIViewController, UISearchResultsUpdating, UICollec
                 fatalError("The table View could not dequeue a Custom CELL.")
             }
             let textLabel = exploreViewModel.filterTypes[indexPath.item].rawValue
-            cell.configure(with: textLabel)
+            cell.configure(with: textLabel, and: "Orange2")
             
             return cell
         }
@@ -225,6 +215,9 @@ class ExploreViewController: UIViewController, UISearchResultsUpdating, UICollec
             return CGSize(width: 120, height: 44)
         }
         
+        else if indexPath.row >= self.exploreViewModel.filterTypes.count{
+            return CGSize(width: 120, height: 44)
+        }
         let text = exploreViewModel.filterTypes[indexPath.item].rawValue
         let label = UILabel()
         label.font = .rounded(ofSize: 17, weight: .medium)
@@ -235,6 +228,25 @@ class ExploreViewController: UIViewController, UISearchResultsUpdating, UICollec
         let width = label.frame.width + padding
         
         return CGSize(width: width, height: 44)
+    }
+    
+    func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
+        
+        let filterOptionsVC = FilterOptionsViewController()
+        filterOptionsVC.parentViewModel = self.exploreViewModel
+        if exploreViewModel.filterTypes.isEmpty{
+            navigationItem.backButtonDisplayMode = .minimal
+            navigationController?.pushViewController(filterOptionsVC, animated: true)
+        }
+        else if indexPath.row >= self.exploreViewModel.filterTypes.count{
+            navigationItem.backButtonDisplayMode = .minimal
+            navigationController?.pushViewController(filterOptionsVC, animated: true)
+        }
+        else{
+            exploreViewModel.filterTypes.remove(at: indexPath.row)
+            collectionView.reloadData()
+        }
+        
     }
     
     //MARK: Functions to add Pins

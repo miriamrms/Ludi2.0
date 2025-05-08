@@ -12,7 +12,8 @@ class ExploreViewModel {
     
     //MARK: Variables to filter
     
-    var filterTypes: [ActivityTypes] = [.alimentacao, .aprendizagem, .natureza, .autonomia]
+    var filterTypes: [ActivityTypes] = []
+    let allFilterTypes: [ActivityTypes] = [.aprendizagem, .alimentacao, .fisico, .relaxamento, .sensorial, .criatividade, .autonomia, .natureza, .interacaoFisica, .seguranca]
     var showTags: Bool = false
     
     
