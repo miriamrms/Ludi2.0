@@ -15,7 +15,7 @@ class AddVisitViewController: UIViewController {
     var dateText: String?
     var temperatureText: String?
     var selectedNotificationOffset: TimeInterval?
-    var selectedDateAndTime: Date?  // Variável para armazenar a data e hora combinadas
+    var selectedDateAndTime: Date? 
     
     private let infoLabel: UILabel = {
         let label = UILabel()

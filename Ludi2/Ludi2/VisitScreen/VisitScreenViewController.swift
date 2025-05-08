@@ -56,6 +56,8 @@ class VisitScreenViewController: UIViewController {
         view.layer.shadowOffset = CGSize(width: 0, height: 4)
         view.layer.shadowRadius = 12
         view.layer.masksToBounds = false
+        view.layer.borderWidth = 0.5
+        view.layer.borderColor = UIColor(named: "Green3")?.cgColor
         return view
     }()
     
@@ -270,7 +272,7 @@ class VisitScreenViewController: UIViewController {
         guard let cardView = gesture.view else { return }
         let index = cardView.tag
         guard let visit = visitViewModel.visit(at: index) else { return }
-        let editVC = EditVisitViewController()
+        let editVC = EditVisitViewController(visitSelected: visit)
         editVC.visit = visit // :marca_de_verificação_branca: Passe a visita para a próxima tela
         navigationController?.pushViewController(editVC, animated: true)
     }
@@ -299,6 +301,9 @@ class VisitScreenViewController: UIViewController {
         container.layer.shadowOffset = CGSize(width: 0, height: 4)
         container.layer.shadowRadius = 12
         container.layer.masksToBounds = false
+        container.layer.borderWidth = 0.5
+        container.layer.borderColor = UIColor(named: "Green3")?.cgColor
+        
         
         let titleLabel = UILabel()
         titleLabel.text = "Agende sua primeira visita"
@@ -373,6 +378,9 @@ class VisitScreenViewController: UIViewController {
         container.layer.shadowOffset = CGSize(width: 0, height: 4)
         container.layer.shadowOpacity = 0.12
         container.layer.shadowRadius = 6
+        container.layer.borderWidth = 0.5
+        container.layer.borderColor = UIColor(named: "Green3")?.cgColor
+        
         
         let foodButton = createTipButton(title: "Alimentação", imageName: "Fruits", isSystemImage: false, action: #selector(openFood))
         foodButton.backgroundColor = UIColor(named: "Yellow2")
@@ -633,12 +641,12 @@ class VisitScreenViewController: UIViewController {
         imageView.image = images[sender.tag]
         
         for button in dayButtons {
-            button.backgroundColor = UIColor(named: "Green4")
-            button.setTitleColor(.white, for: .normal)
+            button.backgroundColor = UIColor(named: "Green3")
+            button.setTitleColor(.black, for: .normal)
         }
         
-        sender.backgroundColor = UIColor(named: "Green2")
-        sender.setTitleColor(.black, for: .normal)
+        sender.backgroundColor = UIColor(named: "Green5")
+        sender.setTitleColor(.white, for: .normal)
     }
     
     @objc func openAddVisit() {
