@@ -124,7 +124,7 @@ class YourVisitsViewController: UIViewController, UITableViewDataSource, UITable
 
         guard let visit = viewModel.visit(at: indexPath.row) else { return }
 
-        let editVC = EditVisitViewController()
+        let editVC = EditVisitViewController(visitSelected: visit)
         editVC.visit = visit
         
         navigationItem.backButtonDisplayMode = .minimal

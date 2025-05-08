@@ -620,7 +620,7 @@ class ProfileViewController: UIViewController {
         
         guard let visit = visitViewModel.visit(at: index) else { return }
         
-        let editVC = EditVisitViewController()
+        let editVC = EditVisitViewController(visitSelected: visit)
         editVC.visit = visit
         
         navigationItem.backButtonDisplayMode = .minimal

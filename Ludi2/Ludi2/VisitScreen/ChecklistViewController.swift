@@ -71,6 +71,15 @@ class ChecklistViewController: UIViewController, UITableViewDataSource, UITableV
         tableView.register(ChecklistCell.self, forCellReuseIdentifier: "ChecklistCell")
         tableView.separatorStyle = .none
         tableView.translatesAutoresizingMaskIntoConstraints = false
+        tableView.layer.cornerRadius = 8
+//        tableView.layer.masksToBounds = false
+        tableView.layer.shadowColor = UIColor.shadow.cgColor
+        tableView.layer.shadowOpacity = 0.08
+        tableView.layer.shadowOffset = CGSize(width: 0, height: 4)
+        tableView.layer.shadowRadius = 8
+        tableView.layer.borderWidth = 0.5
+        tableView.layer.borderColor = UIColor(named: "Green3")?.cgColor
+
         
         NSLayoutConstraint.activate([
             tableView.topAnchor.constraint(equalTo: view.topAnchor),
