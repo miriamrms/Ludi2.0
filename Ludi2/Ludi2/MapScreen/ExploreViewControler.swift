@@ -185,6 +185,7 @@ class ExploreViewController: UIViewController, UISearchResultsUpdating, UICollec
                 fatalError("The table View could not dequeue a Custom CELL.")
             }
             cell.configure(with: "Filtrar")
+            cell.accessibilityLabel = "Botão de Filtrar"
             return cell
         }
         
@@ -195,6 +196,7 @@ class ExploreViewController: UIViewController, UISearchResultsUpdating, UICollec
                     fatalError("The table View could not dequeue a Custom CELL.")
                 }
                 cell.configure(with: "Mais")
+                cell.accessibilityLabel = "Botão: Ver mais filtros"
                 return cell
             }
             
@@ -203,7 +205,7 @@ class ExploreViewController: UIViewController, UISearchResultsUpdating, UICollec
             }
             let textLabel = exploreViewModel.filterTypes[indexPath.item].rawValue
             cell.configure(with: textLabel, and: "Orange2")
-            
+            cell.accessibilityLabel = "Botão de \(textLabel)"
             return cell
         }
     }

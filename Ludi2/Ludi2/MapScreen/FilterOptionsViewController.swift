@@ -89,6 +89,7 @@ class FilterOptionsViewController: UIViewController, UICollectionViewDataSource,
                 cell.configure(with: textLabel, and: "Orange1")
             }
             
+            cell.accessibilityLabel = "Botão de \(textLabel)"
         }
         return cell
     }

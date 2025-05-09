@@ -10,12 +10,14 @@ import Foundation
 class Tip{
     var name: String
     var image: String
+    var imageAltText: String
     var needs: [String]
     var description: String
     
-    init(name: String, image: String, needs: [String], description: String) {
+    init(name: String, image: String, imageAltText: String, needs: [String], description: String) {
         self.name = name
         self.image = image
+        self.imageAltText = imageAltText
         self.needs = needs
         self.description = description
     }

@@ -67,6 +67,7 @@ extension TipsView:  UITableViewDelegate, UITableViewDataSource{
         let bgColor = self.bgColor
         cell.configure(with: imageName, and: name, and: bgColor)
         cell.backgroundColor = .clear
+        cell.accessibilityLabel = "Botão da dica \(indexPath.section + 1). Nome:\(name)"
         cell.selectedBackgroundView = createSelectedBackgroundView()
         
         return cell

@@ -84,5 +84,5 @@ class DetailedTipListComponent: UITableViewCell{
 }
 
 #Preview{
-    DetailedTipViewController(type: .hygiene, tip: Tip(name: "Tip Teste", image: "tent", needs: ["sss"], description: ""))
+    DetailedTipViewController(type: .hygiene, tip: Tip(name: "Tip Teste", image: "tent", imageAltText: "", needs: ["sss"], description: ""))
 }
