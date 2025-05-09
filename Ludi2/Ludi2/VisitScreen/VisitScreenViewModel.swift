@@ -26,4 +26,8 @@ class VisitScreenViewModel{
         self.visits = coreDataManager.fetchVisit()
     }
     
+    func deleteVisit(visit: Visit){
+        coreDataManager.deleteVisit(visit: visit)
+    }
+    
 }

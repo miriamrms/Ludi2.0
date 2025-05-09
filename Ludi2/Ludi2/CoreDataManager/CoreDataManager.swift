@@ -145,5 +145,9 @@ public class CoreDataManager {
         }
     }
     
+    func deleteVisit(visit: Visit){
+        context.delete(visit)
+        save()
+    }
     
 }
