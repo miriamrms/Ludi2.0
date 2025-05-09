@@ -23,7 +23,7 @@ class ChecklistViewController: UIViewController, UITableViewDataSource, UITableV
     private let notifyButton: UIButton = {
         let button = UIButton(type: .system)
         button.setTitle("  Ativar notificação", for: .normal)
-        button.setTitleColor(.black, for: .normal)
+        button.setTitleColor(UIColor(named: "Green5"), for: .normal)
         button.backgroundColor = UIColor(named: "Green1")
         button.layer.cornerRadius = 12
         button.titleLabel?.font = UIFont.boldSystemFont(ofSize: 16)
