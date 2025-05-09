@@ -12,9 +12,10 @@ class ChecklistViewController: UIViewController, UITableViewDataSource, UITableV
     
     var selectedDateAndTime: Date?
     
-    private var items: [ChecklistItem] = [ChecklistItem(text: "", isChecked: false)]
+    var items: [ChecklistItem] = [ChecklistItem(text: "", isChecked: false)]
     
     private let tableView = UITableView()
+    
     
     
     weak var parentViewModel: VisitScreenViewModel?
@@ -23,12 +24,16 @@ class ChecklistViewController: UIViewController, UITableViewDataSource, UITableV
         let button = UIButton(type: .system)
         button.setTitle("  Ativar notificação", for: .normal)
         button.setTitleColor(.black, for: .normal)
-        button.backgroundColor = .white
+        button.backgroundColor = UIColor(named: "Green1")
         button.layer.cornerRadius = 12
         button.titleLabel?.font = UIFont.boldSystemFont(ofSize: 16)
+        //adicionar icone de seta posteriormente e alinhar à esquerda
+//        button.contentHorizontalAlignment = .left
+//        button.contentEdgeInsets = UIEdgeInsets(top: 0, left: 16, bottom: 0, right: 0)
+//        button.titleEdgeInsets = UIEdgeInsets(top: 0, left: 8, bottom: 0, right: 0)
         let bellImage = UIImage(systemName: "bell")?.withRenderingMode(.alwaysTemplate)
         button.setImage(bellImage, for: .normal)
-        button.tintColor = .black 
+        button.tintColor = UIColor(named: "Green5")
         button.translatesAutoresizingMaskIntoConstraints = false
         button.addTarget(self, action: #selector(scheduleNotification), for: .touchUpInside)
         button.layer.shadowColor = UIColor.black.cgColor
@@ -72,6 +77,7 @@ class ChecklistViewController: UIViewController, UITableViewDataSource, UITableV
         tableView.separatorStyle = .none
         tableView.translatesAutoresizingMaskIntoConstraints = false
         tableView.layer.cornerRadius = 8
+        tableView.backgroundColor = UIColor(named: "Green1")
 //        tableView.layer.masksToBounds = false
         tableView.layer.shadowColor = UIColor.shadow.cgColor
         tableView.layer.shadowOpacity = 0.08
@@ -87,8 +93,8 @@ class ChecklistViewController: UIViewController, UITableViewDataSource, UITableV
             tableView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
             tableView.bottomAnchor.constraint(equalTo: notifyButton.topAnchor, constant: -16),
 
-            notifyButton.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 20),
-            notifyButton.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -20),
+            notifyButton.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            notifyButton.trailingAnchor.constraint(equalTo: view.trailingAnchor),
             notifyButton.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor, constant: -16),
             notifyButton.heightAnchor.constraint(equalToConstant: 44)
         ])

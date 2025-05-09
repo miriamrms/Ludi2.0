@@ -16,16 +16,21 @@ class ChecklistCell: UITableViewCell, UITextFieldDelegate {
     
     override init(style: UITableViewCell.CellStyle, reuseIdentifier: String?) {
         super.init(style: style, reuseIdentifier: reuseIdentifier)
+        contentView.backgroundColor = UIColor(named: "Green1")
+        backgroundColor = UIColor.clear
         
         checkbox.setImage(UIImage(systemName: "square"), for: .normal)
-        checkbox.tintColor = .gray
+        checkbox.tintColor = UIColor(named: "Green4")
         checkbox.translatesAutoresizingMaskIntoConstraints = false
         
         textField.placeholder = "Escreva aqui..."
         textField.font = UIFont.systemFont(ofSize: 16)
-        textField.textColor = .darkGray
+        textField.textColor = UIColor(named: "Green1")
         textField.translatesAutoresizingMaskIntoConstraints = false
         textField.delegate = self
+        textField.backgroundColor = UIColor(named: "Green1")
+        textField.isOpaque = false
+
         
         contentView.addSubview(checkbox)
         contentView.addSubview(textField)
