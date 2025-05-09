@@ -91,16 +91,24 @@ class ExploreViewController: UIViewController, UISearchResultsUpdating, UICollec
     override func viewDidLoad() {
         super.viewDidLoad()
         
-        // fazer com que o search fique dentro dos limites dessa view
-        definesPresentationContext = true
-        
         title = "Mapa"
-        let searchController = UISearchController(searchResultsController: nil)
-        searchController.searchResultsUpdater = self
-        searchController.obscuresBackgroundDuringPresentation = false
-        searchController.searchBar.placeholder = "Busque por locais ou atividades"
         
+        let resultsVC = SearchResultsViewController()
+        resultsVC.didSelectPlace = { [weak self] place in
+          guard let self = self else { return }
+          // fecha a busca
+          self.navigationItem.searchController?.isActive = false
+          // foca no pino
+          self.focusOnPin(named: place.name)
+        }
+
+        let searchController = UISearchController(searchResultsController: resultsVC)
+        searchController.searchResultsUpdater = self
+        searchController.obscuresBackgroundDuringPresentation = true
+        searchController.searchBar.placeholder = "Busque por locais"
         navigationItem.searchController = searchController
+        // fazer com que a search bar fique nos limites da view
+        definesPresentationContext = true
         
         // Deixa a nav bar translúcida para sobrepor a headerView
         navigationController?.navigationBar.isTranslucent = true
@@ -346,7 +354,18 @@ class ExploreViewController: UIViewController, UISearchResultsUpdating, UICollec
     
     // nao ta sendo usada no momento, mas vai servir para ir atualizando os resultados enquanto o usuario pesquisa
     func updateSearchResults(for searchController: UISearchController) {
-        let query = searchController.searchBar.text ?? ""
+      guard let query = searchController.searchBar.text?.lowercased(),
+            let resultsVC = searchController.searchResultsController as? SearchResultsViewController
+      else { return }
+
+      if query.isEmpty {
+        resultsVC.filteredPlaces = ActivitiesManager.shared.places
+      } else {
+        resultsVC.filteredPlaces = ActivitiesManager.shared.places.filter {
+          $0.name.lowercased().contains(query)
+        }
+      }
+      resultsVC.tableView.reloadData()
     }
 }
 

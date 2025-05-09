@@ -12,11 +12,23 @@ class CustomButton: UIButton {
     var place: String?
 }
 
-class PlaceDetailViewController: UIViewController, UIPageViewControllerDataSource, UIPageViewControllerDelegate {
-    
+class ActivityPageViewController: UIViewController {
+    let activity: Activity
+    let pageIndex: Int
+
+    init(activity: Activity, pageIndex: Int) {
+        self.activity = activity
+        self.pageIndex = pageIndex
+        super.init(nibName: nil, bundle: nil)
+    }
+    required init?(coder: NSCoder) {
+        fatalError("init(coder:) has not been implemented")
+    }
+}
+
+class PlaceDetailViewController: UIViewController {
     // MARK: – Propriedade pública para receber o Place
     var place: Place!
-    
     let viewModel = PlaceSheetViewModel()
     
     // MARK: – Subviews da sheet
@@ -29,44 +41,22 @@ class PlaceDetailViewController: UIViewController, UIPageViewControllerDataSourc
         return iconim
     }()
     
-    private let titleLabel: UILabel = {
+    private var titleLabel: UILabel = {
         let titlelbl = UILabel()
-        
-        // compatível com dynamic type
-        let baseDesc = UIFontDescriptor
-            .preferredFontDescriptor(withTextStyle: .headline)
-        // sf pro rounded
-        let roundedDesc = baseDesc.withDesign(.rounded) ?? baseDesc
-        // define o weight
-        let traits: [UIFontDescriptor.TraitKey: Any] = [
-            .weight: UIFont.Weight.regular
-        ]
-        // adiciona o weight ao texto
-        let roundedWithWeight = roundedDesc.addingAttributes([
-            UIFontDescriptor.AttributeName.traits: traits
-        ])
-        titlelbl.font = UIFont(descriptor: roundedWithWeight, size: 15)
-        titlelbl.textColor = .green5
         titlelbl.numberOfLines = 0
         titlelbl.translatesAutoresizingMaskIntoConstraints = false
+        titlelbl.font = .rounded(ofSize: 15, weight: .regular)
+        titlelbl.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
         return titlelbl
     }()
     
-    private let descriptionLabel: UILabel = {
+    
+    private var descriptionLabel: UILabel = {
         let desclbl = UILabel()
-        let baseDesc = UIFontDescriptor
-            .preferredFontDescriptor(withTextStyle: .body)
-        let roundedDesc = baseDesc.withDesign(.rounded) ?? baseDesc
-        let traits: [UIFontDescriptor.TraitKey: Any] = [
-            .weight: UIFont.Weight.regular
-        ]
-        let descWithWeight = roundedDesc.addingAttributes([
-            UIFontDescriptor.AttributeName.traits: traits
-        ])
-        desclbl.font = UIFont(descriptor: descWithWeight, size: 13)
-        desclbl.textColor = .green5
         desclbl.numberOfLines = 3
         desclbl.translatesAutoresizingMaskIntoConstraints = false
+        desclbl.font = .rounded(ofSize: 13, weight: .regular)
+        desclbl.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
         return desclbl
     }()
     
@@ -105,8 +95,8 @@ class PlaceDetailViewController: UIViewController, UIPageViewControllerDataSourc
     private let pageControl: UIPageControl = {
         let pc = UIPageControl()
         pc.currentPage = 0
-        pc.pageIndicatorTintColor = .lightGray
-        pc.currentPageIndicatorTintColor = .darkGray
+        pc.pageIndicatorTintColor = .gray3
+        pc.currentPageIndicatorTintColor = .green5
         pc.translatesAutoresizingMaskIntoConstraints = false
         return pc
     }()
@@ -120,7 +110,6 @@ class PlaceDetailViewController: UIViewController, UIPageViewControllerDataSourc
     override func viewDidLoad() {
         super.viewDidLoad()
         view.backgroundColor = .green2
-        
         navigationItem.rightBarButtonItem = UIBarButtonItem(
             barButtonSystemItem: .done,
             target: self,
@@ -139,7 +128,6 @@ class PlaceDetailViewController: UIViewController, UIPageViewControllerDataSourc
         view.addSubview(descriptionLabel)
         view.addSubview(dividerView)
         view.addSubview(pageContainerView)
-        //        view.addSubview(pageControl)
         pageContainerView.addSubview(pageControl)
         
         NSLayoutConstraint.activate([
@@ -193,19 +181,19 @@ class PlaceDetailViewController: UIViewController, UIPageViewControllerDataSourc
         pageControl.numberOfPages = activityPages.count
         
         // mostra a primeira página sem animação
-        if let first = activityPages.first {
-            let vc = makePage(for: first)
-            pageViewController.setViewControllers([vc], direction: .forward, animated: false)
-            pageControl.currentPage = 0
-        }
+        guard let first = activityPages.first else { return }
+                let vc = makePage(for: first, at: 0)
+                pageViewController.setViewControllers([vc], direction: .forward, animated: false)
+                pageControl.currentPage = 0
+        
     }
     
-    private func makePage(for activity: Activity) -> UIViewController {
-        let placeName = self.place.name
-        let vc = UIViewController()
+    private func makePage(for activity: Activity, at index: Int) -> UIViewController {
+//        let placeName = self.place.name
+        let vc = ActivityPageViewController(activity: activity, pageIndex: index)
         vc.view.backgroundColor = .green1
         
-        let heartButton: CustomButton = {
+    
             let heart = CustomButton(type: .custom)
             //            let config = UIImage.SymbolConfiguration(pointSize: 29, weight: .semibold)
             //
@@ -214,15 +202,17 @@ class PlaceDetailViewController: UIViewController, UIPageViewControllerDataSourc
             
             heart.setImage(outline, for: .normal)
             heart.setImage(filled,  for: .selected)
-            //                heart.tintColor = .greenDark2
             heart.translatesAutoresizingMaskIntoConstraints = false
             heart.backgroundColor = .systemBackground
-            return heart
-        }()
         
-        heartButton.activity = activity
-        heartButton.place = placeName
-        heartButton.addTarget(self,
+        heart.isSelected = viewModel.isFavorited(
+             activity: activity,
+             placeName: place.name
+           )
+        
+        heart.activity = activity
+        heart.place = place.name
+        heart.addTarget(self,
                               action: #selector(heartButtonTapped(_:)),
                               for: .touchUpInside)
         
@@ -245,40 +235,42 @@ class PlaceDetailViewController: UIViewController, UIPageViewControllerDataSourc
         
         let descLabel: UILabel = {
             let descLabel = UILabel()
-            
-            //            descLabel.font = UIFont(descriptor: roundedWithWeight, size: 15)
             descLabel.numberOfLines = 0
             descLabel.translatesAutoresizingMaskIntoConstraints = false
-            
+
             do {
-                // cria um AttributedString a partir do Markdown
-                var attr = try AttributedString(markdown: activity.description,
-                                                options: .init(interpretedSyntax: .inlineOnlyPreservingWhitespace))
-                // define a fonte base compatível com Dynamic Type
-                attr.font = UIFont.preferredFont(forTextStyle: .body)
-                // e converte para NSAttributedString no label
+                // criação de um AttributedString a partir do markdown
+                var attr = try AttributedString(
+                    markdown: activity.description,
+                    options: .init(interpretedSyntax: .inlineOnlyPreservingWhitespace)
+                )
+
+                let customFont = UIFont.rounded(ofSize: 15, weight: .regular)
+                attr.font = customFont
+
                 descLabel.attributedText = NSAttributedString(attr)
             } catch {
-                // fallback para texto simples
+                // Fallback:
+                descLabel.font = UIFont.rounded(ofSize: 15, weight: .regular)
                 descLabel.text = activity.description
             }
+
             return descLabel
         }()
         
         vc.view.addSubview(nameLabel)
-        vc.view.addSubview(heartButton)
+        vc.view.addSubview(heart)
         vc.view.addSubview(descLabel)
         
         NSLayoutConstraint.activate([
-            nameLabel.centerYAnchor.constraint(equalTo: heartButton.centerYAnchor),
-            //            nameLabel.topAnchor.constraint(equalTo: vc.view.topAnchor, constant: 20),
+            nameLabel.centerYAnchor.constraint(equalTo: heart.centerYAnchor),
             nameLabel.leadingAnchor.constraint(equalTo: vc.view.leadingAnchor, constant: 16),
             nameLabel.trailingAnchor.constraint(equalTo: vc.view.trailingAnchor, constant: -8),
             
-            heartButton.topAnchor.constraint(equalTo: vc.view.topAnchor, constant: 20),
-            heartButton.trailingAnchor.constraint(equalTo: vc.view.trailingAnchor, constant: -16),
-            heartButton.widthAnchor.constraint(equalToConstant: 23),
-            heartButton.heightAnchor.constraint(equalToConstant: 23),
+            heart.topAnchor.constraint(equalTo: vc.view.topAnchor, constant: 20),
+            heart.trailingAnchor.constraint(equalTo: vc.view.trailingAnchor, constant: -16),
+            heart.widthAnchor.constraint(equalToConstant: 23),
+            heart.heightAnchor.constraint(equalToConstant: 23),
             
             
             descLabel.topAnchor.constraint(equalTo: nameLabel.bottomAnchor, constant: 22),
@@ -310,42 +302,37 @@ class PlaceDetailViewController: UIViewController, UIPageViewControllerDataSourc
 }
 
 // MARK: – UIPageViewControllerDataSource
-extension PlaceDetailViewController {
+extension PlaceDetailViewController: UIPageViewControllerDataSource {
     func pageViewController(_ pvc: UIPageViewController,
                             viewControllerBefore viewController: UIViewController
     ) -> UIViewController? {
-        guard let idx = viewControllerIndex(viewController),
-              idx > 0 else { return nil }
-        return makePage(for: activityPages[idx - 1])
+        guard let pageVC = viewController as? ActivityPageViewController,
+              pageVC.pageIndex > 0
+        else { return nil }
+        return makePage(for: activityPages[pageVC.pageIndex - 1],
+                        at: pageVC.pageIndex - 1)
     }
-    
+
     func pageViewController(_ pvc: UIPageViewController,
                             viewControllerAfter viewController: UIViewController
     ) -> UIViewController? {
-        guard let idx = viewControllerIndex(viewController),
-              idx < activityPages.count - 1 else { return nil }
-        return makePage(for: activityPages[idx + 1])
-    }
-    
-    private func viewControllerIndex(_ vc: UIViewController) -> Int? {
-        guard let name = (vc.view.subviews
-            .compactMap { $0 as? UILabel }
-            .first)?.text else { return nil }
-        return activityPages.firstIndex { $0.name == name }
+        guard let pageVC = viewController as? ActivityPageViewController,
+              pageVC.pageIndex < activityPages.count - 1
+        else { return nil }
+        return makePage(for: activityPages[pageVC.pageIndex + 1],
+                        at: pageVC.pageIndex + 1)
     }
 }
 
 // MARK: – UIPageViewControllerDelegate
-extension PlaceDetailViewController {
+extension PlaceDetailViewController: UIPageViewControllerDelegate {
     func pageViewController(_ pvc: UIPageViewController,
                             didFinishAnimating finished: Bool,
                             previousViewControllers: [UIViewController],
                             transitionCompleted completed: Bool) {
         guard completed,
-              let currentVC = pvc.viewControllers?.first,
-              let index = viewControllerIndex(currentVC)
+              let pageVC = pvc.viewControllers?.first as? ActivityPageViewController
         else { return }
-        pageControl.currentPage = index
+        pageControl.currentPage = pageVC.pageIndex
     }
 }
-
