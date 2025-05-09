@@ -51,6 +51,20 @@ class EditVisitViewController: UIViewController {
         return view
     }()
     
+    private let infoContainerView: UIView = {
+        let view = UIView()
+        view.backgroundColor = UIColor(named: "Green1")
+        view.layer.cornerRadius = 12
+        view.layer.shadowColor = UIColor.shadow.cgColor
+        view.layer.shadowOpacity = 0.12
+        view.layer.shadowOffset = CGSize(width: 0, height: 4)
+        view.layer.shadowRadius = 12
+        view.layer.masksToBounds = false
+        view.layer.borderWidth = 0.5
+        view.layer.borderColor = UIColor(named: "Green3")?.cgColor
+        view.translatesAutoresizingMaskIntoConstraints = false
+        return view
+    }()
     
     private let editButton: UIButton = {
         let button = UIButton(type: .system)
@@ -130,15 +144,23 @@ class EditVisitViewController: UIViewController {
         view.backgroundColor = UIColor(named: "Green2")
         setupUI()
         
-        locationLabel.text = locationText ?? "Recife, PE"
-        dateLabel.text = dateText ?? "22/04"
-        temperatureLabel.text = temperatureText ?? "27°"
-        
         title = "Sua Visita"
         
-        let visitTeste = visitSelected
-        print("teste")
-        print(visitSelected.date)
+        // 📆 Formatar a data do visitSelected
+        if let visitDate = visitSelected.date {
+            let formatter = DateFormatter()
+            formatter.dateFormat = "dd MMM EEE" // Ex: 18 Fev Mon
+            formatter.locale = Locale(identifier: "pt_BR")
+            let dateString = formatter.string(from: visitDate)
+            
+            dateLabel.text = dateString
+        } else {
+            dateLabel.text = "Data não disponível"
+        }
+        
+//        locationLabel.text = visitSelected.location ?? "Local não disponível"
+//        temperatureLabel.text = visitSelected.temperature ?? "--°C"
+        
     }
     
     
@@ -164,11 +186,19 @@ class EditVisitViewController: UIViewController {
         view.addSubview(textListLabel)
         
         let checklistVC = ChecklistViewController()
-        checklistVC.parentViewModel = self.visitViewModel
-        addChild(checklistVC)
-        view.addSubview(checklistVC.view)
-        checklistVC.view.translatesAutoresizingMaskIntoConstraints = false
-        checklistVC.didMove(toParent: self)
+            checklistVC.parentViewModel = self.visitViewModel
+
+            if let checklistStrings = visitSelected.checklist as? [String] {
+                checklistVC.items = checklistStrings.map { ChecklistItem(text: $0, isChecked: false) }
+            }
+
+            addChild(checklistVC)
+            view.addSubview(checklistVC.view)
+            checklistVC.view.translatesAutoresizingMaskIntoConstraints = false
+            checklistVC.didMove(toParent: self)
+        
+        view.addSubview(infoContainerView)
+        infoContainerView.addSubview(weatherStackView)
         
         
         // Constraints para a Top Bar (onde ficam os botões e título)
