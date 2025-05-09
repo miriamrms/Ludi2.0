@@ -86,9 +86,18 @@ class EditVisitViewController: UIViewController {
     private let dateLabel: UILabel = {
         let label = UILabel()
         label.font = UIFont.boldSystemFont(ofSize: 14)
-        label.textColor = .darkGray
+        label.textColor = UIColor(named: "Green5")
+        label.textAlignment = .left
         label.translatesAutoresizingMaskIntoConstraints = false
         return label
+    }()
+    
+    private let dateContainer: UIView = {
+        let view = UIView()
+        view.backgroundColor = UIColor(named: "Green1") // Escolha a cor desejada para o fundo
+        view.layer.cornerRadius = 12
+        view.translatesAutoresizingMaskIntoConstraints = false
+        return view
     }()
     
     private let temperatureLabel: UILabel = {
@@ -120,7 +129,7 @@ class EditVisitViewController: UIViewController {
     private let deleteButton: UIButton = {
         let button = UIButton(type: .system)
         button.setTitle("Excluir visita", for: .normal)
-        button.setTitleColor(.white, for: .normal)
+        button.setTitleColor(UIColor(named: "Green1"), for: .normal)
         button.backgroundColor = UIColor(named: "Green5")
         button.layer.cornerRadius = 10
         button.titleLabel?.font = UIFont.boldSystemFont(ofSize: 16)
@@ -153,7 +162,7 @@ class EditVisitViewController: UIViewController {
             formatter.locale = Locale(identifier: "pt_BR")
             let dateString = formatter.string(from: visitDate)
             
-            dateLabel.text = dateString
+            dateLabel.text = dateString.uppercased()
         } else {
             dateLabel.text = "Data não disponível"
         }
@@ -181,7 +190,8 @@ class EditVisitViewController: UIViewController {
         weatherStackView.distribution = .fillEqually
         view.addSubview(weatherStackView)
         
-        view.addSubview(weatherImageView)
+        infoContainerView.addSubview(weatherImageView)
+        infoContainerView.addSubview(dateLabel)
         
         view.addSubview(textListLabel)
         
@@ -213,17 +223,24 @@ class EditVisitViewController: UIViewController {
             editButton.trailingAnchor.constraint(equalTo: topBar.trailingAnchor, constant: -25),
             
             
-            backgroundCard.topAnchor.constraint(equalTo: topBar.bottomAnchor, constant: -20),
-            backgroundCard.centerXAnchor.constraint(equalTo: view.centerXAnchor),
-            backgroundCard.widthAnchor.constraint(equalToConstant: 320),
-            backgroundCard.heightAnchor.constraint(equalToConstant: 84),
+//            backgroundCard.topAnchor.constraint(equalTo: topBar.bottomAnchor, constant: -20),
+//            backgroundCard.centerXAnchor.constraint(equalTo: view.centerXAnchor),
+//            backgroundCard.widthAnchor.constraint(equalToConstant: 320),
+//            backgroundCard.heightAnchor.constraint(equalToConstant: 84),
+//            
+//            weatherStackView.topAnchor.constraint(equalTo: backgroundCard.bottomAnchor, constant: -60),
+//            weatherStackView.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 80),
+//            weatherStackView.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -20),
             
+            infoContainerView.topAnchor.constraint(equalTo: topBar.bottomAnchor, constant: 15),
+            infoContainerView.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 15),
+            infoContainerView.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -15),
+            infoContainerView.heightAnchor.constraint(equalToConstant: 185),
             
-            weatherStackView.topAnchor.constraint(equalTo: backgroundCard.bottomAnchor, constant: -60),
-            weatherStackView.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 80),
-            weatherStackView.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -20),
+            dateLabel.topAnchor.constraint(equalTo: infoContainerView.topAnchor, constant: 20),
+            dateLabel.centerXAnchor.constraint(equalTo: view.centerXAnchor),
             
-            weatherImageView.topAnchor.constraint(equalTo: weatherStackView.bottomAnchor, constant: 20),
+            weatherImageView.topAnchor.constraint(equalTo: dateLabel.bottomAnchor, constant: 10),
             weatherImageView.centerXAnchor.constraint(equalTo: view.centerXAnchor),
             weatherImageView.widthAnchor.constraint(equalToConstant: 350),
             weatherImageView.heightAnchor.constraint(equalToConstant: 150),
@@ -236,8 +253,8 @@ class EditVisitViewController: UIViewController {
             checklistVC.view.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -16),
             checklistVC.view.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor, constant: -60),
             
-            deleteButton.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 35),
-            deleteButton.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -35),
+            deleteButton.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 20),
+            deleteButton.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -20),
             deleteButton.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor, constant: -15),
             deleteButton.heightAnchor.constraint(equalToConstant: 44)
             

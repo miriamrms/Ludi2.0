@@ -172,7 +172,9 @@ class VisitScreenViewController: UIViewController {
         super.viewWillAppear(animated)
         visitViewModel.fetchVisits()
         renderVisitCards()
+        makeVisitsSection()
     }
+    
     
     private func renderVisitCards() {
         // Limpa os subviews antigos
@@ -227,28 +229,30 @@ class VisitScreenViewController: UIViewController {
         card.layer.cornerRadius = 12
         card.layer.masksToBounds = true
         
-        let dayLabel = UILabel() //ajeita as cores do card
+        // Labels
+        let dayLabel = UILabel()
         dayLabel.text = day
         dayLabel.font = UIFont.systemFont(ofSize: 14, weight: .semibold)
-        dayLabel.textColor = UIColor(named: "Black") ?? .black
+        dayLabel.textColor = UIColor(named: "Black")?.resolvedColor(with: UITraitCollection(userInterfaceStyle: .light)) ?? .black
         dayLabel.translatesAutoresizingMaskIntoConstraints = false
         
         let dateLabel = UILabel()
         dateLabel.text = date
         dateLabel.font = UIFont.boldSystemFont(ofSize: 22)
-        dateLabel.textColor = UIColor(named: "Black") ?? .black
+        dateLabel.textColor = UIColor(named: "Black")?.resolvedColor(with: UITraitCollection(userInterfaceStyle: .light)) ?? .black
         dateLabel.translatesAutoresizingMaskIntoConstraints = false
         
         let monthLabel = UILabel()
         monthLabel.text = month
         monthLabel.font = UIFont.systemFont(ofSize: 13)
-        monthLabel.textColor = UIColor(named: "Black") ?? .black
+        monthLabel.textColor = UIColor(named: "Black")?.resolvedColor(with: UITraitCollection(userInterfaceStyle: .light)) ?? .black
         monthLabel.translatesAutoresizingMaskIntoConstraints = false
         
         // Add to card
         card.addSubview(dayLabel)
         card.addSubview(dateLabel)
         card.addSubview(monthLabel)
+        
         NSLayoutConstraint.activate([
             card.widthAnchor.constraint(equalToConstant: 73),
             card.heightAnchor.constraint(equalToConstant: 92),
@@ -262,10 +266,21 @@ class VisitScreenViewController: UIViewController {
             monthLabel.topAnchor.constraint(equalTo: dateLabel.bottomAnchor, constant: 6),
             monthLabel.centerXAnchor.constraint(equalTo: card.centerXAnchor)
         ])
+        
+        // Gesture
         let tapGesture = UITapGestureRecognizer(target: self, action: #selector(visitCardTapped(_:)))
         card.addGestureRecognizer(tapGesture)
         card.isUserInteractionEnabled = true
         card.tag = index
+
+        // Label de leitura de Data comppleta
+        if let visit = visitViewModel.visit(at: index),
+           let visitDate = visit.date {
+            let (fullDay, fullDate, fullMonth) = VisitViewModel.formatDateComponents(from: visitDate, abbreviated: false)
+            card.isAccessibilityElement = true
+            card.accessibilityLabel = "Visita agendada para \(fullDay), dia \(fullDate) de \(fullMonth)"
+        }
+        
         return card
     }
     @objc private func visitCardTapped(_ gesture: UITapGestureRecognizer) {
@@ -495,9 +510,16 @@ class VisitScreenViewController: UIViewController {
             
             // Personalização visual
             button.backgroundColor = UIColor(named: "Green4")
-            button.setTitleColor(.white, for: .normal)
+            button.setTitleColor(UIColor(named: "Green1"), for: .selected)
+            button.isSelected = false
             button.layer.cornerRadius = 8
             button.clipsToBounds = true
+            button.translatesAutoresizingMaskIntoConstraints = false
+            NSLayoutConstraint.activate([
+                button.widthAnchor.constraint(equalToConstant: 36),
+                button.heightAnchor.constraint(equalToConstant: 36)
+            ])
+            
             
             // ✅ Adiciona o botão ao array dayButtons
             dayButtons.append(button)
@@ -599,7 +621,7 @@ class VisitScreenViewController: UIViewController {
             stackView.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 30),
             stackView.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -30),
             
-            markWeather.topAnchor.constraint(equalTo: stackView.topAnchor, constant: 30),
+            markWeather.topAnchor.constraint(equalTo: stackView.topAnchor, constant: 35),
             markWeather.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 20),
             
             nextVisitLabel.topAnchor.constraint(equalTo: stackView.bottomAnchor, constant: 50),
@@ -642,11 +664,11 @@ class VisitScreenViewController: UIViewController {
         
         for button in dayButtons {
             button.backgroundColor = UIColor(named: "Green3")
-            button.setTitleColor(.black, for: .normal)
+            button.setTitleColor(UIColor(named: "Green1"), for: .normal)
         }
         
         sender.backgroundColor = UIColor(named: "Green5")
-        sender.setTitleColor(.white, for: .normal)
+        sender.setTitleColor(UIColor(named: "Green1"), for: .normal)
     }
     
     @objc func openAddVisit() {

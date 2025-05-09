@@ -37,7 +37,7 @@ class AddVisitViewController: UIViewController {
         let picker = UIDatePicker()
         picker.datePickerMode = .date
         picker.translatesAutoresizingMaskIntoConstraints = false
-        picker.tintColor = .systemBlue
+        picker.tintColor = UIColor(named: "Green4")
         return picker
     }()
     
@@ -45,14 +45,14 @@ class AddVisitViewController: UIViewController {
         let picker = UIDatePicker()
         picker.datePickerMode = .time
         picker.translatesAutoresizingMaskIntoConstraints = false
-        picker.tintColor = .systemBlue
+        picker.tintColor = UIColor(named: "Green4")
         return picker
     }()
     
     private let backgroundCard: UIView = {
         let view = UIView()
-        view.backgroundColor = UIColor(named: "lightGray")
-        view.layer.cornerRadius = 12
+        view.backgroundColor = UIColor(named: "Green1")
+        view.layer.cornerRadius = 10
         view.layer.shadowColor = UIColor.black.cgColor
         view.layer.shadowOffset = CGSize(width: 0, height: 4)
         view.layer.shadowRadius = 8
@@ -175,7 +175,7 @@ class AddVisitViewController: UIViewController {
         setupUI()
         
         locationLabel.text = locationText ?? "Recife, PE"
-        dateLabel.text = dateText ?? "08/05"
+        dateLabel.text = dateText ?? "09/05"
         temperatureLabel.text = temperatureText ?? "27°"
         
     }
@@ -238,10 +238,10 @@ class AddVisitViewController: UIViewController {
             titleLabel.centerXAnchor.constraint(equalTo: topBar.centerXAnchor),
             titleLabel.centerYAnchor.constraint(equalTo: topBar.centerYAnchor),
             
-            backgroundCard.topAnchor.constraint(equalTo: titleLabel.bottomAnchor, constant: 15),
+            backgroundCard.topAnchor.constraint(equalTo: datePicker.topAnchor, constant: -10),
             backgroundCard.centerXAnchor.constraint(equalTo: view.centerXAnchor),
-            backgroundCard.widthAnchor.constraint(equalToConstant: 320),
-            backgroundCard.heightAnchor.constraint(equalToConstant: 84),
+            backgroundCard.widthAnchor.constraint(equalToConstant: 353),
+            backgroundCard.heightAnchor.constraint(equalToConstant: 56),
             
             textWeatherLabel.topAnchor.constraint(equalTo: backgroundCard.topAnchor, constant: 80),
             textWeatherLabel.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 20),
@@ -251,8 +251,8 @@ class AddVisitViewController: UIViewController {
             datePicker.widthAnchor.constraint(equalToConstant: 140),
             
             timePicker.topAnchor.constraint(equalTo: titleLabel.topAnchor, constant: 60),
-            timePicker.leadingAnchor.constraint(equalTo: datePicker.trailingAnchor, constant: 20),
-            timePicker.widthAnchor.constraint(equalToConstant: 140),
+            timePicker.leadingAnchor.constraint(equalTo: datePicker.trailingAnchor, constant: 6),
+            timePicker.widthAnchor.constraint(equalToConstant: 90),
             
             infoContainerView.topAnchor.constraint(equalTo: textWeatherLabel.bottomAnchor, constant: 15),
             infoContainerView.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 15),
@@ -312,6 +312,7 @@ class AddVisitViewController: UIViewController {
         let selectedDate = datePicker.date
         let selectedTime = timePicker.date
         
+        
         let calendar = Calendar.current
         let combinedDate = calendar.date(bySettingHour: calendar.component(.hour, from: selectedTime),
                                          minute: calendar.component(.minute, from: selectedTime),
@@ -325,7 +326,9 @@ class AddVisitViewController: UIViewController {
             
             // Agendar a notificação para esse horário
             scheduleLocalNotification(at: finalDate, date: finalDate)
+            
         }
+        
         self.dismiss(animated: true, completion: nil)
     }
     
