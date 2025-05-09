@@ -124,7 +124,7 @@ class YourVisitsViewController: UIViewController, UITableViewDataSource, UITable
 
         guard let visit = viewModel.visit(at: indexPath.row) else { return }
 
-        let editVC = EditVisitViewController()
+        let editVC = EditVisitViewController(visitSelected: visit)
         editVC.visit = visit
         
         navigationItem.backButtonDisplayMode = .minimal
@@ -147,8 +147,12 @@ class YourVisitsViewController: UIViewController, UITableViewDataSource, UITable
         let isFirst = indexPath.row == 0
         let isLast = indexPath.row == viewModel.numberOfVisits() - 1
         
-        cell.accessibilityLabel = "\(formatted.day), \(formatted.date) de \(formatted.month). \(isPast ? "Visita passada." : "Visita futura.")"
+        // Tá abreviado na UI, mas para acessibilidade tá com nomes completos
+        if let fullFormatted = viewModel.formattedVisitFull(at: indexPath.row) {
+            cell.accessibilityLabel = "\(fullFormatted.day), \(fullFormatted.date) de \(fullFormatted.month). \(isPast ? "Visita passada." : "Visita futura.")"
+        }
         cell.isAccessibilityElement = true
+
 
 
         cell.configure(

@@ -11,25 +11,25 @@ import UIKit
 
 class FlowLayoutView: UIView {
 
-    // Spacing between items horizontally and vertically
+    // espaco horizontal e vertical
     var horizontalSpacing: CGFloat = 8
     var verticalSpacing: CGFloat = 8
 
-    // Positions subviews in a wrapping flow layout
+    // Posicao das tags
     override func layoutSubviews() {
         super.layoutSubviews()
 
         var x: CGFloat = 0
         var y: CGFloat = 0
-        var maxHeightInLine: CGFloat = 0 // Tallest item in the current line
-        let maxWidth = bounds.width // Max width allowed for a line
+        var maxHeightInLine: CGFloat = 0
+        let maxWidth = bounds.width // comprimento max da linha pra tag nao sair da tla
 
         for view in subviews {
             let intrinsicSize = view.intrinsicContentSize
-            let width = max(44, min(intrinsicSize.width, maxWidth)) // Enforce minimum and max width
-            let height = max(44, intrinsicSize.height) // Enforce minimum height
+            let width = max(44, min(intrinsicSize.width, maxWidth))
+            let height = max(44, intrinsicSize.height)
 
-            // Move to next line if current item doesn't fit
+            // desce a linha se n couber
             if x + width > maxWidth {
                 x = 0
                 y += maxHeightInLine + verticalSpacing
@@ -45,7 +45,7 @@ class FlowLayoutView: UIView {
         }
     }
 
-    // Calculates the total intrinsic content size based on subviews
+    // calcula o tamanho total das tags (subviews)
     override var intrinsicContentSize: CGSize {
         var totalHeight: CGFloat = 0
         var currentLineWidth: CGFloat = 0
@@ -54,22 +54,22 @@ class FlowLayoutView: UIView {
 
         for view in subviews {
             let intrinsicSize = view.intrinsicContentSize
-            let width = max(44, min(intrinsicSize.width, maxWidth)) // Min and max width check
-            let height = max(44, intrinsicSize.height) // Enforce minimum height
+            let width = max(44, min(intrinsicSize.width, maxWidth)) // largura max e min da tag
+            let height = max(44, intrinsicSize.height) // altura minima da tag
 
-            // Wrap to next line if item won't fit
+            // altura da linha
             if currentLineWidth + width > maxWidth {
                 totalHeight += currentLineHeight + verticalSpacing
                 currentLineWidth = 0
                 currentLineHeight = 0
             }
 
-            // Add width and update tallest height
+            // atualiza o tamanho da tag de acoro com a necessidade
             currentLineWidth += width + horizontalSpacing
             currentLineHeight = max(currentLineHeight, height)
         }
 
-        // Add the last line height
+        // altura da ultima linha
         totalHeight += currentLineHeight
         return CGSize(width: maxWidth, height: totalHeight)
     }

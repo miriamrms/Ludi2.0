@@ -11,7 +11,9 @@ import UserNotifications
 
 class EditVisitViewController: UIViewController {
     
-    var visit: Visit? 
+    var visit: Visit?
+    
+    var visitSelected: Visit
     
     let visitViewModel = VisitScreenViewModel()
     var locationText: String?
@@ -114,6 +116,15 @@ class EditVisitViewController: UIViewController {
     }()
 
     
+    init(visitSelected: Visit) {
+        self.visitSelected = visitSelected
+        super.init(nibName: nil, bundle: nil)
+    }
+    
+    required init?(coder: NSCoder) {
+        fatalError("init(coder:) has not been implemented")
+    }
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         view.backgroundColor = UIColor(named: "Green2")
@@ -125,11 +136,11 @@ class EditVisitViewController: UIViewController {
         
         title = "Sua Visita"
         
-        if let visit = visit {
-            // Agora você pode usar `visit` para configurar a tela
-            print("Visit Date: \(visit.date)")
-        }
+        let visitTeste = visitSelected
+        print("teste")
+        print(visitSelected.date)
     }
+    
     
     private func setupUI() {
         
@@ -269,7 +280,7 @@ class EditVisitViewController: UIViewController {
 }
 
 
-#Preview{
-    EditVisitViewController()
-}
+//#Preview{
+//    EditVisitViewController(visitSelected: /*.cons*/)
+//}
 

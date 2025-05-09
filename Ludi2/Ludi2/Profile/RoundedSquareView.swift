@@ -7,25 +7,34 @@
 
 import UIKit
 
+import UIKit
+
 class RoundedGreenSquareView: UIView {
-    
-    // Initializer
+
     override init(frame: CGRect) {
         super.init(frame: frame)
         setupView()
     }
-    
+
     required init?(coder: NSCoder) {
         super.init(coder: coder)
         setupView()
     }
-    
-    // Setup the view with a green border and round corners
+
     private func setupView() {
-        self.layer.borderWidth = 0
-        self.layer.borderColor = UIColor(named: "Green1")?.cgColor
-        self.layer.cornerRadius = 20
-        self.clipsToBounds = true
-        self.backgroundColor = UIColor(named: "Green1")
+        backgroundColor = UIColor(named: "Green1") ?? .systemGreen
+        layer.cornerRadius = 12
+        
+       
+        layer.shadowColor = UIColor.shadow.cgColor
+        layer.shadowOpacity = 0.12
+        layer.shadowOffset = CGSize(width: 0, height: 4)
+        layer.shadowRadius = 12
+        layer.masksToBounds = false
+
+
+        layer.borderWidth = 0.5
+        layer.borderColor = UIColor(named: "Green3")?.cgColor
     }
 }
+

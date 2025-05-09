@@ -49,7 +49,7 @@ class FavoriteActivityViewController: UIViewController {
         view.addSubview(activityImageView)
 
         titleLabel.font = FontHelper.roundedFont(weight: .semibold, size: 20)
-        titleLabel.textAlignment = .center
+        titleLabel.textAlignment = .left
         titleLabel.numberOfLines = 0
         titleLabel.isAccessibilityElement = true
         titleLabel.accessibilityLabel = "Título da seção: Como brincar"
@@ -59,6 +59,8 @@ class FavoriteActivityViewController: UIViewController {
         descriptionView.backgroundColor = UIColor(named: "White") ?? .white
         descriptionView.layer.shadowColor = UIColor.black.cgColor
         descriptionView.layer.shadowOpacity = 0.1
+        descriptionView.layer.borderWidth = 0.5
+        descriptionView.layer.borderColor = UIColor(named: "Green3")?.cgColor
         descriptionView.layer.shadowOffset = CGSize(width: 0, height: 2)
         descriptionView.layer.shadowRadius = 4
         descriptionView.isAccessibilityElement = false
@@ -84,7 +86,21 @@ class FavoriteActivityViewController: UIViewController {
 
     private func populateData() {
         titleLabel.text = "Como brincar?"
-        descriptionLabel.text = outline
+        
+        do {
+            var attr = try AttributedString(
+                markdown: outline,
+                options: .init(interpretedSyntax: .inlineOnlyPreservingWhitespace)
+            )
+            let customFont = FontHelper.roundedFont(weight: .regular, size: 17)
+            attr.font = customFont
+            descriptionLabel.attributedText = NSAttributedString(attr)
+        } catch {
+            // Fallback para texto simples se der erro no parsing do markdown
+            descriptionLabel.font = FontHelper.roundedFont(weight: .regular, size: 17)
+            descriptionLabel.text = outline
+        }
+
 
         if !imageName.isEmpty {
             activityImageView.image = UIImage(named: imageName)
