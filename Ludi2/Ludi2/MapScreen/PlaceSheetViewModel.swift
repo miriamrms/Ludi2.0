@@ -12,6 +12,12 @@ class PlaceSheetViewModel {
     
     let coreDataManager = CoreDataManager.shared
     
+    func isFavorited(activity: Activity, placeName: String) -> Bool {
+        return coreDataManager.fetchFavoriteActivities().contains {
+          $0.name      == activity.name &&
+          $0.placeName == placeName
+        }
+      }
     
     func saveActivity(activity: Activity, placeName: String) {
         coreDataManager.createFavoriteActivities(activity: activity, placeName: placeName)
