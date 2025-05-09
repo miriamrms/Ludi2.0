@@ -31,6 +31,7 @@ class DetailedTipViewController: UIViewController {
         let variable = UIImageView()
         variable.translatesAutoresizingMaskIntoConstraints = false
         variable.image = UIImage(named: tip.image)
+        variable.accessibilityLabel = tip.imageAltText
         variable.contentMode = .scaleAspectFit
         return variable
     }()
@@ -117,18 +118,18 @@ class DetailedTipViewController: UIViewController {
         let appearance = UINavigationBarAppearance()
         appearance.configureWithOpaqueBackground()
         appearance.titleTextAttributes = [
-          .foregroundColor: UIColor(named: "Black") ?? .black
+            .foregroundColor: UIColor(named: "Black") ?? .black
         ]
         navigationItem.title = tip.name
         navigationController?.navigationBar.tintColor = UIColor(named: "Black")
         navigationItem.titleView?.accessibilityLabel = ""
         navigationItem.rightBarButtonItem?.accessibilityLabel = ""
-      }
+    }
     
 }
 
 #Preview{
-    DetailedTipViewController(type: .hygiene, tip: Tip(name: "Tip Teste", image: "tent", needs: ["sss"], description: ""))
+    DetailedTipViewController(type: .hygiene, tip: Tip(name: "Tip Teste", image: "tent", imageAltText: "", needs: ["sss"], description: ""))
 }
 
 extension DetailedTipViewController:  UITableViewDelegate, UITableViewDataSource{
@@ -159,7 +160,6 @@ extension DetailedTipViewController:  UITableViewDelegate, UITableViewDataSource
         
         cell.backgroundColor = .clear
         cell.selectedBackgroundView = createSelectedBackgroundView()
-        
         
         cell.configure(with: number, and: text, and: borderColor, and: numberColor)
         
