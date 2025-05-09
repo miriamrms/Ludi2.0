@@ -256,6 +256,10 @@ class EditVisitViewController: UIViewController {
             let dateFormatter = DateFormatter()
             dateFormatter.dateFormat = "dd/MM/yyyy HH:mm"
             
+            let visit = self.visitSelected
+            self.visitViewModel.deleteVisit(visit: visit)
+        
+            
             if let visitDate = visit.date {
                 let formattedDate = dateFormatter.string(from: visitDate)
                 print("🗑️ Visita excluída: em \(formattedDate)")
