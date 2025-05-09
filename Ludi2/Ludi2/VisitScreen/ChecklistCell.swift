@@ -25,7 +25,7 @@ class ChecklistCell: UITableViewCell, UITextFieldDelegate {
         
         textField.placeholder = "Escreva aqui..."
         textField.font = UIFont.systemFont(ofSize: 16)
-        textField.textColor = UIColor(named: "Green1")
+        textField.textColor = UIColor(named: "Green5")
         textField.translatesAutoresizingMaskIntoConstraints = false
         textField.delegate = self
         textField.backgroundColor = UIColor(named: "Green1")
